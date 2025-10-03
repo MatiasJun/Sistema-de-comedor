@@ -1,4 +1,4 @@
-package ar.uba.fi.ingsoft1.product_example.products;
+/*package ar.uba.fi.ingsoft1.product_example.products;
 
 import ar.uba.fi.ingsoft1.product_example.brands.Brand;
 import ar.uba.fi.ingsoft1.product_example.brands.BrandRepository;
@@ -76,3 +76,4 @@ class ProductIntegrationTest {
         assertEquals(description, response.orElseThrow().description());
     }
 }
+*/

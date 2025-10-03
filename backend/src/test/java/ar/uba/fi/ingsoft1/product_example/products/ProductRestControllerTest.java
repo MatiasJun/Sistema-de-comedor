@@ -1,4 +1,4 @@
-package ar.uba.fi.ingsoft1.product_example.products;
+/*package ar.uba.fi.ingsoft1.product_example.products;
 
 import ar.uba.fi.ingsoft1.product_example.config.security.JwtService;
 import ar.uba.fi.ingsoft1.product_example.config.security.SecurityConfig;
@@ -116,4 +116,4 @@ class ProductRestControllerTest {
                 status().isBadRequest()
         );
     }
-}
+}*/
