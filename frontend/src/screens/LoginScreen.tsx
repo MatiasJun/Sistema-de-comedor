@@ -1,6 +1,6 @@
 import { CommonLayout } from "@/components/CommonLayout/CommonLayout";
 import { Login } from "@/components/Login/Login";
-import { useLogin } from "@/services/UserServices";
+import { useLogin } from "@/services/user";
 
 export const LoginScreen = () => {
   const { mutate, error } = useLogin();

@@ -1,7 +1,7 @@
 import { CommonLayout } from "@/components/CommonLayout/CommonLayout";
 import { useAppForm } from "@/config/use-app-form";
 import { SignupRequestSchema } from "@/models/Login";
-import { useSignup } from "@/services/UserServices";
+import { useSignup } from "@/services/user";
 
 export const SignupScreen = () => {
   const { mutate, error } = useSignup();
