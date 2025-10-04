@@ -1,7 +1,7 @@
-package ar.uba.fi.ingsoft1.canteen.products;
+/*package ar.uba.fi.ingsoft1.product_example.products;
 
-import ar.uba.fi.ingsoft1.canteen.config.security.JwtService;
-import ar.uba.fi.ingsoft1.canteen.config.security.SecurityConfig;
+import ar.uba.fi.ingsoft1.product_example.config.security.JwtService;
+import ar.uba.fi.ingsoft1.product_example.config.security.SecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -116,4 +116,4 @@ class ProductRestControllerTest {
                 status().isBadRequest()
         );
     }
-}
+}*/

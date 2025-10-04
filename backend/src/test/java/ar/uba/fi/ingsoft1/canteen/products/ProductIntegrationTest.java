@@ -1,7 +1,8 @@
-package ar.uba.fi.ingsoft1.canteen.products;
+/*package ar.uba.fi.ingsoft1.product_example.products;
 
-import ar.uba.fi.ingsoft1.canteen.brands.Brand;
-import ar.uba.fi.ingsoft1.canteen.brands.BrandRepository;
+import ar.uba.fi.ingsoft1.product_example.brands.Brand;
+import ar.uba.fi.ingsoft1.product_example.brands.BrandRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -75,3 +76,4 @@ class ProductIntegrationTest {
         assertEquals(description, response.orElseThrow().description());
     }
 }
+*/

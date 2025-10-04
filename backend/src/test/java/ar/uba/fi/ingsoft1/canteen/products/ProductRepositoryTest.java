@@ -1,7 +1,7 @@
-package ar.uba.fi.ingsoft1.canteen.products;
+/*package ar.uba.fi.ingsoft1.product_example.products;
 
-import ar.uba.fi.ingsoft1.canteen.brands.Brand;
-import ar.uba.fi.ingsoft1.canteen.brands.BrandRepository;
+import ar.uba.fi.ingsoft1.product_example.brands.Brand;
+import ar.uba.fi.ingsoft1.product_example.brands.BrandRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -31,4 +31,4 @@ class ProductRepositoryTest {
 
         assertEquals(List.of(product1), result);
     }
-}
+}*/

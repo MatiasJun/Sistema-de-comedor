@@ -16,6 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 public class User implements UserDetails, UserCredentials {
 
+
     @Id
     @GeneratedValue
     private Long id;
@@ -24,14 +25,34 @@ public class User implements UserDetails, UserCredentials {
     private String username;
 
     @Column(nullable = false)
+    private String nombre;
+
+    @Column(nullable = false)
+    private String apellido;
+
+    @Column(nullable = false)
+    private String domicilio;
+
+    @Column(nullable = false)
     private String password;
+
+    @Column(nullable = false)
+    private String genero;
+
+    @Column(nullable = false)
+    private byte edad;
 
     @Column(nullable = false)
     private String role;
 
-    public User(String username, String password, String role) {
-        this.username = username;
+    public User(String mail, String nombre, String Apellido, String password, String domicilio, byte edad, String gender, String role) {
+        this.username = mail;
+        this.nombre = nombre;
+        this.apellido = Apellido;
         this.password = password;
+        this.domicilio = domicilio;
+        this.genero = gender;
+        this.edad = edad;
         this.role = role;
     }
 
