@@ -4,6 +4,21 @@ import { BASE_API_URL } from "@/config/app-query-client";
 import { AuthResponseSchema, LoginRequest, SignupRequest } from "@/models/Login";
 import { useToken } from "@/services/TokenContext";
 
+export const GENDER_SELECT = [
+  {
+    label: "Hombre",
+    value: "male"
+  },
+  {
+    label: "Mujer",
+    value: "female"
+  },
+  {
+    label: "Otro",
+    value: "other"
+  }
+]
+
 export function useLogin() {
   const [, setToken] = useToken();
 
