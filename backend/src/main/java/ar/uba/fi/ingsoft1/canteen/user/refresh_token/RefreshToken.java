@@ -7,6 +7,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
@@ -16,8 +17,10 @@ import java.time.Instant;
 @AllArgsConstructor
 public class RefreshToken {
     @Id
+    @Getter // validate user in reset password
     private String value;
 
+    @Getter //obtain user in reset password
     @ManyToOne(optional = false)
     @JoinColumn(name = "user_id")
     private User user;

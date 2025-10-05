@@ -4,7 +4,9 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -33,6 +35,7 @@ public class User implements UserDetails, UserCredentials {
     @Column(nullable = false)
     private String domicilio;
 
+    @Setter
     @Column(nullable = false)
     private String password;
 
@@ -42,6 +45,8 @@ public class User implements UserDetails, UserCredentials {
     @Column(nullable = false)
     private byte edad;
 
+    @Getter
+    @Setter
     @Column(nullable = false)
     private String role;
 
@@ -76,9 +81,6 @@ public class User implements UserDetails, UserCredentials {
         return this.password;
     }
 
-    public String getRole() {
-        return role;
-    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

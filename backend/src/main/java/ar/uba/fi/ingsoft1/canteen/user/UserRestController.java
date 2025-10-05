@@ -9,12 +9,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.lang.NonNull;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/users")
@@ -38,4 +35,58 @@ class UserRestController {
                 .map(tk -> ResponseEntity.status(HttpStatus.CREATED).body(tk))
                 .orElse(ResponseEntity.status(HttpStatus.CONFLICT).build());
     }
+
+
+    @PostMapping(value = "/login", produces = "application/json")
+    @Operation(summary = "User login")
+    @ResponseStatus(HttpStatus.OK)
+    @ApiResponse(responseCode = "401", description = "Invalid credentials", content = @Content)
+    ResponseEntity<TokenDTO> login(
+            @Valid @NonNull @RequestBody UserCredentials data
+    ) throws MethodArgumentNotValidException {
+        return userService.loginUser(data)
+                .map(tk -> ResponseEntity.status(HttpStatus.OK).body(tk))
+                .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+    }
+
+
+    // system access for canteen personal endpoint. Only use by manager
+    @PreAuthorize("hasRole('ROLE.ADMIN')")
+    @PatchMapping(value = "/{id}/system-access", produces = "application/json")
+    @Operation(summary = "Update user access -- manager")
+    @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
+    @ApiResponse(responseCode = "200", description = "Access updated")
+    public ResponseEntity<User> updateAccessById(
+            @PathVariable Long id,
+            @Valid @RequestBody UserAccessUpdateDTO accessDTO
+    ) {
+        return userService.updateUserAccessById(id, accessDTO.hasAccess())
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
+//
+//    // endpoint mail reset
+//    @PostMapping("/password-reset/request")
+//    @Operation(summary = "user reset password")
+//    @ApiResponse(responseCode = "400", description = "Email not found", content = @Content)
+//    public ResponseEntity<Void> requestReset(@RequestBody EmailDTO email) {
+//        passwordResetService.requestPasswordReset(email.getEmail());
+//        return ResponseEntity.ok().build();
+//    }
+//
+//    // endpoint set new password
+//    @PatchMapping("/password-reset")
+//    @Operation(summary = "new password applying")
+//    @ApiResponse(responseCode = "400", description = "Token expired", content = @Content)
+//    @ApiResponse(responseCode = "200", description = "new password reset correctly", content = @Content)
+//    public ResponseEntity<Void> resetPassword(@RequestBody PasswordResetDTO dto) {
+//        passwordResetService.resetPassword(dto.getToken(), dto.getNewPassword());
+//        return ResponseEntity.ok().build();
+//    }
+
+
+
+
+
 }

@@ -63,6 +63,20 @@ class UserService implements UserDetailsService {
                 .map(this::generateTokens);
     }
 
+    public Optional<User> updateUserAccessById(Long id, boolean hasAccess) {
+        return userRepository.findById(id).map(user -> {
+            if (hasAccess) {
+                user.setRole("ROLE.CASHER");
+            } else {
+                user.setRole("ROLE.PERSONAL");
+            }
+            userRepository.save(user);
+            return user;
+        });
+    }
+
+
+
     Optional<TokenDTO> refresh(RefreshDTO data) {
         return refreshTokenService.findByValue(data.refreshToken())
                 .map(RefreshToken::user)
