@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { UserRegister, UserRegisterType } from "@/models/auth";
+import { StudentRegister, StudentRegisterType } from "@/models/auth";
 import { GENDER_SELECT } from "@/services/user";
 import { FieldError } from "../ui/field-error";
 
@@ -17,12 +17,12 @@ export default function Register() {
     handleSubmit,
     control,
     formState: { errors },
-  } = useForm<UserRegisterType>({
-    resolver: zodResolver(UserRegister),
+  } = useForm<StudentRegisterType>({
+    resolver: zodResolver(StudentRegister),
   });
   const navigate = useNavigate();
   // const setSession = useSessionStore((store) => store.setSession);
-  const onSubmit = (data: UserRegisterType) => {
+  const onSubmit = (data: StudentRegisterType) => {
     // const response = await login(data.email, data.password);
     // setSession({ token: response.data.access_token });
     navigate("/login");
