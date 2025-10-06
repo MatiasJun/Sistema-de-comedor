@@ -19,14 +19,23 @@ const age = z
   }, { message: "La edad debe ser un número" })
   .transform(v => Number(v));
 
+const role = z.enum(["student", "worker", "manager"]);
 
-export const UserRegister = z.object({
+export const StudentRegister = z.object({
   email,
   password,
   name: requiredString("El nombre es obligatorio"),
   surname: requiredString("El apellido es obligatorio"),
-  address: requiredString("La dirección es obligatoria"),
+  address: requiredString("La dirección es obligatoria").max(100, "La dirección no puede exceder los 100 caracteres."),
   age: age,
   gender,
 });
-export type UserRegisterType = z.infer<typeof UserRegister>;
+export type StudentRegisterType = z.infer<typeof StudentRegister>;
+
+export const StudentLogin = z.object({
+  email: email,
+  password: password,
+  role: role,
+});
+
+export type StudentLoginType = z.infer<typeof StudentLogin>;
