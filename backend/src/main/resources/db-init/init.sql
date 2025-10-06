@@ -54,22 +54,23 @@ CREATE TABLE IF NOT EXISTS product (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) UNIQUE NOT NULL,
     description VARCHAR(255) NOT NULL,
+    category VARCHAR(255) NOT NULL,
     price NUMERIC(10,2) NOT NULL,
     stock INT NOT NULL,
     has_ingredients BOOLEAN NOT NULL
 );
 
-INSERT INTO product (id, name, description, price, stock, has_ingredients) VALUES
-(1, 'Hamburguesa Clasica', 'Carne, queso y verduras', 350.0, 15, true),
-(2, 'Hamburguesa Doble', 'Doble carne y queso', 450.0, 10, true),
-(3, 'Veggie Burger', 'Solo vegetales frescos', 300.0, 12, true),
-(4, 'Hot Dog', 'Pan con salchicha y salsas', 200.0, 20, true),
-(5, 'Sandwich de Jamon', 'Jamon y queso', 180.0, 25, true),
-(6, 'Alfajor', 'Dulce de leche y chocolate', 100.0, 50, false),
-(7, 'Galletitas', 'Varios sabores', 80.0, 40, false),
-(8, 'Papas Fritas', 'Porcion mediana', 120.0, 30, false),
-(9, 'Ensalada Mixta', 'Lechuga, tomate, pepino', 250.0, 15, true),
-(10, 'Hamburguesa Especial', 'Carne, queso, lechuga, tomate', 400.0, 8, true);
+INSERT INTO product (id, name, description, category, price, stock, has_ingredients) VALUES
+(1, 'Hamburguesa Clasica', 'Carne, queso y verduras', 'Comida', 350.0, 15, true),
+(2, 'Hamburguesa Doble', 'Doble carne y queso', 'Comida', 450.0, 10, true),
+(3, 'Veggie Burger', 'Solo vegetales frescos', 'Comida', 300.0, 12, true),
+(4, 'Hot Dog', 'Pan con salchicha y salsas', 'Comida', 200.0, 20, true),
+(5, 'Sandwich de Jamon', 'Jamon y queso', 'Comida', 180.0, 25, true),
+(6, 'Alfajor', 'Dulce de leche y chocolate', 'Kiosco',100.0, 50, false),
+(7, 'Galletitas', 'Varios sabores', 'Kiosco',80.0, 40, false),
+(8, 'Papas Fritas', 'Porcion mediana','Comida', 120.0, 30, false),
+(9, 'Ensalada Mixta', 'Lechuga, tomate, pepino', 'Comida',250.0, 15, true),
+(10, 'Hamburguesa Especial', 'Carne, queso, lechuga, tomate','Comida', 400.0, 8, true);
 
 -- =========================
 -- Tabla product_ingredient (join table)
