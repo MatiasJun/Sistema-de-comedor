@@ -26,7 +26,7 @@ export const StudentRegister = z.object({
   password,
   name: requiredString("El nombre es obligatorio"),
   surname: requiredString("El apellido es obligatorio"),
-  address: requiredString("La dirección es obligatoria"),
+  address: requiredString("La dirección es obligatoria").max(100, "La dirección no puede exceder los 100 caracteres."),
   age: age,
   gender,
 });
