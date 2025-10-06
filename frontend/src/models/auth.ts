@@ -1,0 +1,32 @@
+import * as z from "zod";
+
+const requiredString = (msg: string) => z.string().min(1, msg);
+
+const email = z.email("El email debe ser válido").min(1, "El email es obligatorio");
+
+const password = requiredString("La contraseña es obligatoria")
+  .min(8, "La contraseña debe tener al menos 8 caracteres");
+
+const gender = z.enum(["male", "female", "other"], { error: "El género es obligatorio" });
+export type UserGenderType = z.infer<typeof gender>;
+
+const age = z
+  .any()
+  .refine(v => v !== undefined && v !== null && v !== "", { message: "La edad es obligatoria" })
+  .refine(v => {
+    const n = Number(v);
+    return Number.isFinite(n);
+  }, { message: "La edad debe ser un número" })
+  .transform(v => Number(v));
+
+
+export const UserRegister = z.object({
+  email,
+  password,
+  name: requiredString("El nombre es obligatorio"),
+  surname: requiredString("El apellido es obligatorio"),
+  address: requiredString("La dirección es obligatoria"),
+  age: age,
+  gender,
+});
+export type UserRegisterType = z.infer<typeof UserRegister>;

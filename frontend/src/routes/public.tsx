@@ -1,14 +1,15 @@
 import { PageWrapper } from "@/components/molecules/page-wrapper";
 import { lazy } from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router";
-// const Login = lazy(() => import("@/components/pages/login"));
+import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router";
+const Login = lazy(() => import("@/components/pages/login"));
 const Register = lazy(() => import("@/components/pages/register"));
 
 export function PublicRouter() {
   return (
     <Router>
         <Routes>
-          {/* <Route path="/login" element={<PageWrapper Component={Login} title="Login" />} /> */}
+          <Route path="/" element={<Navigate to="/register" replace />} />
+          <Route path="/login" element={<PageWrapper Component={Login} title="Login" />} />
           <Route path="/register" element={<PageWrapper Component={Register} title="Registro" />} />
         </Routes>
     </Router>
