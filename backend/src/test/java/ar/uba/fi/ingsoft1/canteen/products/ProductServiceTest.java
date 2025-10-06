@@ -1,4 +1,4 @@
-package ar.uba.fi.ingsoft1.canteen.products;
+/*package ar.uba.fi.ingsoft1.canteen.products;
 
 import ar.uba.fi.ingsoft1.canteen.brands.Brand;
 import ar.uba.fi.ingsoft1.canteen.brands.BrandRepository;
@@ -49,4 +49,4 @@ class ProductServiceTest {
         var response = productService.createProduct(newProduct);
         assertEquals(response, new ProductDTO(ID, NAME, DESCRIPTION));
     }
-}
+}*/

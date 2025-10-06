@@ -4,9 +4,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.Pattern;
+import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -16,6 +15,8 @@ import java.util.List;
 
 @Entity(name = "users")
 @NoArgsConstructor
+@Data
+@AllArgsConstructor
 public class User implements UserDetails, UserCredentials {
 
 
@@ -27,37 +28,39 @@ public class User implements UserDetails, UserCredentials {
     private String username;
 
     @Column(nullable = false)
-    private String nombre;
+    private String name;
 
     @Column(nullable = false)
-    private String apellido;
+    private String surname;
 
     @Column(nullable = false)
-    private String domicilio;
+    private String address;
 
     @Setter
     @Column(nullable = false)
     private String password;
 
     @Column(nullable = false)
-    private String genero;
+    @Pattern(regexp = "^(M|F|Otro)$")
+    private String gender;
 
     @Column(nullable = false)
-    private byte edad;
+    private int age;
 
     @Getter
     @Setter
+    @Pattern(regexp = "^(ROLE_ADMIN|ROLE_USER)$")
     @Column(nullable = false)
     private String role;
 
-    public User(String mail, String nombre, String Apellido, String password, String domicilio, byte edad, String gender, String role) {
+    public User(String mail, String name, String surname, String password, String address, int age, String gender, String role) {
         this.username = mail;
-        this.nombre = nombre;
-        this.apellido = Apellido;
+        this.name = name;
+        this.surname = surname;
+        this.address = address;
         this.password = password;
-        this.domicilio = domicilio;
-        this.genero = gender;
-        this.edad = edad;
+        this.gender = gender;
+        this.age = age;
         this.role = role;
     }
 

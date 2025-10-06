@@ -13,7 +13,7 @@ public record UserCreateDTO(
         @NotBlank String nombre,
         @NotBlank String apellido,
         @NotBlank String domicilio,
-        @Min(18) @Max(100) Byte edad,
+        @Min(18) @Max(100) int edad,
         @NotBlank String genero,
         @Size(min = 8, max = 20) String password,
         @NotBlank String role

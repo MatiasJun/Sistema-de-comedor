@@ -3,12 +3,12 @@ package ar.uba.fi.ingsoft1.canteen.products;
 import java.util.Optional;
 
 record ProductUpdateDTO(
-        Optional<String> name,
-        Optional<String> description
+        Optional<Float> price,
+        Optional<Integer> stock
 ) {
     public Product applyTo(Product product) {
-        name.ifPresent(product::setName);
-        description.ifPresent(product::setDescription);
+        price.ifPresent(product::setPrice);
+        stock.ifPresent(product::setStock);
         return product;
     }
 }

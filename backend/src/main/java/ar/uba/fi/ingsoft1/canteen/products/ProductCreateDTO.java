@@ -1,17 +1,32 @@
 package ar.uba.fi.ingsoft1.canteen.products;
 
-import ar.uba.fi.ingsoft1.canteen.brands.Brand;
-import lombok.NonNull;
-import org.springframework.validation.annotation.Validated;
+import ar.uba.fi.ingsoft1.canteen.combos.Combo;
+import ar.uba.fi.ingsoft1.canteen.ingredients.Ingredient;
+import jakarta.validation.constraints.NotNull;
 
-import java.util.function.LongFunction;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 record ProductCreateDTO(
-        @Validated @NonNull String name,
-        @Validated @NonNull String description,
-        long brandId
+        @NotNull String name,
+        @NotNull String description,
+        @NotNull float price,
+        @NotNull int stock,
+        @NotNull boolean has_ingredients,
+        Set<Long> ingredientsId,
+        Set<Long> combosId
+
 ) {
-    public Product asProduct(LongFunction<Brand> getBrand) {
-        return new Product(name, description, getBrand.apply(brandId));
+    public Product asProduct(Function<Long, Ingredient> ingredientFinder, Function<Long, Combo> comboFinder) {
+        Set<Ingredient> ingredients = ingredientsId.stream()
+                .map(ingredientFinder)
+                .collect(Collectors.toSet());
+
+        Set<Combo> combos = combosId.stream()
+                .map(comboFinder)
+                .collect(Collectors.toSet());
+
+        return new Product(name, description,price, stock, has_ingredients, ingredients, combos);
     }
 }
