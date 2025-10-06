@@ -48,6 +48,7 @@ class ProductService {
         Product product = new Product(
                 data.name(),
                 data.description(),
+                data.category(),
                 data.price(),
                 data.stock(),
                 data.has_ingredients(),

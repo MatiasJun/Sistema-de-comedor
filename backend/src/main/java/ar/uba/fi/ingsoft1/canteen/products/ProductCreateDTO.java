@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 record ProductCreateDTO(
         @NotNull String name,
         @NotNull String description,
+        @NotNull String category,
         @NotNull float price,
         @NotNull int stock,
         @NotNull boolean has_ingredients,
@@ -27,6 +28,6 @@ record ProductCreateDTO(
                 .map(comboFinder)
                 .collect(Collectors.toSet());
 
-        return new Product(name, description,price, stock, has_ingredients, ingredients, combos);
+        return new Product(name, description, category, price, stock, has_ingredients, ingredients, combos);
     }
 }

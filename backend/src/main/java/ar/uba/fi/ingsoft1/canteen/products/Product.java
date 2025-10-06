@@ -26,6 +26,9 @@ public class Product {
         private String description;
 
         @Column(nullable = false)
+        private String category;
+
+        @Column(nullable = false)
         private float price;
 
         @Column(nullable = false)
@@ -45,13 +48,29 @@ public class Product {
         @ManyToMany(mappedBy = "products")
         private Set<Combo> combos;
 
-        public Product(String name, String description, float price, int stock, boolean has_ingredients,  Set<Ingredient> ingredients, Set <Combo> combos ) {
+        public Product(String name, String description, String category, float price, int stock, boolean has_ingredients,  Set<Ingredient> ingredients, Set <Combo> combos ) {
                 this.name = name;
                 this.description = description;
+                this.category = category;
                 this.price = price;
                 this.stock = stock;
                 this.has_ingredients = has_ingredients;
                 this.ingredients = ingredients;
                 this.combos = combos;
         }
+
+    public int getAvailableStock() {
+        if (!has_ingredients) {
+            return stock;
+        }
+
+        if (ingredients == null || ingredients.isEmpty()) {
+            return 0;
+        }
+
+        return ingredients.stream()
+                .mapToInt(Ingredient::getStock)
+                .min()
+                .orElse(0);
+    }
 }
