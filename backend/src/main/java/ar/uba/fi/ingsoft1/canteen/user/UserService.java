@@ -47,7 +47,7 @@ class UserService implements UserDetailsService {
     }
 
     Optional<TokenDTO> createUser(UserCreateDTO data) {
-        if (userRepository.findByUsername(data.username()).isPresent()) {
+        if (userRepository.findByUsername(data.mail()).isPresent()) {
             throw new IllegalArgumentException("Este mail ya esta en uso, por favor intente con otro");
         } else {
             var user = data.asUser(passwordEncoder::encode);
@@ -57,7 +57,7 @@ class UserService implements UserDetailsService {
     }
 
     Optional<TokenDTO> loginUser(UserCredentials data) {
-        Optional<User> maybeUser = userRepository.findByUsername(data.username());
+        Optional<User> maybeUser = userRepository.findByUsername(data.mail());
         return maybeUser
                 .filter(user -> passwordEncoder.matches(data.password(), user.getPassword()))
                 .map(this::generateTokens);
@@ -66,9 +66,9 @@ class UserService implements UserDetailsService {
     public Optional<User> updateUserAccessById(Long id, boolean hasAccess) {
         return userRepository.findById(id).map(user -> {
             if (hasAccess) {
-                user.setRole("ROLE_CASHER");
+                user.setRole(Role.CASHER);
             } else {
-                user.setRole("ROLE_PERSONAL");
+                user.setRole(Role.STAFF);
             }
             userRepository.save(user);
             return user;
@@ -86,7 +86,7 @@ class UserService implements UserDetailsService {
     private TokenDTO generateTokens(User user) {
         String accessToken = jwtService.createToken(new JwtUserDetails(
                 user.getUsername(),
-                user.getRole()
+                user.getRole().name()
         ));
         RefreshToken refreshToken = refreshTokenService.createFor(user);
         return new TokenDTO(accessToken, refreshToken.value());

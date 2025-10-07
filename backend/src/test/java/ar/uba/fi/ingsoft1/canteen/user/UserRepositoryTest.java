@@ -23,8 +23,8 @@ public class UserRepositoryTest {
                 "password123",
                 "Calle 1",
                 (byte) 25,
-                "M",
-                "ROLE_USER"
+                Gender.MALE,
+                Role.STUDENT
         );
 
         userRepository.save(user);

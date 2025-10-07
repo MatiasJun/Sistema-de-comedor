@@ -9,23 +9,23 @@ import jakarta.validation.constraints.Max;
 import java.util.function.Function;
 
 public record UserCreateDTO(
-        @Email String username,
-        @NotBlank String nombre,
-        @NotBlank String apellido,
-        @NotBlank String domicilio,
-        @Min(18) @Max(100) int edad,
-        @NotBlank String genero,
+        @Email String mail,
+        @NotBlank String name,
+        @NotBlank String surname,
+        @NotBlank String address,
+        @Min(18) @Max(100) int age,
+        @NotBlank Gender gender,
         @Size(min = 8, max = 20) String password,
-        @NotBlank String role
+        @NotBlank Role role
 ) implements UserCredentials {
     public User asUser(Function<String, String> encryptPassword) {
-        return new User(username,
-                nombre,
-                apellido,
+        return new User(mail,
+                name,
+                surname,
                 encryptPassword.apply(password),
-                domicilio,
-                edad,
-                genero,
+                address,
+                age,
+                gender,
                 role
         );
     }

@@ -1,9 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.user;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Pattern;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
@@ -25,7 +22,7 @@ public class User implements UserDetails, UserCredentials {
     private Long id;
 
     @Column(unique = true, nullable = false)
-    private String username;
+    private String mail;
 
     @Column(nullable = false)
     private String name;
@@ -40,21 +37,21 @@ public class User implements UserDetails, UserCredentials {
     @Column(nullable = false)
     private String password;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    @Pattern(regexp = "^(M|F|Otro)$")
-    private String gender;
+    private Gender gender;
 
     @Column(nullable = false)
     private int age;
 
     @Getter
     @Setter
-    @Pattern(regexp = "^(ROLE_ADMIN|ROLE_USER)$")
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String role;
+    private Role role;
 
-    public User(String mail, String name, String surname, String password, String address, int age, String gender, String role) {
-        this.username = mail;
+    public User(String mail, String name, String surname, String password, String address, int age, Gender gender, Role role) {
+        this.mail = mail;
         this.name = name;
         this.surname = surname;
         this.address = address;
@@ -65,8 +62,8 @@ public class User implements UserDetails, UserCredentials {
     }
 
     @Override
-    public String username() {
-        return this.username;
+    public String mail() {
+        return this.mail;
     }
 
     @Override
@@ -76,7 +73,7 @@ public class User implements UserDetails, UserCredentials {
 
     @Override
     public String getUsername() {
-        return this.username;
+        return this.mail;
     }
 
     @Override
@@ -87,6 +84,6 @@ public class User implements UserDetails, UserCredentials {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(role));
+        return List.of(new SimpleGrantedAuthority(role.name()));
     }
 }
