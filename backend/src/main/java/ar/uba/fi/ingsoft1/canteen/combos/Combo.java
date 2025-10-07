@@ -1,12 +1,12 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
 
-import ar.uba.fi.ingsoft1.canteen.products.Product;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -30,19 +30,14 @@ public class Combo {
     @Column(nullable = false)
     private boolean available;
 
-    @ManyToMany
-    @JoinTable(
-            name = "combo_product",
-            joinColumns = @JoinColumn(name = "combo_id"),
-            inverseJoinColumns = @JoinColumn(name = "product_id")
-    )
-    private Set<Product> products;
+    @OneToMany(mappedBy = "combo", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<ComboProduct> comboProducts = new HashSet<>();
 
-    public Combo(String name, String description, float price, boolean available, Set<Product> products ) {
+    public Combo(String name, String description, float price, boolean available, Set<ComboProduct> comboProducts) {
         this.name = name;
         this.description = description;
         this.price = price;
         this.available = available;
-        this.products = products;
+        this.comboProducts = comboProducts;
     }
 }

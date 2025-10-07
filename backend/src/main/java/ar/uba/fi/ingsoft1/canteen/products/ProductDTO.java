@@ -1,6 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.products;
 
-record ProductDTO(
+public record ProductDTO(
         long id,
         String name,
         String description,

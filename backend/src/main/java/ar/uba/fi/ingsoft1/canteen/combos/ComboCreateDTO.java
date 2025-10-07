@@ -7,19 +7,30 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+record ProductQuantityDTO(
+        @NotNull Long productId,
+        @NotNull Integer quantity
+) {}
+
 record ComboCreateDTO (
         @NotNull String name,
         @NotNull String description,
         @NotNull float price,
         @NotNull boolean available,
-        Set<Long> productsId
+        Set<ProductQuantityDTO> products
 ){
     public Combo asCombo(Function<Long, Product> productFinder) {
-        Set<Product> products = productsId.stream()
-                .map(productFinder)
+        Combo combo = new Combo(name, description, price, available, null);
+
+        Set<ComboProduct> comboProducts = products.stream()
+                .map(pq -> {
+                    Product product = productFinder.apply(pq.productId());
+                    return new ComboProduct(combo, product, pq.quantity());
+                })
                 .collect(Collectors.toSet());
 
-        return new Combo(name, description, price, available, products);
+        combo.setComboProducts(comboProducts);
+        return combo;
     }
 
 }

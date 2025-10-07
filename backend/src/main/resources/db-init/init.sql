@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS ingredient (
     stock INT NOT NULL
 );
 
+-- Ingredientes generales
 INSERT INTO ingredient (id, name, stock) VALUES
 (1, 'Lechuga', 50),
 (2, 'Tomate', 30),
@@ -45,7 +46,11 @@ INSERT INTO ingredient (id, name, stock) VALUES
 (7, 'Mayonesa', 15),
 (8, 'Mostaza', 10),
 (9, 'Pepino', 35),
-(10, 'Jamon', 20);
+(10, 'Jamon', 20),
+-- Ingredientes autocontenidos para productos simples
+(11, 'Alfajor', 50),
+(12, 'Galletitas', 40),
+(13, 'Papas Fritas', 30);
 
 -- =========================
 -- Tabla product
@@ -56,61 +61,76 @@ CREATE TABLE IF NOT EXISTS product (
     description VARCHAR(255) NOT NULL,
     category VARCHAR(255) NOT NULL,
     price NUMERIC(10,2) NOT NULL,
-    stock INT NOT NULL,
-    has_ingredients BOOLEAN NOT NULL
+    stock INT NOT NULL
 );
 
-INSERT INTO product (id, name, description, category, price, stock, has_ingredients) VALUES
-(1, 'Hamburguesa Clasica', 'Carne, queso y verduras', 'Comida', 350.0, 15, true),
-(2, 'Hamburguesa Doble', 'Doble carne y queso', 'Comida', 450.0, 10, true),
-(3, 'Veggie Burger', 'Solo vegetales frescos', 'Comida', 300.0, 12, true),
-(4, 'Hot Dog', 'Pan con salchicha y salsas', 'Comida', 200.0, 20, true),
-(5, 'Sandwich de Jamon', 'Jamon y queso', 'Comida', 180.0, 25, true),
-(6, 'Alfajor', 'Dulce de leche y chocolate', 'Kiosco',100.0, 50, false),
-(7, 'Galletitas', 'Varios sabores', 'Kiosco',80.0, 40, false),
-(8, 'Papas Fritas', 'Porcion mediana','Comida', 120.0, 30, false),
-(9, 'Ensalada Mixta', 'Lechuga, tomate, pepino', 'Comida',250.0, 15, true),
-(10, 'Hamburguesa Especial', 'Carne, queso, lechuga, tomate','Comida', 400.0, 8, true);
+INSERT INTO product (id, name, description, category, price, stock) VALUES
+(1, 'Hamburguesa Clasica', 'Carne, queso y verduras', 'Comida', 350.0, 15),
+(2, 'Hamburguesa Doble', 'Doble carne y queso', 'Comida', 450.0, 10),
+(3, 'Veggie Burger', 'Solo vegetales frescos', 'Comida', 300.0, 12),
+(4, 'Hot Dog', 'Pan con salchicha y salsas', 'Comida', 200.0, 20),
+(5, 'Sandwich de Jamon', 'Jamon y queso', 'Comida', 180.0, 25),
+(6, 'Alfajor', 'Dulce de leche y chocolate', 'Kiosco',100.0, 50),
+(7, 'Galletitas', 'Varios sabores', 'Kiosco',80.0, 40),
+(8, 'Papas Fritas', 'Porcion mediana','Comida', 120.0, 30),
+(9, 'Ensalada Mixta', 'Lechuga, tomate, pepino', 'Comida',250.0, 15),
+(10, 'Hamburguesa Especial', 'Carne, queso, lechuga, tomate','Comida', 400.0, 8);
 
 -- =========================
--- Tabla product_ingredient (join table)
+-- Tabla product_ingredient
 -- =========================
 CREATE TABLE IF NOT EXISTS product_ingredient (
     product_id INT NOT NULL,
     ingredient_id INT NOT NULL,
+    quantity INT NOT NULL,
     PRIMARY KEY (product_id, ingredient_id),
     FOREIGN KEY (product_id) REFERENCES product(id),
     FOREIGN KEY (ingredient_id) REFERENCES ingredient(id)
 );
 
--- Relaciones producto ↔ ingrediente
--- Hamburguesa Clasica
-INSERT INTO product_ingredient (product_id, ingredient_id) VALUES
-(1,1),(1,2),(1,3),(1,4),(1,5),(1,6);
+-- Relación producto ↔ ingrediente (incluyendo autocontenidos)
+-- Hamburguesas
+INSERT INTO product_ingredient (product_id, ingredient_id, quantity) VALUES
+(1, 1, 1),
+(1, 2, 1),
+(1, 3, 1),
+(1, 4, 1),
+(1, 5, 1),
+(1, 6, 1),
 
--- Hamburguesa Doble
-INSERT INTO product_ingredient (product_id, ingredient_id) VALUES
-(2,4),(2,5),(2,6);
+(2, 4, 1),
+(2, 5, 2),
+(2, 6, 1),
 
--- Veggie Burger
-INSERT INTO product_ingredient (product_id, ingredient_id) VALUES
-(3,1),(3,2),(3,3),(3,6);
+(3, 1, 1),
+(3, 2, 1),
+(3, 3, 1),
+(3, 6, 1),
 
--- Hot Dog
-INSERT INTO product_ingredient (product_id, ingredient_id) VALUES
-(4,6),(4,5),(4,7),(4,8);
+(4, 6, 1),
+(4, 5, 1),
+(4, 7, 1),
+(4, 8, 1),
 
--- Sandwich de Jamon
-INSERT INTO product_ingredient (product_id, ingredient_id) VALUES
-(5,4),(5,10),(5,6);
+(5, 4, 1),
+(5, 10,1),
+(5, 6, 2),
 
--- Ensalada Mixta
-INSERT INTO product_ingredient (product_id, ingredient_id) VALUES
-(9,1),(9,2),(9,9);
+(9, 1, 1),
+(9, 2, 1),
+(9, 9, 1),
 
--- Hamburguesa Especial
-INSERT INTO product_ingredient (product_id, ingredient_id) VALUES
-(10,1),(10,2),(10,4),(10,5),(10,6);
+(10,1, 1),
+(10,2, 1),
+(10,4, 1),
+(10,5, 1),
+(10,6, 1);
+
+-- Productos simples autocontenidos
+INSERT INTO product_ingredient (product_id, ingredient_id, quantity) VALUES
+(6, 11, 1),  -- Alfajor
+(7, 12, 1),  -- Galletitas
+(8, 13, 1);  -- Papas Fritas
 
 -- =========================
 -- Tabla combo
@@ -123,20 +143,16 @@ CREATE TABLE IF NOT EXISTS combo (
     available BOOLEAN NOT NULL
 );
 
--- =========================
--- Tabla combo_product (join table)
--- =========================
 CREATE TABLE IF NOT EXISTS combo_product (
     combo_id INT NOT NULL,
     product_id INT NOT NULL,
+    quantity INT NOT NULL,  -- cantidad del producto en el combo
     PRIMARY KEY (combo_id, product_id),
     FOREIGN KEY (combo_id) REFERENCES combo(id),
     FOREIGN KEY (product_id) REFERENCES product(id)
 );
 
--- =========================
 -- Inserciones de combos
--- =========================
 INSERT INTO combo (id, name, description, price, available) VALUES
 (1, 'Combo Hamburguesa + Papas + Gaseosa', 'Hamburguesa clásica con papas fritas y gaseosa', 800.00, TRUE),
 (2, 'Combo Doble Burger + Papas', 'Hamburguesa doble con papas fritas', 950.00, TRUE),
@@ -144,22 +160,109 @@ INSERT INTO combo (id, name, description, price, available) VALUES
 (4, 'Combo Hot Dog + Papas + Gaseosa', 'Hot dog con papas fritas y gaseosa', 750.00, TRUE),
 (5, 'Combo Milanesa + Puré + Agua', 'Milanesa con puré y agua mineral', 850.00, TRUE);
 
+-- Relaciones combo ↔ producto con quantity
+-- Combo 1: Hamburguesa + Papas + Gaseosa (1 unidad de cada)
+INSERT INTO combo_product (combo_id, product_id, quantity) VALUES
+(1, 1, 1),  -- Hamburguesa Clasica
+(1, 8, 1),  -- Papas Fritas
+(1, 7, 1);  -- Galletitas (postre simbólico)
+
+-- Combo 2: Doble Burger + Papas
+INSERT INTO combo_product (combo_id, product_id, quantity) VALUES
+(2, 2, 1),  -- Hamburguesa Doble
+(2, 8, 1);  -- Papas Fritas
+
+-- Combo 3: Veggie + Ensalada
+INSERT INTO combo_product (combo_id, product_id, quantity) VALUES
+(3, 3, 1),  -- Veggie Burger
+(3, 9, 1);  -- Ensalada Mixta
+
+-- Combo 4: Hot Dog + Papas
+INSERT INTO combo_product (combo_id, product_id, quantity) VALUES
+(4, 4, 1),  -- Hot Dog
+(4, 8, 1);  -- Papas Fritas
+
+-- Combo 5: Milanesa + Puré
+INSERT INTO combo_product (combo_id, product_id, quantity) VALUES
+(5, 5, 1),  -- Sandwich de Jamon (simula milanesa)
+(5, 9, 1);  -- Ensalada Mixta (simula puré)
+
 -- =========================
--- Relaciones combo ↔ producto
+-- Tabla promotion
 -- =========================
-INSERT INTO combo_product (combo_id, product_id) VALUES
-(1, 1),  -- Hamburguesa Clasica
-(1, 8),  -- Papas Fritas
-(1, 7),  -- Galletitas (postre simbólico)
+CREATE TABLE IF NOT EXISTS promotion (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) UNIQUE NOT NULL,
+    description TEXT NOT NULL,
+    price NUMERIC(10,2) NOT NULL,
+    available BOOLEAN NOT NULL
+);
 
-(2, 2),  -- Hamburguesa Doble
-(2, 8),  -- Papas Fritas
+-- =========================
+-- Tabla promotion_product
+-- =========================
+CREATE TABLE IF NOT EXISTS promotion_product (
+    promotion_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    PRIMARY KEY (promotion_id, product_id),
+    FOREIGN KEY (promotion_id) REFERENCES promotion(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES product(id)
+);
 
-(3, 3),  -- Veggie Burger
-(3, 9),  -- Ensalada Mixta
+-- =========================
+-- Tabla promotion_combo
+-- =========================
+CREATE TABLE IF NOT EXISTS promotion_combo (
+    promotion_id INT NOT NULL,
+    combo_id INT NOT NULL,
+    quantity INT NOT NULL,
+    PRIMARY KEY (promotion_id, combo_id),
+    FOREIGN KEY (promotion_id) REFERENCES promotion(id) ON DELETE CASCADE,
+    FOREIGN KEY (combo_id) REFERENCES combo(id)
+);
 
-(4, 4),  -- Hot Dog
-(4, 8),  -- Papas Fritas
+-- =========================
+-- Inserción de promociones
+-- =========================
 
-(5, 5),  -- Sandwich de Jamon (simula milanesa)
-(5, 9);  -- Ensalada Mixta (simula puré)
+INSERT INTO promotion (id, name, description, price, available) VALUES
+(1, 'Promo Verano', 'Hamburguesa clásica + papas + gaseosa', 750.00, TRUE),
+(2, 'Promo Doble Sabor', 'Combo Doble Burger + Alfajor', 999.00, TRUE),
+(3, 'Promo Veggie Fit', 'Veggie Burger + Ensalada + Agua', 850.00, TRUE),
+(4, 'Promo Kiosco', 'Galletitas + Alfajor', 160.00, TRUE),
+(5, 'Promo Familiar', '2 Combos + Papas extra', 1600.00, TRUE);
+
+-- =========================
+-- Relaciones promoción ↔ producto
+-- =========================
+
+-- Promo Verano: Hamburguesa + Papas + Gaseosa
+INSERT INTO promotion_product (promotion_id, product_id, quantity) VALUES
+(1, 1, 1),  -- Hamburguesa clásica
+(1, 8, 1),  -- Papas fritas
+(1, 7, 1);  -- Galletitas (postre simbólico)
+
+-- Promo Doble Sabor: Combo doble burger + Alfajor
+INSERT INTO promotion_combo (promotion_id, combo_id, quantity) VALUES
+(2, 2, 1);  -- Combo Doble Burger + Papas
+INSERT INTO promotion_product (promotion_id, product_id, quantity) VALUES
+(2, 6, 1);  -- Alfajor
+
+-- Promo Veggie Fit: Veggie + Ensalada + Agua
+INSERT INTO promotion_product (promotion_id, product_id, quantity) VALUES
+(3, 3, 1),  -- Veggie Burger
+(3, 9, 1),  -- Ensalada Mixta
+(3, 7, 1);  -- Galletitas como bebida simbólica
+
+-- Promo Kiosco: solo productos del kiosco
+INSERT INTO promotion_product (promotion_id, product_id, quantity) VALUES
+(4, 6, 1),  -- Alfajor
+(4, 7, 1);  -- Galletitas
+
+-- Promo Familiar: 2 combos + papas extra
+INSERT INTO promotion_combo (promotion_id, combo_id, quantity) VALUES
+(5, 1, 1),  -- Combo Hamburguesa + Papas + Gaseosa
+(5, 4, 1);  -- Combo Hot Dog + Papas + Gaseosa
+INSERT INTO promotion_product (promotion_id, product_id, quantity) VALUES
+(5, 8, 2);  -- Papas fritas extra

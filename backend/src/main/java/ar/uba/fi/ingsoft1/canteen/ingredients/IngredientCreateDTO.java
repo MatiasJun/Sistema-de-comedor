@@ -9,15 +9,10 @@ import java.util.stream.Collectors;
 
 record IngredientCreateDTO (
     @NotNull String name,
-    @NotNull int stock,
-    Set<Long> productsId
+    @NotNull int stock
 ){
-    public Ingredient asIngredient(Function<Long, Product> productFinder) {
-        Set<Product> products = productsId.stream()
-                .map(productFinder)
-                .collect(Collectors.toSet());
-
-        return new Ingredient(name, stock, products);
+    public Ingredient asIngredient (){
+        return new Ingredient(name, stock);
     }
 }
 

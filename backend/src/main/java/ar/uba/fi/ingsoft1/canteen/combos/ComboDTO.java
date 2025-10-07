@@ -1,6 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
-record ComboDTO (
+public record ComboDTO (
         long id,
         String name,
         String description,
