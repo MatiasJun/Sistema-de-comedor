@@ -41,14 +41,14 @@ class UserService implements UserDetailsService {
         return userRepository
                 .findByUsername(username)
                 .orElseThrow(() -> {
-                    var msg = String.format("Username '%s' not found", username);
+                    var msg = String.format("Usuario '%s' no encontrado", username);
                     return new UsernameNotFoundException(msg);
                 });
     }
 
     Optional<TokenDTO> createUser(UserCreateDTO data) {
         if (userRepository.findByUsername(data.username()).isPresent()) {
-            return loginUser(data);
+            throw new IllegalArgumentException("Este mail ya esta en uso, por favor intente con otro");
         } else {
             var user = data.asUser(passwordEncoder::encode);
             userRepository.save(user);
@@ -66,9 +66,9 @@ class UserService implements UserDetailsService {
     public Optional<User> updateUserAccessById(Long id, boolean hasAccess) {
         return userRepository.findById(id).map(user -> {
             if (hasAccess) {
-                user.setRole("ROLE.CASHER");
+                user.setRole("ROLE_CASHER");
             } else {
-                user.setRole("ROLE.PERSONAL");
+                user.setRole("ROLE_PERSONAL");
             }
             userRepository.save(user);
             return user;
