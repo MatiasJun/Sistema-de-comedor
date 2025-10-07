@@ -39,9 +39,6 @@ public class Product {
     private Set<ProductIngredient> productIngredients = new HashSet<>();
 
 
-    @ManyToMany(mappedBy = "products")
-    private Set<Combo> combos;
-
     public Product(String name, String description, String category, float price, int stock,  Set<ProductIngredient> productIngredient, Set <Combo> combos ) {
         this.name = name;
         this.description = description;
@@ -49,7 +46,6 @@ public class Product {
         this.price = price;
         this.stock = stock;
         this.productIngredients = productIngredient;
-        this.combos = combos;
     }
 
     public int getAvailableStock() {

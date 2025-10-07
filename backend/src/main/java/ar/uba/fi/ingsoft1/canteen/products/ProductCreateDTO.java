@@ -23,7 +23,7 @@ record ProductCreateDTO(
         Set<Long> combosId
 
 ) {
-    public Product asProduct(Function<Long, Ingredient> ingredientFinder, Function<Long, Combo> comboFinder) {
+    public Product asProduct(Function<Long, Ingredient> ingredientFinder) {
 
         Product product = new Product(name, description, category, price, stock, null, null);
 
@@ -37,12 +37,6 @@ record ProductCreateDTO(
                 .collect(Collectors.toSet());
         product.setProductIngredients(relations);
 
-
-        //Buscamos los combos en los cuales esta presente y lo seteamos en el Set
-        Set<Combo> combos = combosId.stream()
-                .map(comboFinder)
-                .collect(Collectors.toSet());
-        product.setCombos(combos);
 
         return product;
     }

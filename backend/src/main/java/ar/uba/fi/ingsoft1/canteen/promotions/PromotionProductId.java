@@ -11,7 +11,7 @@ import java.io.Serializable;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class PromotionTargetId implements Serializable {
+public class PromotionProductId implements Serializable {
     private Long promotionId;
-    private Long prodOrComboId;
+    private Long productId;
 }

@@ -35,9 +35,7 @@ class ProductService {
 
         Product product = data.asProduct(
                 id -> ingredientRepository.findById(id)
-                        .orElseThrow(() -> new IllegalArgumentException("Ingrediente no encontrado: " + id)),
-                id -> comboRepository.findById(id)
-                        .orElseThrow(() -> new IllegalArgumentException("Combo no encontrado: " + id))
+                        .orElseThrow(() -> new IllegalArgumentException("Ingrediente no encontrado: " + id))
         );
 
         return new ProductDTO(productRepository.save(product));

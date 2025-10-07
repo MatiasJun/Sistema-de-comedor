@@ -8,6 +8,6 @@ import java.util.Optional;
 
 public interface PromotionRepository extends JpaRepository<Promotion, Long>  {
 
-    List<Promotion> findByActiveTrue(); // ver que onda, podriamos obtener las promociones por las activas o no
+    List<Promotion> findByAvailableTrue(); // ver que onda, podriamos obtener las promociones por las activas o no
     Optional<Promotion> findByName(String name);
 }

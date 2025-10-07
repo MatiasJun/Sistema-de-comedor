@@ -20,10 +20,10 @@ record PromotionDTO (    long id,
                 promotion.getPrice(),
                 promotion.isAvailable(),
                 promotion.getPromotionProducts().stream()
-                        .map(pp -> new QuantityDTO(pp.getId().getProdOrComboId(), pp.getQuantity()))
+                        .map(pp -> new QuantityDTO(pp.getId().getPromotionId(), pp.getQuantity()))
                         .collect(Collectors.toSet()),
                 promotion.getPromotionProducts().stream()
-                        .map(pp -> new QuantityDTO(pp.getId().getProdOrComboId(), pp.getQuantity()))
+                        .map(pp -> new QuantityDTO(pp.getId().getPromotionId(), pp.getQuantity()))
                         .collect(Collectors.toSet())
         );
     }

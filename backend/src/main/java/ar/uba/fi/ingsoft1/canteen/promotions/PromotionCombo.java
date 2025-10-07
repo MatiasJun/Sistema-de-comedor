@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class PromotionCombo{
     @EmbeddedId
-    private PromotionTargetId id = new PromotionTargetId();
+    private PromotionComboId id = new PromotionComboId();
 
     @ManyToOne
     @MapsId("promotionId")
@@ -26,7 +26,7 @@ public class PromotionCombo{
     private int quantity;  // por ejemplo 2 en 2x1
 
     public PromotionCombo(Promotion promotion, Combo combo, int quantity) {
-        this.id = new PromotionTargetId(promotion.getId(),  combo.getId());
+        this.id = new PromotionComboId(promotion.getId(),  combo.getId());
         this.promotion = promotion;
         this.combo = combo;
         this.quantity = quantity;
