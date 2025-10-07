@@ -52,7 +52,8 @@ class UserService implements UserDetailsService {
         } else {
             var user = data.asUser(passwordEncoder::encode);
             userRepository.save(user);
-            return Optional.of(generateTokens(user));
+            return Optional.empty(); // no generamos las tokens de inicio de sesion
+            //return Optional.of(generateTokens(user));
         }
     }
 
