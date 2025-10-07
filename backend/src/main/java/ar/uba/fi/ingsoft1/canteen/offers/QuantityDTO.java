@@ -1,4 +1,4 @@
-package ar.uba.fi.ingsoft1.canteen.promotions;
+package ar.uba.fi.ingsoft1.canteen.offers;
 
 import jakarta.validation.constraints.NotNull;
 

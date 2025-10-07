@@ -3,7 +3,6 @@ package ar.uba.fi.ingsoft1.canteen.combos;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +11,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/combos")
@@ -23,7 +21,7 @@ public class ComboRestController {
     private final ComboService comboService;
 
     @GetMapping
-    @Operation(summary = "Obtain all combos")
+    @Operation(summary = "Obtain all combos, or combos with some filter name")
     public ResponseEntity<List<ComboDTO>> getCombos(ComboSearchDTO filter) {
         return ResponseEntity.ok(comboService.getCombos(filter));
     }
@@ -58,7 +56,7 @@ public class ComboRestController {
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     @PatchMapping("/{id}/enabled")
-    @Operation(summary = "Enable/disable combo")
+    @Operation(summary = "Turns enable-disable combo")
     public ResponseEntity<ComboDTO> toggleCombo(@PathVariable Long id, @RequestParam boolean enabled) {
         return comboService.setEnabled(id, enabled)
                 .map(ResponseEntity::ok)

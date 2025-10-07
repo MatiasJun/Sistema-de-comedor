@@ -1,4 +1,4 @@
-package ar.uba.fi.ingsoft1.canteen.promotions;
+package ar.uba.fi.ingsoft1.canteen.offers;
 
 import ar.uba.fi.ingsoft1.canteen.combos.Combo;
 import jakarta.persistence.*;
@@ -10,13 +10,13 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class PromotionCombo{
+public class OfferCombo {
     @EmbeddedId
-    private PromotionComboId id = new PromotionComboId();
+    private OfferComboId id = new OfferComboId();
 
     @ManyToOne
     @MapsId("promotionId")
-    private Promotion promotion;
+    private Offer offer;
 
     @ManyToOne
     @MapsId("comboId")
@@ -25,9 +25,9 @@ public class PromotionCombo{
     @Column(nullable = false)
     private int quantity;  // por ejemplo 2 en 2x1
 
-    public PromotionCombo(Promotion promotion, Combo combo, int quantity) {
-        this.id = new PromotionComboId(promotion.getId(),  combo.getId());
-        this.promotion = promotion;
+    public OfferCombo(Offer offer, Combo combo, int quantity) {
+        this.id = new OfferComboId(offer.getId(),  combo.getId());
+        this.offer = offer;
         this.combo = combo;
         this.quantity = quantity;
     }

@@ -1,7 +1,5 @@
-package ar.uba.fi.ingsoft1.canteen.promotions;
+package ar.uba.fi.ingsoft1.canteen.offers;
 
-import ar.uba.fi.ingsoft1.canteen.products.Product;
-import ar.uba.fi.ingsoft1.canteen.combos.Combo;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -14,7 +12,7 @@ import java.util.Set;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Promotion {
+public class Offer {
     @Id
     @GeneratedValue
     private Long id;
@@ -32,12 +30,12 @@ public class Promotion {
     private boolean available;
 
     @OneToMany(mappedBy = "promotion", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<PromotionProduct> promotionProducts = new HashSet<>();
+    private Set<OfferProduct> offerProducts = new HashSet<>();
 
     @OneToMany(mappedBy = "promotion", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<PromotionCombo> promotionCombos = new HashSet<>();
+    private Set<OfferCombo> offerCombos = new HashSet<>();
 
-    public Promotion(String name, String description, float price, boolean available) {
+    public Offer(String name, String description, float price, boolean available) {
         this.name = name;
         this.description = description;
         this.price = price;

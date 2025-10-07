@@ -1,4 +1,4 @@
-package ar.uba.fi.ingsoft1.canteen.promotions;
+package ar.uba.fi.ingsoft1.canteen.offers;
 
 import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
@@ -11,7 +11,7 @@ import java.io.Serializable;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class PromotionComboId implements Serializable {
+public class OfferProductId implements Serializable {
     private Long promotionId;
-    private Long comboId;
+    private Long productId;
 }

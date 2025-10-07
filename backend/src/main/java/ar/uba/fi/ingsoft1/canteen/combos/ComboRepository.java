@@ -1,7 +1,5 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
-
-import ar.uba.fi.ingsoft1.canteen.products.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

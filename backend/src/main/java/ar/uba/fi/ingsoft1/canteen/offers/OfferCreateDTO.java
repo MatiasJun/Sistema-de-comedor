@@ -1,4 +1,4 @@
-package ar.uba.fi.ingsoft1.canteen.promotions;
+package ar.uba.fi.ingsoft1.canteen.offers;
 
 import ar.uba.fi.ingsoft1.canteen.products.Product;
 import ar.uba.fi.ingsoft1.canteen.combos.Combo;
@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-record PromotionCreateDTO(
+public record OfferCreateDTO(
         @NotNull String name,
         @NotNull String description,
         @NotNull float price,
@@ -17,33 +17,33 @@ record PromotionCreateDTO(
         Set<QuantityDTO> combos
 ) {
 
-    public Promotion asPromotion(Function<Long, Product> productFinder,
-                                 Function<Long, Combo> comboFinder) {
+    public Offer asOffer(Function<Long, Product> productFinder,
+                             Function<Long, Combo> comboFinder) {
 
-        Promotion promotion = new Promotion(name, description, price, available);
+        Offer offer = new Offer(name, description, price, available);
 
         if (products != null) {
-            Set<PromotionProduct> promotionProducts = products.stream()
-                    .map(pq -> new PromotionProduct(
-                            promotion,
+            Set<OfferProduct> offerProducts = products.stream()
+                    .map(pq -> new OfferProduct(
+                            offer,
                             productFinder.apply(pq.id()),
                             pq.quantity()
                     ))
                     .collect(Collectors.toSet());
-            promotion.setPromotionProducts(promotionProducts);
+            offer.setOfferProducts(offerProducts);
         }
 
         if (combos != null) {
-            Set<PromotionCombo> promotionCombos = combos.stream()
-                    .map(cq -> new PromotionCombo(
-                            promotion,
+            Set<OfferCombo> offerCombos = combos.stream()
+                    .map(cq -> new OfferCombo(
+                            offer,
                             comboFinder.apply(cq.id()),
                             cq.quantity()
                     ))
                     .collect(Collectors.toSet());
-            promotion.setPromotionCombos(promotionCombos);
+            offer.setOfferCombos(offerCombos);
         }
 
-        return promotion;
+        return offer;
     }
 }
