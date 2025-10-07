@@ -20,10 +20,10 @@ public record OfferDTO(long id,
                 offer.getPrice(),
                 offer.isAvailable(),
                 offer.getOfferProducts().stream()
-                        .map(pp -> new QuantityDTO(pp.getId().getPromotionId(), pp.getQuantity()))
+                        .map(pp -> new QuantityDTO(pp.getId().getOfferId(), pp.getQuantity()))
                         .collect(Collectors.toSet()),
                 offer.getOfferProducts().stream()
-                        .map(pp -> new QuantityDTO(pp.getId().getPromotionId(), pp.getQuantity()))
+                        .map(pp -> new QuantityDTO(pp.getId().getOfferId(), pp.getQuantity()))
                         .collect(Collectors.toSet())
         );
     }

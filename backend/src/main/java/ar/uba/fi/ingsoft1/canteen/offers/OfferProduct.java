@@ -15,7 +15,7 @@ public class OfferProduct {
     private OfferProductId id;
 
     @ManyToOne
-    @MapsId("promotionId")
+    @MapsId("offerId")
     private Offer offer;
 
     @ManyToOne
