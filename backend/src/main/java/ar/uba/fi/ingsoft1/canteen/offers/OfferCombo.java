@@ -15,7 +15,7 @@ public class OfferCombo {
     private OfferComboId id = new OfferComboId();
 
     @ManyToOne
-    @MapsId("promotionId")
+    @MapsId("offerId")
     private Offer offer;
 
     @ManyToOne

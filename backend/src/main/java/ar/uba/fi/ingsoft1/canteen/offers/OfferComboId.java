@@ -12,6 +12,6 @@ import java.io.Serializable;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OfferComboId implements Serializable {
-    private Long promotionId;
+    private Long offerId;
     private Long comboId;
 }
