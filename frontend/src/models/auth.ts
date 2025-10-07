@@ -29,6 +29,7 @@ export const StudentRegister = z.object({
   address: requiredString("La dirección es obligatoria").max(100, "La dirección no puede exceder los 100 caracteres."),
   age: age,
   gender,
+  role
 });
 export type StudentRegisterType = z.infer<typeof StudentRegister>;
 
