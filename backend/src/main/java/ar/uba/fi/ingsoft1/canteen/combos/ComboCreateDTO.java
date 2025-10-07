@@ -12,7 +12,7 @@ record ProductQuantityDTO(
         @NotNull Integer quantity
 ) {}
 
-record ComboCreateDTO (
+public record ComboCreateDTO (
         @NotNull String name,
         @NotNull String description,
         @NotNull float price,

@@ -2,7 +2,7 @@ package ar.uba.fi.ingsoft1.canteen.combos;
 
 import java.util.Optional;
 
-record ComboUpdateDTO (
+public record ComboUpdateDTO (
     Optional<Float> price
 ) {
     public Combo applyTo(Combo combo) {

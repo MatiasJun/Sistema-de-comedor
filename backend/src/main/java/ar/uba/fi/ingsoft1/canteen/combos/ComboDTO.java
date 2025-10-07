@@ -1,5 +1,7 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
+import ar.uba.fi.ingsoft1.canteen.products.Product;
+
 public record ComboDTO (
         long id,
         String name,
@@ -10,5 +12,7 @@ public record ComboDTO (
     public ComboDTO(Combo combo){
         this(combo.getId(), combo.getName(), combo.getDescription(), combo.getPrice(), combo.isAvailable());
     }
+
+
 }
 

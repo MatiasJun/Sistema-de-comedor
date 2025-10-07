@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -27,6 +28,7 @@ public class Combo {
     @Column(nullable = false)
     private float price;
 
+    @Setter
     @Column(nullable = false)
     private boolean available;
 

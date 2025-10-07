@@ -5,12 +5,30 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
 public class ComboService {
     private final ComboRepository comboRepository;
     private final ProductRepository productRepository;
+
+
+
+    public List<ComboDTO> getCombos(ComboSearchDTO filter) {
+        return comboRepository
+                .findByNameContainingAvailable(filter.name().orElse(""))
+                .stream()
+                .map(ComboDTO::new)
+                .toList();
+    }
+
+    public Optional<ComboDTO> getComboById(long id) {
+        return comboRepository.findById(id).map(ComboDTO::new);
+    }
+
 
     public ComboDTO createCombo(ComboCreateDTO dto) {
         Combo combo = dto.asCombo(id ->
@@ -19,4 +37,24 @@ public class ComboService {
         );
         return new ComboDTO(comboRepository.save(combo));
     }
+
+
+    public Optional<ComboDTO> updateCombo(Long id, ComboUpdateDTO update) {
+        return comboRepository.findById(id)
+                .map(update::applyTo)
+                .map(comboRepository::save)
+                .map(ComboDTO::new);
+    }
+
+
+    public Optional<ComboDTO> setEnabled(Long id, boolean enabled) {
+        return comboRepository.findById(id)
+                .map(combo -> {
+                    combo.setAvailable(enabled);
+                    return comboRepository.save(combo);
+                })
+                .map(ComboDTO::new);
+    }
+
+
 }
