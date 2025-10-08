@@ -2,6 +2,7 @@ package ar.uba.fi.ingsoft1.canteen.products;
 
 import ar.uba.fi.ingsoft1.canteen.combos.ComboRepository;
 import ar.uba.fi.ingsoft1.canteen.ingredients.IngredientRepository;
+import ar.uba.fi.ingsoft1.canteen.offers.OfferDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,4 +49,16 @@ class ProductService {
                 .map(productRepository::save)
                 .map(ProductDTO::new);
     }
+
+
+    public Optional<ProductDTO> checkProductAvailable(Long id) {
+        return productRepository.findById(id)
+                .map(product -> {
+                    product.checkAvailable();
+                    return productRepository.save(product);
+                })
+                .map(ProductDTO::new);
+    }
+
+
 }

@@ -34,18 +34,22 @@ public class Product {
         @Column(nullable = false)
         private int stock;
 
+        @Column(nullable = false)
+        private boolean available;
+
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<ProductIngredient> productIngredients = new HashSet<>();
 
 
-    public Product(String name, String description, String category, float price, int stock,  Set<ProductIngredient> productIngredient, Set <Combo> combos ) {
+    public Product(String name, String description, String category, float price, int stock,  Set<ProductIngredient> productIngredient, Set <Combo> combos, boolean available) {
         this.name = name;
         this.description = description;
         this.category = category;
         this.price = price;
         this.stock = stock;
         this.productIngredients = productIngredient;
+        this.available = available;
     }
 
     public int getAvailableStock() {
@@ -55,4 +59,10 @@ public class Product {
                 .min()
                 .orElse(0);
     }
+
+    public void checkAvailable() {
+        this.available = getAvailableStock() > 0;
+    }
+
+
 }
