@@ -29,10 +29,10 @@ public class Offer {
     @Column(nullable = false)
     private boolean available;
 
-    @OneToMany(mappedBy = "promotion", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "offer", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<OfferProduct> offerProducts = new HashSet<>();
 
-    @OneToMany(mappedBy = "promotion", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "offer", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<OfferCombo> offerCombos = new HashSet<>();
 
     public Offer(String name, String description, float price, boolean available) {

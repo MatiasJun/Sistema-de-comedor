@@ -23,7 +23,7 @@ known to be successful.
    The default database is the one exposed by the docker-compose, which can be started with
 
    ```bash
-   docker-compose up -d db
+   docker compose up -d db
    ```
 
 2. After compiling:

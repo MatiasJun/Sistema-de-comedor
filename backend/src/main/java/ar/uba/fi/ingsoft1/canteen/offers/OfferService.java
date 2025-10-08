@@ -26,7 +26,7 @@ public class OfferService {
     public List<OfferDTO> getOffers(OfferSearchDTO filter, Boolean Available) {
         if(Available) {
             return  offerRepository
-                    .findByNameContainingAndAvailable(filter.name().orElse(""))
+                    .findByName(filter.name().orElse(""))
                     .stream()
                     .map(OfferDTO::new)
                     .toList();
