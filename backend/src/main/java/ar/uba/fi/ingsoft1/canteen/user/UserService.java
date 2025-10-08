@@ -37,17 +37,17 @@ class UserService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String mail) throws UsernameNotFoundException {
         return userRepository
-                .findByUsername(username)
+                .findByMail(mail)
                 .orElseThrow(() -> {
-                    var msg = String.format("Usuario '%s' no encontrado", username);
+                    var msg = String.format("Email '%s' no encontrado", mail);
                     return new UsernameNotFoundException(msg);
                 });
     }
 
     Optional<TokenDTO> createUser(UserCreateDTO data) {
-        if (userRepository.findByUsername(data.mail()).isPresent()) {
+        if (userRepository.findByMail(data.mail()).isPresent()) {
             throw new IllegalArgumentException("Este mail ya esta en uso, por favor intente con otro");
         } else {
             var user = data.asUser(passwordEncoder::encode);
@@ -58,7 +58,7 @@ class UserService implements UserDetailsService {
     }
 
     Optional<TokenDTO> loginUser(UserCredentials data) {
-        Optional<User> maybeUser = userRepository.findByUsername(data.mail());
+        Optional<User> maybeUser = userRepository.findByMail(data.mail());
         return maybeUser
                 .filter(user -> passwordEncoder.matches(data.password(), user.getPassword()))
                 .map(this::generateTokens);

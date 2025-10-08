@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface OfferRepository extends JpaRepository<Offer, Long>  {
 
-    Optional<Offer> findByNameContainingAndAvailable(String name);
+    Optional<Offer> findByName(String name);
 }
