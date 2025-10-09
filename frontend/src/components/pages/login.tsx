@@ -25,7 +25,6 @@ export default function Login() {
   const onSubmit = async (data: UserLoginType) => {
     const response = await userService.userLogin(data);
     if (!response) {
-      toast.error("Error del servidor intenta más tarde.");
       return;
     }
     setSession(response);
