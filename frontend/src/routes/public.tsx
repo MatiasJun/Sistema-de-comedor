@@ -8,7 +8,7 @@ export function PublicRouter() {
   return (
     <Router>
         <Routes>
-          <Route path="/" element={<Navigate to="/register" replace />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<PageWrapper Component={Login} title="Login" />} />
           <Route path="/register" element={<PageWrapper Component={Register} title="Registro" />} />
         </Routes>
