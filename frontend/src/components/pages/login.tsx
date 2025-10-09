@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { NavLink, useNavigate } from "react-router";
 
-import { UserLogin, UserLoginType } from "@/models/auth";
+import { UserLogin, UserLoginType } from "@/models/login";
 import { userService } from "@/services/user";
 import { useSessionStore } from "@/store/session";
 
