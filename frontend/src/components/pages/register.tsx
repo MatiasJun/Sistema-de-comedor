@@ -8,8 +8,24 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StudentRegister, StudentRegisterType } from "@/models/auth";
-import { GENDER_SELECT } from "@/services/user";
 import { FieldError } from "../ui/field-error";
+import { userService } from "@/services/user";
+import toast from "react-hot-toast";
+
+const GENDER_SELECT = [
+  {
+    label: "Hombre",
+    value: "MALE"
+  },
+  {
+    label: "Mujer",
+    value: "FEMALE"
+  },
+  {
+    label: "Otro",
+    value: "OTHER"
+  }
+]
 
 export default function Register() {
   const {
@@ -19,16 +35,17 @@ export default function Register() {
     formState: { errors },
   } = useForm<StudentRegisterType>({
     resolver: zodResolver(StudentRegister),
+    defaultValues: {
+      role: "STUDENT"
+    }
   });
   const navigate = useNavigate();
-  // const setSession = useSessionStore((store) => store.setSession);
-  const onSubmit = (data: StudentRegisterType) => {
-    // const response = await login(data.email, data.password);
-    // setSession({ token: response.data.access_token });
-    navigate("/login");
-    console.log("epale men");
-
-    console.log(data);
+  const onSubmit = async (data: StudentRegisterType) => {
+    const response = await userService.studentRegister(data);
+    if (response) {
+      navigate("/login");
+      toast.success("Te registraste exitosamente!");
+    }
   };
 
   return (
@@ -74,10 +91,10 @@ export default function Register() {
               className="placeholder-placeholder-light"
               type="email"
               aria-label="Campo para rellenar con tu email"
-              error={errors.email}
+              error={errors.mail}
               placeholder="liomessi@example.com"
               required
-              {...register("email")}
+              {...register("mail")}
             />
           </InputLabelGroup>
           <InputLabelGroup>
