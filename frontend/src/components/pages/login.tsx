@@ -1,33 +1,36 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Label } from "@radix-ui/react-label";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 import { NavLink, useNavigate } from "react-router";
+
+import { UserLogin, UserLoginType } from "@/models/auth";
+import { userService } from "@/services/user";
+import { useSessionStore } from "@/store/session";
 
 import { InputLabelGroup } from "../molecules/input-label-group";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
-import { StudentLogin, StudentLoginType } from "@/models/auth";
 
 export default function Login() {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<StudentLoginType>({
-    resolver: zodResolver(StudentLogin),
-    defaultValues: {
-      role: "STUDENT"
-    }
+  } = useForm<UserLoginType>({
+    resolver: zodResolver(UserLogin),
   });
   const navigate = useNavigate();
-  // const setSession = useSessionStore((store) => store.setSession);
-  const onSubmit = (data: StudentLoginType) => {
-    // const response = await login(data.email, data.password);
-    // setSession({ token: response.data.access_token });
-    navigate("/login");
-    console.log("epale men");
-
-    console.log(data);
+  const setSession = useSessionStore((store) => store.setSession);
+  const onSubmit = async (data: UserLoginType) => {
+    const response = await userService.userLogin(data);
+    if (!response) {
+      toast.error("Error del servidor intenta más tarde.");
+      return;
+    }
+    setSession(response);
+    navigate("/");
+    toast.success("Iniciaste sesión correctamente");
   };
   return (
     <section className="w-full min-h-dvh flex justify-center items-center p-8">
@@ -39,33 +42,33 @@ export default function Login() {
           onSubmit={handleSubmit(onSubmit)}
           noValidate
         >
-            <InputLabelGroup>
-              <Label htmlFor="email">Email</Label>
-              <Input
-                type="email"
-                aria-label="Campo para rellenar con tu email"
-                error={errors.mail}
-                placeholder="liomessi@example.com"
-                required
-                {...register("mail")}
-              />
-            </InputLabelGroup>
-            <InputLabelGroup>
-              <Label htmlFor="password">Contraseña</Label>
-              <Input
-                type="password"
-                aria-label="Campo para rellenar con tu apellido"
-                error={errors.password}
-                placeholder="Messi"
-                required
-                {...register("password")}
-              />
-            </InputLabelGroup>
-            <p className=" self-end">
-              <a className="font-medium text-primary hover:text-primary/90" href="#">
-                ¿Olvidaste tu contraseña?
-              </a>
-            </p>
+          <InputLabelGroup>
+            <Label htmlFor="email">Email</Label>
+            <Input
+              type="email"
+              aria-label="Campo para rellenar con tu email"
+              error={errors.mail}
+              placeholder="liomessi@example.com"
+              required
+              {...register("mail")}
+            />
+          </InputLabelGroup>
+          <InputLabelGroup>
+            <Label htmlFor="password">Contraseña</Label>
+            <Input
+              type="password"
+              aria-label="Campo para rellenar con tu apellido"
+              error={errors.password}
+              placeholder="Messi"
+              required
+              {...register("password")}
+            />
+          </InputLabelGroup>
+          <p className=" self-end">
+            <a className="font-medium text-primary hover:text-primary/90" href="#">
+              ¿Olvidaste tu contraseña?
+            </a>
+          </p>
           <Button className="w-full  cursor-pointer text-white font-bold px-8 py-6 rounded-lg" type="submit">
             Iniciar Sesión
           </Button>
