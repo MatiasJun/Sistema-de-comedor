@@ -33,7 +33,7 @@ class SessionRestController {
     @Operation(summary = "Log in, creating a new session")
     @ResponseStatus(HttpStatus.CREATED)
     @ApiResponse(responseCode = "401", description = "Invalid username or password supplied", content = @Content)
-    public TokenDTO login(
+    public UserLoginResponseDTO login(
             @Valid @NonNull @RequestBody UserLoginDTO data
     ) throws MethodArgumentNotValidException {
         return userService

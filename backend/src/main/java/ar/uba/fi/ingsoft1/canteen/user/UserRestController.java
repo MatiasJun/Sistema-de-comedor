@@ -13,6 +13,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/users")
 @Tag(name = "1 - Users")
@@ -41,12 +43,11 @@ class UserRestController {
     @Operation(summary = "User login")
     @ResponseStatus(HttpStatus.OK)
     @ApiResponse(responseCode = "401", description = "Invalid credentials", content = @Content)
-    ResponseEntity<TokenDTO> login(
-            @Valid @NonNull @RequestBody UserLoginDTO data
-    ) throws MethodArgumentNotValidException {
-        return userService.loginUser(data)
-                .map(tk -> ResponseEntity.status(HttpStatus.OK).body(tk))
-                .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+    public ResponseEntity<UserLoginResponseDTO> login(@Valid @NonNull @RequestBody UserLoginDTO data) {
+            return userService.loginUser(data)
+                    .map(ResponseEntity::ok)
+                    .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+
     }
 
 
