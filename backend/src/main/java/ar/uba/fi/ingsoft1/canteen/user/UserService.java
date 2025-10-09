@@ -82,12 +82,24 @@ class UserService implements UserDetailsService {
     }
 
 
-    public Optional<TokenDTO> loginUser(UserLoginDTO data) {
+    public Optional<UserLoginResponseDTO> loginUser(UserLoginDTO data) {
         return userRepository.findByMail(data.mail())
                 .filter(user -> passwordEncoder.matches(data.password(), user.getPassword()))
-                .filter(User::isVerified)
-                .map(this::generateTokens);
+                .map(user -> {
+                    if (!user.isVerified()) {
+                        throw new UnverifiedUserException("El usuario aún no verificó su cuenta.");
+                    }
+                    TokenDTO tokens = generateTokens(user);
+                    return new UserLoginResponseDTO(
+                            user.getName(),
+                            user.getSurname(),
+                            user.getRole(),
+                            tokens.accessToken(),
+                            tokens.refreshToken()
+                    );
+                });
     }
+
 
 
     public Optional<User> updateUserAccessById(Long id, boolean hasAccess) {
@@ -122,16 +134,12 @@ class UserService implements UserDetailsService {
 
         User user = maybeUser.get();
 
-        // Si ya está verificado, no reenviamos
         if (user.isVerified()) return false;
 
-        // Generar nuevo token de verificación
         RefreshToken verificationToken = refreshTokenService.createFor(user);
 
-        // Armar link con el token
-        String link = "https://tuservidor.com/users/verify?token=" + verificationToken.getValue();
+        String link = "https://localhost:8080/users/verify?token=" + verificationToken.getValue();
 
-        // Enviar mail
         emailService.sendMail(
                 user.getMail(),
                 "Verificación de cuenta",
