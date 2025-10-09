@@ -4,6 +4,8 @@ import ar.uba.fi.ingsoft1.canteen.config.security.JwtService;
 import ar.uba.fi.ingsoft1.canteen.config.security.JwtUserDetails;
 import ar.uba.fi.ingsoft1.canteen.user.refresh_token.RefreshToken;
 import ar.uba.fi.ingsoft1.canteen.user.refresh_token.RefreshTokenService;
+import ar.uba.fi.ingsoft1.canteen.user.verification_token.VerificationToken;
+import ar.uba.fi.ingsoft1.canteen.user.verification_token.VerificationTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -22,18 +24,22 @@ class UserService implements UserDetailsService {
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
     private final RefreshTokenService refreshTokenService;
+    private final EmailService emailService;
+    private final VerificationTokenService verificationTokenService;
 
     @Autowired
     UserService(
             JwtService jwtService,
             PasswordEncoder passwordEncoder,
             UserRepository userRepository,
-            RefreshTokenService refreshTokenService
+            RefreshTokenService refreshTokenService, EmailService emailService, VerificationTokenService verificationTokenService
     ) {
         this.jwtService = jwtService;
         this.passwordEncoder = passwordEncoder;
         this.userRepository = userRepository;
         this.refreshTokenService = refreshTokenService;
+        this.emailService = emailService;
+        this.verificationTokenService = verificationTokenService;
     }
 
     @Override
@@ -46,23 +52,43 @@ class UserService implements UserDetailsService {
                 });
     }
 
-    Optional<TokenDTO> createUser(UserCreateDTO data) {
+    public Optional<TokenDTO> createUser(UserCreateDTO data) {
         if (userRepository.findByMail(data.mail()).isPresent()) {
-            throw new IllegalArgumentException("Este mail ya esta en uso, por favor intente con otro");
-        } else {
-            var user = data.asUser(passwordEncoder::encode);
-            userRepository.save(user);
-            return Optional.empty(); // no generamos las tokens de inicio de sesion
-            //return Optional.of(generateTokens(user));
+            throw new IllegalArgumentException("Este mail ya está en uso.");
         }
+        var user = data.asUser(passwordEncoder::encode);
+        user.setVerified(false);
+        userRepository.save(user);
+
+        var token = verificationTokenService.createFor(user);
+        String verificationLink = "http://localhost:8080/users/verify?token=" + token.getValue();
+
+        emailService.sendMail(
+                user.getMail(),
+                "Verificación de cuenta - Comedor Universitario",
+                """
+                ¡Hola %s!
+                
+                Bienvenido al sistema del comedor universitario.
+                Por favor verificá tu cuenta haciendo clic en el siguiente enlace:
+                
+                %s
+                
+                Este enlace expirará en 24 horas.
+                """.formatted(user.getUsername(), verificationLink)
+        );
+
+        return Optional.of(new TokenDTO(null, token.getValue()));
     }
 
-    Optional<TokenDTO> loginUser(UserCredentials data) {
-        Optional<User> maybeUser = userRepository.findByMail(data.mail());
-        return maybeUser
+
+    public Optional<TokenDTO> loginUser(UserLoginDTO data) {
+        return userRepository.findByMail(data.mail())
                 .filter(user -> passwordEncoder.matches(data.password(), user.getPassword()))
+                .filter(User::isVerified)
                 .map(this::generateTokens);
     }
+
 
     public Optional<User> updateUserAccessById(Long id, boolean hasAccess) {
         return userRepository.findById(id).map(user -> {
@@ -75,6 +101,49 @@ class UserService implements UserDetailsService {
             return user;
         });
     }
+
+
+    public boolean verifyUser(String tokenValue) {
+        return verificationTokenService.findByValue(tokenValue)
+                .filter(VerificationToken::isValid)
+                .map(token -> {
+                    User user = token.getUser();
+                    user.setVerified(true);
+                    userRepository.save(user);
+                    return true;
+                })
+                .orElse(false);
+    }
+
+    public boolean resendVerificationMail(String mail) {
+        Optional<User> maybeUser = userRepository.findByMail(mail);
+
+        if (maybeUser.isEmpty()) return false;
+
+        User user = maybeUser.get();
+
+        // Si ya está verificado, no reenviamos
+        if (user.isVerified()) return false;
+
+        // Generar nuevo token de verificación
+        RefreshToken verificationToken = refreshTokenService.createFor(user);
+
+        // Armar link con el token
+        String link = "https://tuservidor.com/users/verify?token=" + verificationToken.getValue();
+
+        // Enviar mail
+        emailService.sendMail(
+                user.getMail(),
+                "Verificación de cuenta",
+                "Hola " + user.getName() + ",\n\n" +
+                        "Por favor verificá tu cuenta haciendo clic en el siguiente enlace:\n" +
+                        link + "\n\n" +
+                        "Si no solicitaste esta cuenta, ignorá este correo."
+        );
+
+        return true;
+    }
+
 
 
 

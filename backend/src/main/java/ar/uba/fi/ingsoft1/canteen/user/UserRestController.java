@@ -42,7 +42,7 @@ class UserRestController {
     @ResponseStatus(HttpStatus.OK)
     @ApiResponse(responseCode = "401", description = "Invalid credentials", content = @Content)
     ResponseEntity<TokenDTO> login(
-            @Valid @NonNull @RequestBody UserCredentials data
+            @Valid @NonNull @RequestBody UserLoginDTO data
     ) throws MethodArgumentNotValidException {
         return userService.loginUser(data)
                 .map(tk -> ResponseEntity.status(HttpStatus.OK).body(tk))
@@ -63,6 +63,28 @@ class UserRestController {
         return userService.updateUserAccessById(id, accessDTO.hasAccess())
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    }
+
+
+    @PostMapping("/forward-verification")
+    @Operation(summary = "Reenviar mail de verificación")
+    public ResponseEntity<String> sendVerificationMail(@RequestParam String mail) {
+        return userService.resendVerificationMail(mail)
+                ? ResponseEntity.ok("Correo de verificación reenviado.")
+                : ResponseEntity.status(HttpStatus.NOT_FOUND).body("Usuario no encontrado o ya verificado.");
+    }
+
+
+    @GetMapping("/verify")
+    @Operation(summary = "Verificar cuenta de usuario mediante token")
+    public ResponseEntity<String> verifyUser(@RequestParam("token") String token) {
+        boolean verified = userService.verifyUser(token);
+        if (verified) {
+            return ResponseEntity.ok("Cuenta verificada exitosamente Ya podés iniciar sesión.");
+        } else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Token inválido o expirado");
+        }
     }
 
 //

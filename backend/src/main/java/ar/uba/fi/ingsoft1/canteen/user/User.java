@@ -14,13 +14,14 @@ import java.util.List;
 @NoArgsConstructor
 @Data
 @AllArgsConstructor
-public class User implements UserDetails, UserCredentials {
+public class User implements UserDetails {
 
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Getter
     @Column(unique = true, nullable = false)
     private String mail;
 
@@ -44,6 +45,12 @@ public class User implements UserDetails, UserCredentials {
     @Column(nullable = false)
     private int age;
 
+
+    @Column(nullable = false)
+    @Setter
+    private boolean verified = false;
+
+
     @Getter
     @Setter
     @Enumerated(EnumType.STRING)
@@ -59,16 +66,7 @@ public class User implements UserDetails, UserCredentials {
         this.gender = gender;
         this.age = age;
         this.role = role;
-    }
-
-    @Override
-    public String mail() {
-        return this.mail;
-    }
-
-    @Override
-    public String password() {
-        return this.password;
+        this.verified = false;
     }
 
     @Override
