@@ -33,10 +33,17 @@ export const StudentRegister = z.object({
 });
 export type StudentRegisterType = z.infer<typeof StudentRegister>;
 
-export const StudentLogin = z.object({
+export const UserLogin = z.object({
   mail: mail,
   password: password,
-  role: role,
+});
+export type UserLoginType = z.infer<typeof UserLogin>;
+
+export const UserLoginResponse = z.object({
+  accessToken: z.string(),
+  refreshToken: z.string()
+
 });
 
-export type StudentLoginType = z.infer<typeof StudentLogin>;
+export type UserLoginResponseType = z.infer<typeof UserLoginResponse>;
+
