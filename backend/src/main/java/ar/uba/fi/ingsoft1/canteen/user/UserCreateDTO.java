@@ -12,8 +12,7 @@ public record UserCreateDTO(
         @Min(18) @Max(100) int age,
         @NotNull Gender gender,
         @Size(min = 8, max = 20) String password,
-        @NotNull Role role,
-        @NotNull boolean verified
+        @NotNull Role role
 )  {
     public User asUser(Function<String, String> encryptPassword) {
         return new User(mail,

@@ -24,6 +24,7 @@ public class SecurityConfig {
 
     public static final String[] PUBLIC_ENDPOINTS = {"/users", "/sessions", "/users/verify", "/users/login", "/users/forward-verification"};
 
+
     private final JwtAuthFilter authFilter;
 
     @Autowired
@@ -45,9 +46,11 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/v3/api-docs/**").permitAll()
                         .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
-                        .requestMatchers(HttpMethod.POST, "/brands").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/combos").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/offers").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/products").hasRole("ADMIN")
-                        .requestMatchers("/brands/**").authenticated()
+                        .requestMatchers("/combos/**").authenticated()
+                        .requestMatchers("/offers/**").authenticated()
                         .requestMatchers("/products/**").authenticated()
                         .anyRequest().denyAll())
                 .sessionManagement(sessionManager -> sessionManager
