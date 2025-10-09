@@ -15,15 +15,15 @@ import toast from "react-hot-toast";
 const GENDER_SELECT = [
   {
     label: "Hombre",
-    value: "male"
+    value: "MALE"
   },
   {
     label: "Mujer",
-    value: "female"
+    value: "FEMALE"
   },
   {
     label: "Otro",
-    value: "other"
+    value: "OTHER"
   }
 ]
 
@@ -36,7 +36,7 @@ export default function Register() {
   } = useForm<StudentRegisterType>({
     resolver: zodResolver(StudentRegister),
     defaultValues: {
-      role: "student"
+      role: "STUDENT"
     }
   });
   const navigate = useNavigate();
@@ -91,10 +91,10 @@ export default function Register() {
               className="placeholder-placeholder-light"
               type="email"
               aria-label="Campo para rellenar con tu email"
-              error={errors.email}
+              error={errors.mail}
               placeholder="liomessi@example.com"
               required
-              {...register("email")}
+              {...register("mail")}
             />
           </InputLabelGroup>
           <InputLabelGroup>

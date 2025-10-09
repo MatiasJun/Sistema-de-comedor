@@ -16,7 +16,7 @@ export default function Login() {
   } = useForm<StudentLoginType>({
     resolver: zodResolver(StudentLogin),
     defaultValues: {
-      role: "student"
+      role: "STUDENT"
     }
   });
   const navigate = useNavigate();
@@ -44,10 +44,10 @@ export default function Login() {
               <Input
                 type="email"
                 aria-label="Campo para rellenar con tu email"
-                error={errors.email}
+                error={errors.mail}
                 placeholder="liomessi@example.com"
                 required
-                {...register("email")}
+                {...register("mail")}
               />
             </InputLabelGroup>
             <InputLabelGroup>

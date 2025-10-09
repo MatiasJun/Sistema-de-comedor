@@ -2,12 +2,12 @@ import * as z from "zod";
 
 const requiredString = (msg: string) => z.string().min(1, msg);
 
-const email = z.email("El email debe ser válido").min(1, "El email es obligatorio");
+const mail = z.email("El email debe ser válido").min(1, "El email es obligatorio");
 
 const password = requiredString("La contraseña es obligatoria")
   .min(8, "La contraseña debe tener al menos 8 caracteres");
 
-const gender = z.enum(["male", "female", "other"], { error: "El género es obligatorio" });
+const gender = z.enum(["MALE", "FEMALE", "OTHER"], { error: "El género es obligatorio" });
 export type UserGenderType = z.infer<typeof gender>;
 
 const age = z
@@ -19,10 +19,10 @@ const age = z
   }, { message: "La edad debe ser un número" })
   .transform(v => Number(v));
 
-const role = z.enum(["student", "worker", "manager"]);
+const role = z.enum(["ADMIN", "STUDENT", "STAFF", "CASHER"]);
 
 export const StudentRegister = z.object({
-  email,
+  mail,
   password,
   name: requiredString("El nombre es obligatorio"),
   surname: requiredString("El apellido es obligatorio"),
@@ -34,7 +34,7 @@ export const StudentRegister = z.object({
 export type StudentRegisterType = z.infer<typeof StudentRegister>;
 
 export const StudentLogin = z.object({
-  email: email,
+  mail: mail,
   password: password,
   role: role,
 });
