@@ -177,4 +177,12 @@ class UserService implements UserDetailsService {
         RefreshToken refreshToken = refreshTokenService.createFor(user);
         return new TokenDTO(accessToken, refreshToken.value());
     }
+
+
+    public void userLogout(String refreshToken){
+        refreshTokenService.deleteByValue(refreshToken);
+    }
+
+
+
 }

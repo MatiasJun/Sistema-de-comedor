@@ -50,6 +50,19 @@ class UserRestController {
 
     }
 
+    @PostMapping("/logout")
+    @Operation(summary = "User logout")
+    public ResponseEntity<Void> logout(@RequestBody TokenDTO tokenDTO) {
+
+        if(tokenDTO.refreshToken() != null) {
+            userService.userLogout(tokenDTO.getRefreshToken());
+            return ResponseEntity.ok().build();
+        }
+        else  {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+    }
+
 
     // system access for canteen personal endpoint. Only use by manager
     @PreAuthorize("hasRole('ADMIN')")

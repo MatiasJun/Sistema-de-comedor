@@ -24,7 +24,8 @@ public class SecurityConfig {
 
     public static final String[] PUBLIC_ENDPOINTS = {"/users", "/sessions", "/users/verify",
                                                      "/users/login", "/users/forward-verification",
-                                                     "/users/password-reset/request","/users/password-reset"};
+                                                     "/users/password-reset/request","/users/password-reset",
+                                                      "/users/logout"};
 
 
     private final JwtAuthFilter authFilter;

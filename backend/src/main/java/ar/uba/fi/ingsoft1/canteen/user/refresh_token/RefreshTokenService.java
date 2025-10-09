@@ -52,4 +52,12 @@ public class RefreshTokenService {
     Instant getExpirationFor(Instant reference) {
         return reference.plus(expiration, ChronoUnit.MILLIS);
     }
+
+
+    public void deleteByValue(String value) {
+        refreshTokenRepository.deleteById(value);
+    }
+
+
+
 }
