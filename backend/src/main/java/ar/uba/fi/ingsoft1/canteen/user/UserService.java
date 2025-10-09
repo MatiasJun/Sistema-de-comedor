@@ -26,13 +26,14 @@ class UserService implements UserDetailsService {
     private final RefreshTokenService refreshTokenService;
     private final EmailService emailService;
     private final VerificationTokenService verificationTokenService;
+    private final PasswordResetService passwordResetService;
 
     @Autowired
     UserService(
             JwtService jwtService,
             PasswordEncoder passwordEncoder,
             UserRepository userRepository,
-            RefreshTokenService refreshTokenService, EmailService emailService, VerificationTokenService verificationTokenService
+            RefreshTokenService refreshTokenService, EmailService emailService, VerificationTokenService verificationTokenService, PasswordResetService passwordResetService
     ) {
         this.jwtService = jwtService;
         this.passwordEncoder = passwordEncoder;
@@ -40,6 +41,7 @@ class UserService implements UserDetailsService {
         this.refreshTokenService = refreshTokenService;
         this.emailService = emailService;
         this.verificationTokenService = verificationTokenService;
+        this.passwordResetService = passwordResetService;
     }
 
     @Override
@@ -152,7 +154,13 @@ class UserService implements UserDetailsService {
         return true;
     }
 
+    public void requestPasswordReset(String email) {
+        passwordResetService.requestPasswordReset(email);
+    }
 
+    public void resetPassword(String token, String newPassword) {
+        passwordResetService.resetPassword(token, newPassword);
+    }
 
 
     Optional<TokenDTO> refresh(RefreshDTO data) {

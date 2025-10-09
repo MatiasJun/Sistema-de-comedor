@@ -88,25 +88,25 @@ class UserRestController {
         }
     }
 
-//
-//    // endpoint mail reset
-//    @PostMapping("/password-reset/request")
-//    @Operation(summary = "user reset password")
-//    @ApiResponse(responseCode = "400", description = "Email not found", content = @Content)
-//    public ResponseEntity<Void> requestReset(@RequestBody EmailDTO email) {
-//        passwordResetService.requestPasswordReset(email.getEmail());
-//        return ResponseEntity.ok().build();
-//    }
-//
-//    // endpoint set new password
-//    @PatchMapping("/password-reset")
-//    @Operation(summary = "new password applying")
-//    @ApiResponse(responseCode = "400", description = "Token expired", content = @Content)
-//    @ApiResponse(responseCode = "200", description = "new password reset correctly", content = @Content)
-//    public ResponseEntity<Void> resetPassword(@RequestBody PasswordResetDTO dto) {
-//        passwordResetService.resetPassword(dto.getToken(), dto.getNewPassword());
-//        return ResponseEntity.ok().build();
-//    }
+
+    // endpoint request password reset
+    @PostMapping("/password-reset/request")
+    @Operation(summary = "user reset password")
+    @ApiResponse(responseCode = "400", description = "Email not found", content = @Content)
+    public ResponseEntity<Void> requestReset(@RequestBody EmailDTO email) {
+        userService.requestPasswordReset(email.getEmail());
+        return ResponseEntity.ok().build();
+    }
+
+    // endpoint set new password
+    @PatchMapping("/password-reset")
+    @Operation(summary = "new password applying")
+    @ApiResponse(responseCode = "400", description = "Token expired", content = @Content)
+    @ApiResponse(responseCode = "200", description = "new password reset correctly", content = @Content)
+    public ResponseEntity<Void> resetPassword(@RequestBody PasswordResetDTO dto) {
+        userService.resetPassword(dto.getToken(), dto.getNewPassword());
+        return ResponseEntity.ok().build();
+    }
 
 
 
