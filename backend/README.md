@@ -40,6 +40,7 @@ This project generates swagger docs from annotations on source code. These may a
 
 Depending on environment:
 
+- MailHog: http://localhost:8025/
 - Dev: http://localhost:8080/swagger-ui/index.html
 - Local Docker: http://localhost:20000/api/swagger-ui/index.html
 - Cloud: https://grupo-00.tp1.ingsoft1.fiuba.ar/api/swagger-ui/index.html
@@ -63,6 +64,25 @@ For further reference, please consider the following sections:
 - [Spring Web](https://docs.spring.io/spring-boot/3.4.3/reference/web/servlet.html)
 - [Spring Security](https://docs.spring.io/spring-boot/3.4.3/reference/web/spring-security.html)
 - [Spring Data JPA](https://docs.spring.io/spring-boot/3.4.3/reference/data/sql.html#data.sql.jpa-and-spring-data)
+
+
+### Testing Endpoints
+
+Create a user, be careful with the request body: 
+
+enum gender: [MALE, FEMALE, OTHER]
+
+enum role: [ADMIN,STAFF,STUDENT,CASHER]
+
+Open mailhog to receive verification mail from a new user
+
+Once receive the mail, to verify user use the verification token that is paste
+in the url given on the mail
+
+When the user is verify, now you can test the login. the request parameters are 
+mail and password.
+
+
 
 ### Guides
 

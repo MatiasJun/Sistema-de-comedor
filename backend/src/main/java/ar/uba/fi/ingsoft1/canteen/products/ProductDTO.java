@@ -6,9 +6,10 @@ public record ProductDTO(
         String description,
         String category,
         float price,
-        int stock
+        int stock,
+        boolean available
 ) {
     public ProductDTO(Product product) {
-        this(product.getId(), product.getName(), product.getDescription(), product.getCategory(), product.getPrice(), product.getStock());
+        this(product.getId(), product.getName(), product.getDescription(), product.getCategory(), product.getPrice(), product.getStock(), product.isAvailable());
     }
 }

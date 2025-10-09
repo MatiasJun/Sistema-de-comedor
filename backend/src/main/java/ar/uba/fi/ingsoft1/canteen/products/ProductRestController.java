@@ -1,19 +1,15 @@
 package ar.uba.fi.ingsoft1.canteen.products;
 
+import ar.uba.fi.ingsoft1.canteen.offers.OfferDTO;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -27,11 +23,13 @@ class ProductRestController {
     private final ProductService productService;
 
     @GetMapping
+    @Operation(summary = "get all products or by some filter name")
     public List<ProductDTO> getProducts(ProductSearchDTO filter) {
         return productService.getProducts(filter);
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "get a product by id")
     public ResponseEntity<ProductDTO> getProductById(@PathVariable long id) {
         return productService.getProductById(id)
                 .map(ResponseEntity::ok)
@@ -40,6 +38,8 @@ class ProductRestController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Create new product")
     public ProductDTO createProduct(
             @NonNull @RequestBody ProductCreateDTO data
     ) {
@@ -47,10 +47,23 @@ class ProductRestController {
     }
 
     @PatchMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Update product")
     public Optional<ProductDTO> updateProduct(
             @PathVariable Long id,
             @NonNull @RequestBody ProductUpdateDTO data
     ) {
         return productService.updateProduct(id, data);
     }
+
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PatchMapping("/{id}/available")
+    @Operation(summary = "check if the product has sufficient stock")
+    public ResponseEntity<ProductDTO> getProductAvailable(@PathVariable Long id) {
+        return productService.checkProductAvailable(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
 }

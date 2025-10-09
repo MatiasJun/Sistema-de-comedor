@@ -5,4 +5,4 @@ import jakarta.validation.constraints.NotBlank;
 public record UserLoginDTO(
         @NotBlank String mail,
         @NotBlank String password
-) implements UserCredentials {}
+) {}

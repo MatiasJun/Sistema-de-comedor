@@ -20,12 +20,13 @@ record ProductCreateDTO(
         @NotNull float price,
         @NotNull int stock,
         @NotNull Set<IngredientQuantityDTO> ingredients,
-        Set<Long> combosId
+        Set<Long> combosId,
+        @NotNull boolean available
 
 ) {
     public Product asProduct(Function<Long, Ingredient> ingredientFinder) {
 
-        Product product = new Product(name, description, category, price, stock, null, null);
+        Product product = new Product(name, description, category, price, stock, null, null, available);
 
         //Buscamos ingredientes que utiliza el producto dado (con su cantidad) y seteamos en el Set
         Set<ProductIngredient> relations = ingredients.stream()
