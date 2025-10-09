@@ -1,4 +1,4 @@
-import { UserLoginResponseType } from "@/models/auth";
+import { UserLoginResponseType } from "@/models/login";
 import {create} from "zustand"
 import { devtools, persist} from "zustand/middleware"
 

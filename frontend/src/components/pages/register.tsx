@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { StudentRegister, StudentRegisterType } from "@/models/auth";
+import { StudentRegister, StudentRegisterType } from "@/models/register";
 import { FieldError } from "../ui/field-error";
 import { userService } from "@/services/user";
 import toast from "react-hot-toast";
