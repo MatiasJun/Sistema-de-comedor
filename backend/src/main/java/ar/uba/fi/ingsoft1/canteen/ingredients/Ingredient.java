@@ -6,7 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity
+@Entity(name="ingredient")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

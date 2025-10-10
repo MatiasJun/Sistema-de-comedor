@@ -10,7 +10,7 @@ import lombok.Setter;
 import java.util.HashSet;
 import java.util.Set;
 
-@Entity
+@Entity (name="combo")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

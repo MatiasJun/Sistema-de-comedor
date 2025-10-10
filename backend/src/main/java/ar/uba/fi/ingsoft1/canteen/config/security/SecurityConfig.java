@@ -52,9 +52,13 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/combos").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/offers").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/products").hasRole("ADMIN")
-                        .requestMatchers("/combos/**").authenticated()
-                        .requestMatchers("/offers/**").authenticated()
-                        .requestMatchers("/products/**").authenticated()
+                        .requestMatchers("/combos/**").permitAll()
+                        .requestMatchers("offers/**").permitAll()
+                        .requestMatchers("/products/**").permitAll()
+
+//                        .requestMatchers("/combos/**").authenticated()
+//                        .requestMatchers("/offers/**").authenticated()
+//                        .requestMatchers("/products/**").authenticated()
                         .anyRequest().denyAll())
                 .sessionManagement(sessionManager -> sessionManager
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
