@@ -23,9 +23,9 @@ class ProductRestController {
     private final ProductService productService;
 
     @GetMapping
-    @Operation(summary = "get all products or by some filter name")
-    public List<ProductDTO> getProducts(ProductSearchDTO filter) {
-        return productService.getProducts(filter);
+    @Operation(summary = "get all products available")
+    public List<ProductDTO> getProducts() {
+        return productService.getProducts();
     }
 
     @GetMapping("/{id}")

@@ -23,15 +23,12 @@ public class OfferService {
 
 
 
-    public List<OfferDTO> getOffers(OfferSearchDTO filter, Boolean Available) {
-        if(Available) {
+    public List<OfferDTO> getOffers() {
             return  offerRepository
-                    .findByName(filter.name().orElse(""))
+                    .findByAvailableTrue()
                     .stream()
                     .map(OfferDTO::new)
                     .toList();
-        }
-        return List.of();
     }
 
     public Optional<OfferDTO> getOfferById(long id) {
