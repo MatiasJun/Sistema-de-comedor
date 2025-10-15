@@ -18,11 +18,10 @@ class ProductService {
 
     private final ProductRepository productRepository;
     private final IngredientRepository ingredientRepository;
-    private final ComboRepository comboRepository;
 
-    public List<ProductDTO> getProducts(ProductSearchDTO filter) {
+    public List<ProductDTO> getProducts() {
         return productRepository
-                .findByNameContaining(filter.name().orElse(""))
+                .findByAvailableTrue()
                 .stream()
                 .map(ProductDTO::new)
                 .toList();

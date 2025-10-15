@@ -4,6 +4,7 @@ import ar.uba.fi.ingsoft1.canteen.products.Product;
 import ar.uba.fi.ingsoft1.canteen.combos.Combo;
 import jakarta.validation.constraints.NotNull;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -17,8 +18,9 @@ public record OfferCreateDTO(
         Set<QuantityDTO> combos
 ) {
 
+
     public Offer asOffer(Function<Long, Product> productFinder,
-                             Function<Long, Combo> comboFinder) {
+                         Function<Long, Combo> comboFinder) {
 
         Offer offer = new Offer(name, description, price, available);
 
@@ -29,7 +31,7 @@ public record OfferCreateDTO(
                             productFinder.apply(pq.id()),
                             pq.quantity()
                     ))
-                    .collect(Collectors.toSet());
+                    .collect(Collectors.toCollection(HashSet::new));
             offer.setOfferProducts(offerProducts);
         }
 
@@ -40,10 +42,12 @@ public record OfferCreateDTO(
                             comboFinder.apply(cq.id()),
                             cq.quantity()
                     ))
-                    .collect(Collectors.toSet());
+                    .collect(Collectors.toCollection(HashSet::new));
             offer.setOfferCombos(offerCombos);
         }
 
         return offer;
     }
 }
+
+

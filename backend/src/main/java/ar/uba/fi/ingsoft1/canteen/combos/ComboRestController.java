@@ -21,9 +21,9 @@ public class ComboRestController {
     private final ComboService comboService;
 
     @GetMapping
-    @Operation(summary = "Obtain all combos, or combos with some filter name")
-    public ResponseEntity<List<ComboDTO>> getCombos(ComboSearchDTO filter) {
-        return ResponseEntity.ok(comboService.getCombos(filter));
+    @Operation(summary = "Obtain all available combos")
+    public ResponseEntity<List<ComboDTO>> getCombos() {
+        return ResponseEntity.ok(comboService.getCombos());
     }
 
     @GetMapping("/{id}")

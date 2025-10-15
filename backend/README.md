@@ -85,6 +85,13 @@ in the url given on the mail
 When the user is verify, now you can test the login. the request parameters are 
 mail and password.
 
+### To use endpoints with authentication
+
+first login with any user with admin role:
+example -> martinPalermo1@gmail.com - pwd: boca
+
+now in swagger in the upper right corner has a button authorize, put the access token (login) there
+and you can now use the endpoints
 
 
 ### Guides

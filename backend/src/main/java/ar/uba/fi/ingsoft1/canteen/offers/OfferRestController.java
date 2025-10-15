@@ -24,9 +24,9 @@ public class OfferRestController {
     private final OfferService offersService;
 
     @GetMapping
-    @Operation(summary = "Obtain all available offers, or offers with some filter name")
-    public ResponseEntity<List<OfferDTO>> getCombos(OfferSearchDTO filter) {
-        return ResponseEntity.ok(offersService.getOffers(filter, true));
+    @Operation(summary = "Obtain all available offers")
+    public ResponseEntity<List<OfferDTO>> getCombos() {
+        return ResponseEntity.ok(offersService.getOffers());
     }
 
     @GetMapping("/{id}")
