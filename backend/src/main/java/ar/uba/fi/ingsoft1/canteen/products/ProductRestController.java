@@ -38,7 +38,7 @@ class ProductRestController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(summary = "Create new product")
     public ProductDTO createProduct(
             @NonNull @RequestBody ProductCreateDTO data
@@ -47,7 +47,7 @@ class ProductRestController {
     }
 
     @PatchMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(summary = "Update product")
     public Optional<ProductDTO> updateProduct(
             @PathVariable Long id,
@@ -57,7 +57,7 @@ class ProductRestController {
     }
 
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}/available")
     @Operation(summary = "check if the product has sufficient stock")
     public ResponseEntity<ProductDTO> getProductAvailable(@PathVariable Long id) {

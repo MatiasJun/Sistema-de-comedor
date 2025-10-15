@@ -49,3 +49,5 @@ This project is designed to deploy to a server we have in the cloud
 ## Deliverables
 
 Project deliverables can be seen [here](https://docs.google.com/document/d/12yj8m30oitvCrKkOyU4VMTPHZ0TffUC6N0x5nn_-M5k/edit?tab=t.wdmick9n6bf)
+
+roles for sprints [here](https://docs.google.com/spreadsheets/d/1n3ZB9V_Lr8iFhphqSvw_zdRT_xIFyTLv_vVaF-gJROQ/edit?usp=sharing)

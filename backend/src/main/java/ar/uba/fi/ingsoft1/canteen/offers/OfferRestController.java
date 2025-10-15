@@ -38,14 +38,14 @@ public class OfferRestController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(summary = "Create new offer")
     public ResponseEntity<OfferDTO> createOffer(@Valid @RequestBody OfferCreateDTO data) {
         OfferDTO created = offersService.createOffer(data);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}")
     @Operation(summary = "Update offer")
     public ResponseEntity<OfferDTO> updateOffer(
@@ -57,7 +57,7 @@ public class OfferRestController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}/enabled")
     @Operation(summary = "Turns enable-disable combo")
     public ResponseEntity<OfferDTO> toggleCombo(@PathVariable Long id, @RequestParam boolean enabled) {

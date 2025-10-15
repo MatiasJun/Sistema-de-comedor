@@ -35,14 +35,14 @@ public class ComboRestController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(summary = "Create new combo")
     public ResponseEntity<ComboDTO> createCombo(@Valid @RequestBody ComboCreateDTO data) {
         ComboDTO created = comboService.createCombo(data);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}")
     @Operation(summary = "Update combo")
     public ResponseEntity<ComboDTO> updateCombo(
@@ -54,7 +54,7 @@ public class ComboRestController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}/enabled")
     @Operation(summary = "Turns enable-disable combo")
     public ResponseEntity<ComboDTO> toggleCombo(@PathVariable Long id, @RequestParam boolean enabled) {
