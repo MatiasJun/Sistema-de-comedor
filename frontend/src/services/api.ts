@@ -2,7 +2,8 @@
 import axios, { AxiosError, AxiosInstance } from "axios";
 import { toast } from "react-hot-toast";
 import { BASE_API_URL } from "@/config/app-query-client";
-import { UserLoginResponseType } from "@/models/auth";
+import { useSessionStore } from "@/store/session";
+
 /**
  * A standardized API error type for internal tracking/logging.
  * Not exposed to components by default.
@@ -23,8 +24,10 @@ const api: AxiosInstance = axios.create({
   timeout: 10_000,
 });
 
+
+
 api.interceptors.request.use((config) => {
-  const session = localStorage.getItem("session-store") as UserLoginResponseType | null;
+  const session = useSessionStore.getState().session;
   if (session) config.headers.Authorization = `Bearer ${session.accessToken}`;
   return config;
 });

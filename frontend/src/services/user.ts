@@ -1,11 +1,7 @@
 import { apiRequest } from "@/lib/utils";
 import { api } from "./api";
-import {
-  StudentRegisterType,
-  UserLoginResponseType,
-  UserLoginType,
-} from "@/models/auth";
-
+import { StudentRegisterType } from "@/models/register";
+import { UserLoginResponseType, UserLoginType } from "@/models/login";
 
 export const userService = {
   studentRegister: (user: StudentRegisterType) =>

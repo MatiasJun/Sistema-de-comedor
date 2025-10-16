@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { mail, name, password, role, surname } from "./user";
+import { mail, password, UserRoleype } from "./user";
 
 export const UserLogin = z.object({
   mail,
@@ -7,12 +7,10 @@ export const UserLogin = z.object({
 });
 export type UserLoginType = z.infer<typeof UserLogin>;
 
-export const UserLoginResponse = z.object({
-  accessToken: z.string(),
-  refreshToken: z.string(),
-  name,
-  surname,
-  role
-});
-
-export type UserLoginResponseType = z.infer<typeof UserLoginResponse>;
+export interface UserLoginResponseType {
+  accessToken: string;
+  refreshToken: string;
+  name: string;
+  surname: string;
+  role: UserRoleype
+}
