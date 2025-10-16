@@ -25,7 +25,7 @@ public class OfferRestController {
 
     @GetMapping
     @Operation(summary = "Obtain all available offers")
-    public ResponseEntity<List<OfferDTO>> getCombos() {
+    public ResponseEntity<List<OfferDTO>> getOffers() {
         return ResponseEntity.ok(offersService.getOffers());
     }
 
@@ -59,8 +59,8 @@ public class OfferRestController {
 
     @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}/enabled")
-    @Operation(summary = "Turns enable-disable combo")
-    public ResponseEntity<OfferDTO> toggleCombo(@PathVariable Long id, @RequestParam boolean enabled) {
+    @Operation(summary = "Turns enable-disable offer")
+    public ResponseEntity<OfferDTO> toggleOffer(@PathVariable Long id, @RequestParam boolean enabled) {
         return offersService.setEnabled(id, enabled)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());

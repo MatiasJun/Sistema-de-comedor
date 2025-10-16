@@ -1,6 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.ingredients;
 
-record IngredientDTO (
+public record IngredientDTO (
     long id,
     String name,
     int stock
