@@ -57,6 +57,7 @@ class ProductRestController {
     }
 
 
+    // para probar por ahora, mas tarde queda interno
     @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}/available")
     @Operation(summary = "check if the product has sufficient stock")
@@ -65,5 +66,17 @@ class ProductRestController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @PatchMapping("/{id}/enabled")
+    @Operation(summary = "Turns enable-disable product")
+    public ResponseEntity<ProductDTO> toggleProduct(@PathVariable Long id, @RequestParam boolean enabled) {
+        return productService.setAvailable(id, enabled)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+
 
 }
