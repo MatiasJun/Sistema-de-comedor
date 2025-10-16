@@ -4,5 +4,5 @@ import { GetProductsResponseType } from "@/models/product";
 import { api } from "./api";
 
 export const menuService = {
-  getMenuProducts: () => apiRequest<GetProductsResponseType>(api.post("/products")),
+  getMenuProducts: () => apiRequest<GetProductsResponseType>(api.get("/products")),
 };

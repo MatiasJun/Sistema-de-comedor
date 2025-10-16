@@ -1,5 +1,5 @@
 
-interface GetProductsResponse {
+export interface Product {
     id: number,
     name: string,
     description: string,
@@ -9,4 +9,4 @@ interface GetProductsResponse {
     available: boolean
 }
 
-export type GetProductsResponseType = GetProductsResponse[]
+export type GetProductsResponseType = Product[]
