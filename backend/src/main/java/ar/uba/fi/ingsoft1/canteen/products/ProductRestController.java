@@ -38,7 +38,7 @@ class ProductRestController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(summary = "Create new product")
     public ProductDTO createProduct(
             @NonNull @RequestBody ProductCreateDTO data
@@ -47,7 +47,7 @@ class ProductRestController {
     }
 
     @PatchMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(summary = "Update product")
     public Optional<ProductDTO> updateProduct(
             @PathVariable Long id,
@@ -57,7 +57,8 @@ class ProductRestController {
     }
 
 
-    @PreAuthorize("hasRole('ADMIN')")
+    // para probar por ahora, mas tarde queda interno
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}/available")
     @Operation(summary = "check if the product has sufficient stock")
     public ResponseEntity<ProductDTO> getProductAvailable(@PathVariable Long id) {
@@ -65,5 +66,17 @@ class ProductRestController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @PatchMapping("/{id}/enabled")
+    @Operation(summary = "Turns enable-disable product")
+    public ResponseEntity<ProductDTO> toggleProduct(@PathVariable Long id, @RequestParam boolean enabled) {
+        return productService.setAvailable(id, enabled)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+
 
 }

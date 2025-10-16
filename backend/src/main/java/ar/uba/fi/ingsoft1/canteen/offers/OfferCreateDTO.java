@@ -18,9 +18,8 @@ public record OfferCreateDTO(
         Set<QuantityDTO> combos
 ) {
 
-
     public Offer asOffer(Function<Long, Product> productFinder,
-                         Function<Long, Combo> comboFinder) {
+                             Function<Long, Combo> comboFinder) {
 
         Offer offer = new Offer(name, description, price, available);
 
@@ -31,7 +30,7 @@ public record OfferCreateDTO(
                             productFinder.apply(pq.id()),
                             pq.quantity()
                     ))
-                    .collect(Collectors.toCollection(HashSet::new));
+                    .collect(Collectors.toSet());
             offer.setOfferProducts(offerProducts);
         }
 
@@ -42,7 +41,7 @@ public record OfferCreateDTO(
                             comboFinder.apply(cq.id()),
                             cq.quantity()
                     ))
-                    .collect(Collectors.toCollection(HashSet::new));
+                    .collect(Collectors.toSet());
             offer.setOfferCombos(offerCombos);
         }
 

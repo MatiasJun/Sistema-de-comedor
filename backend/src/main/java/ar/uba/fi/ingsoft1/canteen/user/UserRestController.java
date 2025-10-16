@@ -65,7 +65,7 @@ class UserRestController {
 
 
     // system access for canteen personal endpoint. Only use by manager
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping(value = "/{id}/system-access", produces = "application/json")
     @Operation(summary = "Update user access -- manager")
     @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
