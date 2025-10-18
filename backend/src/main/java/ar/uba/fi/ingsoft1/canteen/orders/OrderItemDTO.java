@@ -1,7 +1,5 @@
 package ar.uba.fi.ingsoft1.canteen.orders;
 
-import ar.uba.fi.ingsoft1.canteen.products.Product;
-
 public record OrderItemDTO(
         Long productId,
         String productName,

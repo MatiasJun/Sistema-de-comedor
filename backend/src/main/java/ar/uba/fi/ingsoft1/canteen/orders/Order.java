@@ -1,45 +1,33 @@
 package ar.uba.fi.ingsoft1.canteen.orders;
 
+import ar.uba.fi.ingsoft1.canteen.user.User;
 import jakarta.persistence.*;
+import lombok.*;
+
 import java.util.HashSet;
 import java.util.Set;
 
-@Entity
-@Table(name = "orders")
+@Getter
+@Entity(name = "orders")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Order {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private Long userId; // Podés cambiar esto si tenés entidad User
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @Setter
     private Set<OrderItem> items = new HashSet<>();
 
-    public Order() {
+
+    public Order(Long user_id) {
+        this.userId = user_id;
     }
 
-    public Order(Long userId) {
-        this.userId = userId;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public Long getUserId() {
-        return userId;
-    }
-
-    public Set<OrderItem> getItems() {
-        return items;
-    }
-
-    public void setItems(Set<OrderItem> items) {
-        this.items = items;
-        // importante: setear la relación inversa
-        this.items.forEach(item -> item.setOrder(this));
-    }
 }

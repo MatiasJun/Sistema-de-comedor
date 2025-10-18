@@ -7,7 +7,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-record IngredientCreateDTO (
+public record IngredientCreateDTO (
     @NotNull String name,
     @NotNull int stock
 ){

@@ -2,9 +2,14 @@ package ar.uba.fi.ingsoft1.canteen.orders;
 
 import ar.uba.fi.ingsoft1.canteen.products.Product;
 import jakarta.persistence.*;
+import lombok.*;
 
-@Entity
-@Table(name = "order_items")
+@Entity(name="order_items")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Setter
+@Getter
 public class OrderItem {
 
     @Id
@@ -22,8 +27,6 @@ public class OrderItem {
     @Column(nullable = false)
     private int quantity;
 
-    public OrderItem() {
-    }
 
     public OrderItem(Order order, Product product, int quantity) {
         this.order = order;
@@ -31,23 +34,4 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public Order getOrder() {
-        return order;
-    }
-
-    public void setOrder(Order order) {
-        this.order = order;
-    }
-
-    public Product getProduct() {
-        return product;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
 }

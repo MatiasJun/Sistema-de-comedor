@@ -42,4 +42,17 @@ public class Combo {
         this.available = available;
         this.comboProducts = comboProducts;
     }
+
+    public int getAvailableStock() {
+        return comboProducts.stream()
+                .mapToInt(cp -> cp.getProduct().getAvailableStock() / cp.getQuantity())
+                .min()
+                .orElse(0);
+    }
+
+    public void checkAvailable() {
+        this.available = getAvailableStock() > 0;
+    }
+
+
 }

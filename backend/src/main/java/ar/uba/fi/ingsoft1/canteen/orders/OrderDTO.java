@@ -4,7 +4,7 @@ import java.util.Set;
 
 public record OrderDTO(
         long id,
-        long userId,
+        Long userId,
         Set<OrderItemDTO> items
 ) {
     public OrderDTO(Order order) {

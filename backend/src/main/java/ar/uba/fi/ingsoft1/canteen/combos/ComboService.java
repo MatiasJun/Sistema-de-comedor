@@ -56,5 +56,15 @@ public class ComboService {
                 .map(ComboDTO::new);
     }
 
+    // utilizarlo cuando se genera el pedido para actualizar la disponibilidad de lo que se compro
+    public Optional<ComboDTO> checkComboAvailable(Long id) {
+        return comboRepository.findById(id)
+                .map(combo -> {
+                    combo.checkAvailable();
+                    return comboRepository.save(combo);
+                })
+                .map(ComboDTO::new);
+    }
+
 
 }

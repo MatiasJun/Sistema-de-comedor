@@ -24,10 +24,6 @@ public class OrderRestController {
 
     private final OrderService orderService;
 
-    public OrderRestController(OrderService orderService) {
-        this.orderService = orderService;
-    }
-
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("isAuthenticated()")
