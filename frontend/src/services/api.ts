@@ -2,7 +2,7 @@
 import axios, { AxiosError, AxiosInstance } from "axios";
 import { toast } from "react-hot-toast";
 import { BASE_API_URL } from "@/config/app-query-client";
-import { UserLoginResponseType } from "@/models/auth";
+import { UserLoginResponseType } from "@/models/login";
 /**
  * A standardized API error type for internal tracking/logging.
  * Not exposed to components by default.
