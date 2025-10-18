@@ -41,26 +41,4 @@ public class Offer {
         this.price = price;
         this.available = available;
     }
-
-
-    public int getAvailableStock() {
-        int productStock = offerProducts.stream()
-                .mapToInt(op -> op.getProduct().getAvailableStock() / op.getQuantity())
-                .min()
-                .orElse(Integer.MAX_VALUE);
-
-        int comboStock = offerCombos.stream()
-                .mapToInt(oc -> oc.getCombo().getAvailableStock() / oc.getQuantity())
-                .min()
-                .orElse(Integer.MAX_VALUE);
-
-        int totalStock = Math.min(productStock, comboStock);
-
-        return totalStock == Integer.MAX_VALUE ? 0 : totalStock;
-    }
-
-    public void checkAvailable() {
-        this.available = getAvailableStock() > 0;
-    }
-
 }

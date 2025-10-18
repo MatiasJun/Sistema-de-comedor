@@ -64,14 +64,6 @@ public class OfferService {
                 .map(OfferDTO::new);
     }
 
-    // utilizarlo cuando se genera el pedido para actualizar la disponibilidad de lo que se compro
-    public Optional<OfferDTO> checkOfferAvailable(Long id) {
-        return offerRepository.findById(id)
-                .map(offer -> {
-                    offer.checkAvailable();
-                    return offerRepository.save(offer);
-                })
-                .map(OfferDTO::new);
-    }
+
 
 }

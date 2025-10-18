@@ -20,7 +20,6 @@ class ProductService {
     private final IngredientRepository ingredientRepository;
 
     public List<ProductDTO> getProducts() {
-
         return productRepository
                 .findByAvailableTrue()
                 .stream()
@@ -50,21 +49,11 @@ class ProductService {
                 .map(ProductDTO::new);
     }
 
-    // utilizarlo cuando se genera el pedido para actualizar la disponibilidad de lo que se compro
+
     public Optional<ProductDTO> checkProductAvailable(Long id) {
         return productRepository.findById(id)
                 .map(product -> {
                     product.checkAvailable();
-                    return productRepository.save(product);
-                })
-                .map(ProductDTO::new);
-    }
-
-
-    public Optional<ProductDTO> setAvailable(Long id, boolean enabled) {
-        return productRepository.findById(id)
-                .map(product -> {
-                    product.setAvailable(enabled);
                     return productRepository.save(product);
                 })
                 .map(ProductDTO::new);
