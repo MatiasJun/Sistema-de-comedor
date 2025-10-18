@@ -1,6 +1,5 @@
 import * as z from "zod";
-import { address, gender, mail, password, role, surname } from "./user";
-import { name } from "./common";
+import { address, gender, mail, name, password, role, surname } from "./user";
 
 const age = z
   .any()
