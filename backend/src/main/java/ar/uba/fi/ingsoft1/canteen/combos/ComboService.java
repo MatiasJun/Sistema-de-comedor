@@ -1,12 +1,16 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
+import ar.uba.fi.ingsoft1.canteen.products.Product;
 import ar.uba.fi.ingsoft1.canteen.products.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -31,12 +35,27 @@ public class ComboService {
 
 
     public ComboDTO createCombo(ComboCreateDTO dto) {
-        Combo combo = dto.asCombo(id ->
-                productRepository.findById(id)
-                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + id))
-        );
-        return new ComboDTO(comboRepository.save(combo));
+
+        Combo combo = new Combo(dto.name(), dto.description(), dto.price(), dto.available(), new HashSet<>());
+
+        combo = comboRepository.save(combo);
+
+        Combo finalCombo = combo;
+        Set<ComboProduct> comboProducts = dto.products().stream()
+                .map(pq -> {
+                    Product product = productRepository.findById(pq.productId())
+                            .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + pq.productId()));
+                    return new ComboProduct(finalCombo, product, pq.quantity());
+                })
+                .collect(Collectors.toSet());
+
+        combo.setComboProducts(comboProducts);
+
+        combo = comboRepository.save(combo);
+
+        return new ComboDTO(combo);
     }
+
 
 
     public Optional<ComboDTO> updateCombo(Long id, ComboUpdateDTO update) {

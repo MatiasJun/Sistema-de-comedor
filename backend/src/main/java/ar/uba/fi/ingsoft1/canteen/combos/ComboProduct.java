@@ -4,15 +4,18 @@ import ar.uba.fi.ingsoft1.canteen.products.Product;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class ComboProduct {
 
     @EmbeddedId
+    @EqualsAndHashCode.Include
     private ComboProductId id = new ComboProductId();
 
     @ManyToOne
@@ -27,7 +30,6 @@ public class ComboProduct {
     private int quantity = 1;
 
     public ComboProduct(Combo combo, Product product, int quantity) {
-        this.id = new ComboProductId(combo.getId(), product.getId());
         this.combo = combo;
         this.product = product;
         this.quantity = quantity;
