@@ -41,7 +41,7 @@ This project generates swagger docs from annotations on source code. These may a
 Depending on environment:
 
 - MailHog: http://localhost:8025/
-- Dev: http://-localhost:8080/swagger-ui/index.html
+- Dev: http://localhost:8080/swagger-ui/index.html
 - Local Docker: http://localhost:20000/api/swagger-ui/index.html
 - Cloud: https://grupo-00.tp1.ingsoft1.fiuba.ar/api/swagger-ui/index.html
 

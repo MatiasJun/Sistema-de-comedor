@@ -2,9 +2,7 @@ package ar.uba.fi.ingsoft1.canteen.products;
 
 import ar.uba.fi.ingsoft1.canteen.combos.Combo;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -16,7 +14,7 @@ import java.util.Set;
 public class Product {
 
         @Id
-        @GeneratedValue
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
 
         @Column(nullable = false, unique = true)
@@ -39,6 +37,8 @@ public class Product {
 
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
     private Set<ProductIngredient> productIngredients = new HashSet<>();
 
 
