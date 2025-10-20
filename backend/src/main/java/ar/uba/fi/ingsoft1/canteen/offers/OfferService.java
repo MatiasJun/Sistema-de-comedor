@@ -65,7 +65,7 @@ public class OfferService {
     }
 
 
-    // utilizarlo cuando se genera el pedido para actualizar la disponibilidad de lo que se compro
+    // utilizarlo cuando se genera el pedido/confirma para actualizar la disponibilidad de lo que se compro
     public Optional<OfferDTO> checkOfferAvailable(Long id) {
         return offerRepository.findById(id)
                 .map(offer -> {

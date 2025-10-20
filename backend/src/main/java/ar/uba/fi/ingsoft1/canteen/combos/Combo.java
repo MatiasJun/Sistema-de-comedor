@@ -44,7 +44,7 @@ public class Combo {
 
     public int getAvailableStock() {
         return comboProducts.stream()
-                .mapToInt(cp -> cp.getProduct().getAvailableStock() / cp.getQuantity())
+                .mapToInt(cp -> cp.getProduct().getStock() / cp.getQuantity())
                 .min()
                 .orElse(0);
     }

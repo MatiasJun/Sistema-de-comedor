@@ -50,7 +50,7 @@ class ProductService {
                 .map(ProductDTO::new);
     }
 
-
+    // andando, llamar al confirmar un pedido para checkear la disponibilidad del producto
     public Optional<ProductDTO> checkProductAvailable(Long id) {
         return productRepository.findById(id)
                 .map(product -> {

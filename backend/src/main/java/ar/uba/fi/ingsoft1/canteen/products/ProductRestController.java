@@ -58,15 +58,7 @@ class ProductRestController {
     }
 
 
-    @PatchMapping("/{id}/available")
-    @Operation(summary = "check if the product has sufficient stock")
-    public ResponseEntity<ProductDTO> getProductAvailable(@PathVariable Long id) {
-        return productService.checkProductAvailable(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
-
-
+    
     @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}/enabled")
     @Operation(summary = "Turns enable-disable product")
