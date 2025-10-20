@@ -1,5 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.products;
 
+import ar.uba.fi.ingsoft1.canteen.combos.ComboDTO;
 import ar.uba.fi.ingsoft1.canteen.offers.OfferDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -57,11 +58,20 @@ class ProductRestController {
     }
 
 
-    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}/available")
     @Operation(summary = "check if the product has sufficient stock")
     public ResponseEntity<ProductDTO> getProductAvailable(@PathVariable Long id) {
         return productService.checkProductAvailable(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @PatchMapping("/{id}/enabled")
+    @Operation(summary = "Turns enable-disable product")
+    public ResponseEntity<ProductDTO> toggleProduct(@PathVariable Long id, @RequestParam boolean enabled) {
+        return productService.setEnabled(id, enabled)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }

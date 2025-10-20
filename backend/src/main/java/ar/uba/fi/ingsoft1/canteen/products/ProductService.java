@@ -1,5 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.products;
 
+import ar.uba.fi.ingsoft1.canteen.combos.ComboDTO;
 import ar.uba.fi.ingsoft1.canteen.combos.ComboRepository;
 import ar.uba.fi.ingsoft1.canteen.ingredients.IngredientRepository;
 import ar.uba.fi.ingsoft1.canteen.offers.OfferDTO;
@@ -54,6 +55,15 @@ class ProductService {
         return productRepository.findById(id)
                 .map(product -> {
                     product.checkAvailable();
+                    return productRepository.save(product);
+                })
+                .map(ProductDTO::new);
+    }
+
+    public Optional<ProductDTO> setEnabled(Long id, boolean enabled) {
+        return productRepository.findById(id)
+                .map(product -> {
+                    product.setAvailable(enabled);
                     return productRepository.save(product);
                 })
                 .map(ProductDTO::new);

@@ -35,27 +35,14 @@ public class ComboService {
 
 
     public ComboDTO createCombo(ComboCreateDTO dto) {
+        Combo combo = dto.asCombo(productId ->
+                productRepository.findById(productId)
+                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId))
+        );
 
-        Combo combo = new Combo(dto.name(), dto.description(), dto.price(), dto.available(), new HashSet<>());
-
-        combo = comboRepository.save(combo);
-
-        Combo finalCombo = combo;
-        Set<ComboProduct> comboProducts = dto.products().stream()
-                .map(pq -> {
-                    Product product = productRepository.findById(pq.productId())
-                            .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + pq.productId()));
-                    return new ComboProduct(finalCombo, product, pq.quantity());
-                })
-                .collect(Collectors.toSet());
-
-        combo.setComboProducts(comboProducts);
-
-        combo = comboRepository.save(combo);
-
+        combo = comboRepository.save(combo); // ① único save
         return new ComboDTO(combo);
     }
-
 
 
     public Optional<ComboDTO> updateCombo(Long id, ComboUpdateDTO update) {
