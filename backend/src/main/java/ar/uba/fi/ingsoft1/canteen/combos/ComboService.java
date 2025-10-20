@@ -40,7 +40,7 @@ public class ComboService {
                         .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId))
         );
 
-        combo = comboRepository.save(combo); // ① único save
+        combo = comboRepository.save(combo);
         return new ComboDTO(combo);
     }
 

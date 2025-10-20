@@ -27,7 +27,9 @@ public class OrderService {
     private final OfferRepository offerRepository;
 
     public OrderDTO createOrder(OrderCreateDTO data) {
-        Long user_id = getAuthenticatedUserId();
+        Long userId = getAuthenticatedUserId();
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado: " + userId));
 
         Order order = data.asOrder(
                 userId,
@@ -42,18 +44,11 @@ public class OrderService {
                                 .orElseThrow(() -> new IllegalArgumentException("Oferta no encontrada: " + offerId)),
                 LocalDateTime.now()
         );
-        order.setUserId(user_id);
+        order.setUser(user);
         Order saved = orderRepository.save(order);
         return new OrderDTO(saved);
     }
 
-    public List<OrderDTO> getOrdersForAuthenticatedUser() {
-        Long userId = getAuthenticatedUserId();
-        return orderRepository.findByUserId(userId)
-                .stream()
-                .map(OrderDTO::new)
-                .toList();
-    }
 
     public List<OrderDTO> getActiveOrders(Optional<OrderStatus> status) {
         return status
