@@ -5,7 +5,7 @@ import jakarta.validation.constraints.*;
 import java.util.function.Function;
 
 public record UserCreateDTO(
-        @Email String mail,
+        @Email @NotNull String mail,
         @NotBlank String name,
         @NotBlank String surname,
         @NotBlank String address,

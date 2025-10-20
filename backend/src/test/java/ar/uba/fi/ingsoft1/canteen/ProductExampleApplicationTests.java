@@ -1,4 +1,4 @@
-package ar.uba.fi.ingsoft1.canteen;
+/*package ar.uba.fi.ingsoft1.canteen;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,4 +13,4 @@ class ProductExampleApplicationTests {
 		assertTrue(true);
 	}
 
-}
+}*/

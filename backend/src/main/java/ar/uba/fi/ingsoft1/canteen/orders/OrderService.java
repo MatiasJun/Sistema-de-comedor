@@ -4,12 +4,14 @@ import ar.uba.fi.ingsoft1.canteen.config.security.JwtUserDetails;
 import ar.uba.fi.ingsoft1.canteen.products.ProductRepository;
 import ar.uba.fi.ingsoft1.canteen.user.User;
 import ar.uba.fi.ingsoft1.canteen.user.UserRepository;
+import ar.uba.fi.ingsoft1.canteen.combos.ComboRepository;
+import ar.uba.fi.ingsoft1.canteen.offers.OfferRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,13 +23,24 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+    private final ComboRepository comboRepository;
+    private final OfferRepository offerRepository;
 
     public OrderDTO createOrder(OrderCreateDTO data) {
         Long user_id = getAuthenticatedUserId();
 
-        Order order = data.asOrder(productId ->
-                productRepository.findById(productId)
-                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId))
+        Order order = data.asOrder(
+                userId,
+                productId ->
+                        productRepository.findById(productId)
+                                .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId)),
+                comboId ->
+                        comboRepository.findById(comboId)
+                                .orElseThrow(() -> new IllegalArgumentException("Combo no encontrado: " + comboId)),
+                offerId ->
+                        offerRepository.findById(offerId)
+                                .orElseThrow(() -> new IllegalArgumentException("Oferta no encontrada: " + offerId)),
+                LocalDateTime.now()
         );
         order.setUserId(user_id);
         Order saved = orderRepository.save(order);
@@ -37,6 +50,15 @@ public class OrderService {
     public List<OrderDTO> getOrdersForAuthenticatedUser() {
         Long userId = getAuthenticatedUserId();
         return orderRepository.findByUserId(userId)
+                .stream()
+                .map(OrderDTO::new)
+                .toList();
+    }
+
+    public List<OrderDTO> getActiveOrders(Optional<OrderStatus> status) {
+        return status
+                .map(orderRepository::findByStatus)
+                .orElseGet(orderRepository::findAll)
                 .stream()
                 .map(OrderDTO::new)
                 .toList();

@@ -267,3 +267,36 @@ INSERT INTO promotion_combo (promotion_id, combo_id, quantity) VALUES
 (5, 4, 1);  -- Combo Hot Dog + Papas + Gaseosa
 INSERT INTO promotion_product (promotion_id, product_id, quantity) VALUES
 (5, 8, 2);  -- Papas fritas extra
+
+-- =========================
+-- Tabla orders
+-- =========================
+CREATE TABLE IF NOT EXISTS orders (
+    id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL,
+    hour TIMESTAMP NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+
+-- =========================
+-- Tabla order_combos
+-- =========================
+CREATE TABLE IF NOT EXISTS order_combos (
+    order_id INT NOT NULL,
+    combo_id INT NOT NULL,
+    PRIMARY KEY (order_id, combo_id),
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (combo_id) REFERENCES combo(id)
+    );
+
+-- =========================
+-- Tabla order_offers
+-- =========================
+CREATE TABLE IF NOT EXISTS order_offers (
+    order_id INT NOT NULL,
+    offer_id INT NOT NULL,
+    PRIMARY KEY (order_id, offer_id),
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (offer_id) REFERENCES promotion(id)  -- 👈 si Offer = Promotion
+    );
