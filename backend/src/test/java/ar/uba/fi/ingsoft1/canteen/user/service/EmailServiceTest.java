@@ -1,5 +1,6 @@
-package ar.uba.fi.ingsoft1.canteen.user;
+package ar.uba.fi.ingsoft1.canteen.user.service;
 
+import ar.uba.fi.ingsoft1.canteen.user.EmailService;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 @SpringBootTest
-class EmailServiceSpringTest {
+class EmailServiceTest {
 
     @MockitoBean
     private JavaMailSender mailSender;

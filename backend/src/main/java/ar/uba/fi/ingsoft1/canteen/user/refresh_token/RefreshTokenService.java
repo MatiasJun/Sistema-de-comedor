@@ -42,14 +42,14 @@ public class RefreshTokenService {
         return result.filter(RefreshToken::isValid);
     }
 
-    String getRandomString() {
+    public String getRandomString() {
         SecureRandom random = new SecureRandom();
         byte[] randomBytes = new byte[this.byteSize];
         random.nextBytes(randomBytes);
         return new BigInteger(1, randomBytes).toString(32);
     }
 
-    Instant getExpirationFor(Instant reference) {
+    public Instant getExpirationFor(Instant reference) {
         return reference.plus(expiration, ChronoUnit.MILLIS);
     }
 
