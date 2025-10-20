@@ -1,7 +1,4 @@
 package ar.uba.fi.ingsoft1.canteen.orders;
-
-import ar.uba.fi.ingsoft1.canteen.orders.OrderCreateDTO;
-import ar.uba.fi.ingsoft1.canteen.orders.OrderDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.NonNull;
@@ -36,9 +33,9 @@ public class OrderRestController {
 
     @GetMapping
     @PreAuthorize("isAuthenticated()")
-    @Operation(summary = "Get all orders for authenticated user")
-    public List<OrderDTO> getOrdersForUser() {
-        return orderService.getOrdersForAuthenticatedUser();
+    @Operation(summary = "Get all active orders. Filter by status")
+    public List<OrderDTO> getOrders(@RequestParam(required = false) OrderStatus status) {
+        return orderService.getActiveOrders(Optional.ofNullable(status));
     }
 
     @GetMapping("/{id}")
