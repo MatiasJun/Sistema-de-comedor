@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,13 +24,16 @@ public class OrderService {
     private final UserRepository userRepository;
 
     public OrderDTO createOrder(OrderCreateDTO data) {
-        Long user_id = getAuthenticatedUserId();
+        Long userId = getAuthenticatedUserId();
 
-        Order order = data.asOrder(productId ->
-                productRepository.findById(productId)
-                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId))
+        Order order = data.asOrder(
+            userId,
+            productId ->
+                    productRepository.findById(productId)
+                            .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId)),
+            LocalDateTime.now()
         );
-        order.setId(user_id);
+
         Order saved = orderRepository.save(order);
         return new OrderDTO(saved);
     }
@@ -37,6 +41,15 @@ public class OrderService {
     public List<OrderDTO> getOrdersForAuthenticatedUser() {
         Long userId = getAuthenticatedUserId();
         return orderRepository.findByUserId(userId)
+                .stream()
+                .map(OrderDTO::new)
+                .toList();
+    }
+
+    public List<OrderDTO> getActiveOrders(Optional<OrderStatus> status) {
+        return status
+                .map(orderRepository::findByStatus)
+                .orElseGet(orderRepository::findAll)
                 .stream()
                 .map(OrderDTO::new)
                 .toList();
