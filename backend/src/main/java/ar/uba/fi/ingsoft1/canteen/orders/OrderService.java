@@ -29,7 +29,7 @@ public class OrderService {
                 productRepository.findById(productId)
                         .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId))
         );
-        order.setId(user_id);
+        order.setUserId(user_id);
         Order saved = orderRepository.save(order);
         return new OrderDTO(saved);
     }
