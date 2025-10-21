@@ -5,10 +5,10 @@ export default function Combos() {
   const { combos } = useGetCombo();
 
   return (
-    <div>
+    <>
       {combos?.map((combo) => (
         <ProductCard product={combo} />
       ))}
-    </div>
+    </>
   );
 }

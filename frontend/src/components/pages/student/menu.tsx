@@ -34,7 +34,7 @@ export default function Menu() {
           </p>
         </div>
       </div>
-      <div>{MENU_DISPLAYS[menuDisplay]}</div>
+      <div className="flex gap-4 ">{MENU_DISPLAYS[menuDisplay]}</div>
     </section>
   );
 }
