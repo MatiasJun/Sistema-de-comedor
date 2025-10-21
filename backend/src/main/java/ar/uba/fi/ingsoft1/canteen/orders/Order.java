@@ -56,4 +56,25 @@ public class Order {
     public void setOfferItems(List<OrderOfferItem> offerItems) {
         this.offerItems = offerItems;
     }
+    public List<OrderComboItem> getComboItems() {
+        return comboItems;
+    }
+
+    public List<OrderOfferItem> getOfferItems() {
+        return offerItems;
+    }
+
+    // 👇 Métodos derivados para acceder directamente a Combos y Offers
+    public List<ar.uba.fi.ingsoft1.canteen.combos.Combo> getCombos() {
+        return comboItems.stream()
+                .map(OrderComboItem::getCombo)
+                .toList();
+    }
+
+    public List<ar.uba.fi.ingsoft1.canteen.offers.Offer> getOffers() {
+        return offerItems.stream()
+                .map(OrderOfferItem::getOffer)
+                .toList();
+    }
+
 }

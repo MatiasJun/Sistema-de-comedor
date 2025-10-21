@@ -66,10 +66,11 @@ public class OrderService {
         });
 
 // 📉 Descontar stock de productos que forman parte de combos
-        order.getCombos().forEach(combo -> {
+        order.getComboItems().forEach(orderComboItem -> {
+            Combo combo = orderComboItem.getCombo();
             combo.getComboProducts().forEach(comboProduct -> {
                 Product product = comboProduct.getProduct();
-                int quantity = comboProduct.getQuantity();
+                int quantity = comboProduct.getQuantity() * orderComboItem.getQuantity();
 
                 if (product.getStock() < quantity) {
                     throw new IllegalStateException(
@@ -82,12 +83,14 @@ public class OrderService {
             });
         });
 
+
 // 📉 Descontar stock de productos que forman parte de ofertas
-        order.getOffers().forEach(offer -> {
-            // Primero descontamos los productos de la oferta
+        order.getOfferItems().forEach(orderOfferItem -> {
+            Offer offer = orderOfferItem.getOffer();
+
             offer.getOfferProducts().forEach(offerProduct -> {
                 Product product = offerProduct.getProduct();
-                int quantity = offerProduct.getQuantity();
+                int quantity = offerProduct.getQuantity() * orderOfferItem.getQuantity();
 
                 if (product.getStock() < quantity) {
                     throw new IllegalStateException(
@@ -99,12 +102,11 @@ public class OrderService {
                 productRepository.save(product);
             });
 
-            // Si la oferta incluye combos, también descontamos sus productos
             offer.getOfferCombos().forEach(offerCombo -> {
                 Combo combo = offerCombo.getCombo();
                 combo.getComboProducts().forEach(comboProduct -> {
                     Product product = comboProduct.getProduct();
-                    int quantity = comboProduct.getQuantity();
+                    int quantity = comboProduct.getQuantity() * orderOfferItem.getQuantity();
 
                     if (product.getStock() < quantity) {
                         throw new IllegalStateException(
