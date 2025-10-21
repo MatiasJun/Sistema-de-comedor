@@ -13,8 +13,8 @@ import java.util.stream.Collectors;
 
 public record OrderCreateDTO(
         @NotNull Set<ProductQuantityDTO> products,
-        Set<Long> comboIds,
-        Set<Long> offerIds
+        Set<ComboQuantityDTO> combos,   // ✅ ahora objetos con comboId + quantity
+        Set<OfferQuantityDTO> offers    // ✅ ahora objetos con offerId + quantity
 ) {
 
     public Order asOrder(
@@ -26,6 +26,7 @@ public record OrderCreateDTO(
     ) {
         Order order = new Order(userId, dateTime);
 
+        // 🧾 Productos
         List<OrderItem> items = products.stream()
                 .map(pq -> new OrderItem(
                         order,
@@ -35,18 +36,28 @@ public record OrderCreateDTO(
                 .collect(Collectors.toList());
         order.setItems(items);
 
-        if (comboIds != null) {
-            var combos = comboIds.stream()
-                    .map(comboFinder)
+        // 🧃 Combos
+        if (combos != null) {
+            var comboItems = combos.stream()
+                    .map(cq -> new OrderComboItem(
+                            order,
+                            comboFinder.apply(cq.comboId()),
+                            cq.quantity()
+                    ))
                     .collect(Collectors.toList());
-            order.setCombos(combos);
+            order.setComboItems(comboItems);
         }
 
-        if (offerIds != null) {
-            var offers = offerIds.stream()
-                    .map(offerFinder)
+        // 🎁 Ofertas
+        if (offers != null) {
+            var offerItems = offers.stream()
+                    .map(oq -> new OrderOfferItem(
+                            order,
+                            offerFinder.apply(oq.offerId()),
+                            oq.quantity()
+                    ))
                     .collect(Collectors.toList());
-            order.setOffers(offers);
+            order.setOfferItems(offerItems);
         }
 
         return order;
