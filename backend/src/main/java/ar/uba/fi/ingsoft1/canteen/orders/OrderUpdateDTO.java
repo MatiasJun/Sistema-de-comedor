@@ -5,10 +5,10 @@ import java.util.Optional;
 
 
 public record OrderUpdateDTO(
-        Optional<Long> userId
+        Optional<OrderStatus> status
 ) {
     public Order applyTo(Order order) {
-        userId.ifPresent(order::setUserId);
+        status.ifPresent(order::setStatus);
         return order;
     }
 }
