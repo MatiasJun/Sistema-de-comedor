@@ -122,13 +122,13 @@ public class OrderService {
         return new OrderDTO(saved);
     }
 
-    public List<OrderDTO> getOrdersForAuthenticatedUser() {
-        Long userId = getAuthenticatedUserId();
-        return orderRepository.findByUserId(userId)
-                .stream()
-                .map(OrderDTO::new)
-                .toList();
-    }
+//    public List<OrderDTO> getOrdersForAuthenticatedUser() {
+//        Long userId = getAuthenticatedUserId();
+//        return orderRepository.findByUserId(userId)
+//                .stream()
+//                .map(OrderDTO::new)
+//                .toList();
+//    }
 
     public List<OrderDTO> getActiveOrders(Optional<OrderStatus> status) {
         return status
@@ -156,4 +156,10 @@ public class OrderService {
                         "No se encontró el usuario autenticado con el mail: " + mail));
     }
 
+    public Optional<OrderDTO> updateOrderStatus(Long id, OrderUpdateDTO update) {
+        return orderRepository.findById(id)
+                .map(update::applyTo)
+                .map(orderRepository::save)
+                .map(OrderDTO::new);
+    }
 }

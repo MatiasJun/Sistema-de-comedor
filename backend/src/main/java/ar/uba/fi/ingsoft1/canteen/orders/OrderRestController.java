@@ -47,6 +47,17 @@ public class OrderRestController {
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
+
+    @PatchMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('CASHER', 'STAFF', 'ADMIN')")
+    @Operation(summary = "Update status order")
+    public Optional<OrderDTO> updateStatusOrder(
+            @PathVariable Long id,
+            @NonNull @RequestBody OrderUpdateDTO data
+    ) {
+        return orderService.updateOrderStatus(id, data);
+    }
+
     // Opcional para extender después:
     // - PATCH para cancelar pedido si aún no está en preparación
     // - PATCH para cambiar estado desde cocina
