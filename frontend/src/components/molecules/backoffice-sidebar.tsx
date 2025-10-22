@@ -1,6 +1,6 @@
-import { ListOrdered, LogOut } from "lucide-react";
+import { ListOrdered, LogOut, Box } from "lucide-react";
 import { userService } from "@/services/user";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useSessionStore } from "@/store/session";
 
 export default function Sidebar() {
@@ -16,13 +16,22 @@ export default function Sidebar() {
             <nav className="flex-grow px-4">
                 <ul className="space-y-1">
                     <li>
-                        <a
-                            href="#"
+                        <Link
+                            to="/"
                             className="flex cursor-pointer items-center gap-3 px-4 py-2 rounded-lg bg-primary/20 text-primary font-medium"
                         >
                             <ListOrdered className="h-5 w-5" />
                             Pedidos
-                        </a>
+                        </Link>
+                    </li>
+                    <li>
+                         <Link
+                            to="/stock"
+                            className="flex cursor-pointer items-center gap-3 px-4 py-2 rounded-lg bg-primary/20 text-primary font-medium"
+                        >
+                            <Box className="h-5 w-5" />
+                            Stock
+                        </Link>
                     </li>
                 </ul>
             </nav>
