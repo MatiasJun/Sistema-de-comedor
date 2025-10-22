@@ -39,7 +39,7 @@ export default function Orders() {
                         <button
                             key={tab.status}
                             onClick={() => setActiveTab(idx)}
-                            className={`pb-4 px-1 border-b-2 font-semibold ${activeTab === idx
+                            className={`cursor-pointer pb-4 px-1 border-b-2 font-semibold ${activeTab === idx
                                 ? "border-primary text-primary"
                                 : "border-transparent text-slate-500 dark:text-slate-400 hover:text-primary hover:border-primary/50"
                                 }`}
@@ -87,7 +87,7 @@ export default function Orders() {
                         </div>
 
                         <div className="py-2 px-3 bg-slate-50 dark:bg-slate-900/70 rounded-b-lg flex justify-end">
-                            <button className="bg-primary text-white font-semibold py-1 px-3 rounded-md hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary/50 dark:focus:ring-offset-background-dark transition text-sm">
+                            <button className="bg-primary cursor-pointer text-white font-semibold py-1 px-3 rounded-md hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary/50 dark:focus:ring-offset-background-dark transition text-sm">
                                 {activeTab === 1 ? "Listo para retirar" : activeTab === 2 ? "Retirado" : "Confirmar"}
                             </button>
                         </div>
