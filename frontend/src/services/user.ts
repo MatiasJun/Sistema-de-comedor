@@ -1,5 +1,6 @@
 import { apiRequest } from "@/lib/utils";
 import { api } from "./api";
+import { useSessionStore } from "@/store/session";
 import {
   UserLoginResponseType,
   UserLoginType,
@@ -12,8 +13,15 @@ export const userService = {
       api.post("/users", user),
     ),
 
-  userLogin: (loginData: UserLoginType) => 
+  userLogin: (loginData: UserLoginType) =>
     apiRequest<UserLoginResponseType>(
       api.post("/users/login", loginData)
-    )
+    ),
+
+  logout: () => {
+    const session = useSessionStore.getState().session;
+    return apiRequest<null>(
+      api.post("/users/logout", { refreshToken: session?.refreshToken })
+    );
+  }
 };
