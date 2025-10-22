@@ -23,10 +23,8 @@ export async function apiRequest<TResponse>(
     } else if (err instanceof z.ZodError) {
       console.error("Schema validation failed:", err.message);
       toast.error("Error al procesar la respuesta del servidor.");
-    } else {
-      console.error("Unexpected error:", err);
-      toast.error("Error desconocido.");
     }
+
     return undefined; // 👈 So UI code stays simple
   }
 }
