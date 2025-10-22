@@ -3,12 +3,16 @@ import { Button } from "@/components/ui/button";
 import Separator from "@/components/ui/separator";
 import { useCartStore } from "@/store/cart";
 import { Minus, Plus, Trash2, ShoppingCart  } from "lucide-react";
+import { orderService } from "@/services/order";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router";
 
 interface CartProps {
   children?: React.ReactNode;
 }
 
 export default function Cart({ children }: CartProps) {
+  const navigate = useNavigate();
   const { 
     products, 
     combos, 
@@ -80,6 +84,19 @@ export default function Cart({ children }: CartProps) {
         break;
     }
   };
+
+  const createOrder = async () => {
+    const parsedProducts = products.map((p) => ({quantity: p.quantity, productId: p.id}))
+    const parsedCombos = combos.map((p) => ({quantity: p.quantity, comboId: p.id}))
+    const parsedOffers = offers.map((p) => ({quantity: p.quantity, offerId: p.id}))
+    const response =  await orderService.createOrder({products: parsedProducts, combos: parsedCombos,offers: parsedOffers})
+        if (!response) {
+      return;
+    }
+    navigate("/checkout");
+    closeCart();
+    toast.success("Orden creada correctamente");
+  }
 
   return (
     <Sheet open={isCartOpen} onOpenChange={(open) => !open && closeCart()}>
@@ -160,8 +177,8 @@ export default function Cart({ children }: CartProps) {
             <Separator />
             
             <div className="space-y-2">
-              <Button className="w-full" size="lg">
-                Proceder al Pago
+              <Button className="w-full" size="lg" onClick={createOrder}>
+                Crear orden
               </Button>
               
               <Button 
