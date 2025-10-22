@@ -18,7 +18,7 @@ export default function Sidebar() {
                     <li>
                         <a
                             href="#"
-                            className="flex items-center gap-3 px-4 py-2 rounded-lg bg-primary/20 text-primary font-medium"
+                            className="flex cursor-pointer items-center gap-3 px-4 py-2 rounded-lg bg-primary/20 text-primary font-medium"
                         >
                             <ListOrdered className="h-5 w-5" />
                             Pedidos
