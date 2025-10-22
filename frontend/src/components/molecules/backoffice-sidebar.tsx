@@ -1,6 +1,6 @@
 import { ListOrdered, LogOut } from "lucide-react";
 import { userService } from "@/services/user";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useSessionStore } from "@/store/session";
 
 export default function Sidebar() {
