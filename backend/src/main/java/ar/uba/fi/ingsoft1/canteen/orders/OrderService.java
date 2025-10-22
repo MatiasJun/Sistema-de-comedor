@@ -32,6 +32,8 @@ public class OrderService {
 
     public OrderDTO createOrder(OrderCreateDTO data) {
         Long userId = getAuthenticatedUserId();
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado: " + userId));
 
         Order order = data.asOrder(
                 userId,
@@ -46,6 +48,7 @@ public class OrderService {
                                 .orElseThrow(() -> new IllegalArgumentException("Oferta no encontrada: " + offerId)),
                 LocalDateTime.now()
         );
+        order.setUser(user);
 
 // 📉 Descontar stock de productos individuales
         order.getItems().forEach(item -> {
@@ -63,10 +66,11 @@ public class OrderService {
         });
 
 // 📉 Descontar stock de productos que forman parte de combos
-        order.getCombos().forEach(combo -> {
+        order.getComboItems().forEach(orderComboItem -> {
+            Combo combo = orderComboItem.getCombo();
             combo.getComboProducts().forEach(comboProduct -> {
                 Product product = comboProduct.getProduct();
-                int quantity = comboProduct.getQuantity();
+                int quantity = comboProduct.getQuantity() * orderComboItem.getQuantity();
 
                 if (product.getStock() < quantity) {
                     throw new IllegalStateException(
@@ -79,12 +83,14 @@ public class OrderService {
             });
         });
 
+
 // 📉 Descontar stock de productos que forman parte de ofertas
-        order.getOffers().forEach(offer -> {
-            // Primero descontamos los productos de la oferta
+        order.getOfferItems().forEach(orderOfferItem -> {
+            Offer offer = orderOfferItem.getOffer();
+
             offer.getOfferProducts().forEach(offerProduct -> {
                 Product product = offerProduct.getProduct();
-                int quantity = offerProduct.getQuantity();
+                int quantity = offerProduct.getQuantity() * orderOfferItem.getQuantity();
 
                 if (product.getStock() < quantity) {
                     throw new IllegalStateException(
@@ -96,12 +102,11 @@ public class OrderService {
                 productRepository.save(product);
             });
 
-            // Si la oferta incluye combos, también descontamos sus productos
             offer.getOfferCombos().forEach(offerCombo -> {
                 Combo combo = offerCombo.getCombo();
                 combo.getComboProducts().forEach(comboProduct -> {
                     Product product = comboProduct.getProduct();
-                    int quantity = comboProduct.getQuantity();
+                    int quantity = comboProduct.getQuantity() * orderOfferItem.getQuantity();
 
                     if (product.getStock() < quantity) {
                         throw new IllegalStateException(
@@ -119,13 +124,13 @@ public class OrderService {
         return new OrderDTO(saved);
     }
 
-    public List<OrderDTO> getOrdersForAuthenticatedUser() {
-        Long userId = getAuthenticatedUserId();
-        return orderRepository.findByUserId(userId)
-                .stream()
-                .map(OrderDTO::new)
-                .toList();
-    }
+//    public List<OrderDTO> getOrdersForAuthenticatedUser() {
+//        Long userId = getAuthenticatedUserId();
+//        return orderRepository.findByUserId(userId)
+//                .stream()
+//                .map(OrderDTO::new)
+//                .toList();
+//    }
 
     public List<OrderDTO> getActiveOrders(Optional<OrderStatus> status) {
         return status
@@ -143,6 +148,7 @@ public class OrderService {
 
     private Long getAuthenticatedUserId() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
         JwtUserDetails userDetails = (JwtUserDetails) auth.getPrincipal();
         String mail =  userDetails.username();
 
@@ -151,4 +157,13 @@ public class OrderService {
                 .orElseThrow(() -> new IllegalStateException(
                         "No se encontró el usuario autenticado con el mail: " + mail));
     }
+
+    public Optional<OrderDTO> updateOrderStatus(Long id, OrderUpdateDTO update) {
+        return orderRepository.findById(id)
+                .map(update::applyTo)
+                .map(orderRepository::save)
+                .map(OrderDTO::new);
+    }
+
+
 }

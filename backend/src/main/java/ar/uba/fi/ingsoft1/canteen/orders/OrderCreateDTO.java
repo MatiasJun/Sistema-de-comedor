@@ -13,8 +13,8 @@ import java.util.stream.Collectors;
 
 public record OrderCreateDTO(
         @NotNull Set<ProductQuantityDTO> products,
-        Set<Long> comboIds,     // ✅ nuevos campos
-        Set<Long> offerIds      // ✅
+        Set<ComboQuantityDTO> combos,   // ✅ ahora objetos con comboId + quantity
+        Set<OfferQuantityDTO> offers    // ✅ ahora objetos con offerId + quantity
 ) {
 
     public Order asOrder(
@@ -26,7 +26,7 @@ public record OrderCreateDTO(
     ) {
         Order order = new Order(userId, dateTime);
 
-        // 🛍️ Productos
+        // 🧾 Productos
         List<OrderItem> items = products.stream()
                 .map(pq -> new OrderItem(
                         order,
@@ -36,19 +36,28 @@ public record OrderCreateDTO(
                 .collect(Collectors.toList());
         order.setItems(items);
 
-        // 🧃 Combos (si se seleccionaron)
-        if (comboIds != null) {
-            var combos = comboIds.stream()
-                    .map(comboFinder)
-                    .collect(Collectors.toList()); // 👈 List
-            order.setCombos(combos);
+        // 🧃 Combos
+        if (combos != null) {
+            var comboItems = combos.stream()
+                    .map(cq -> new OrderComboItem(
+                            order,
+                            comboFinder.apply(cq.comboId()),
+                            cq.quantity()
+                    ))
+                    .collect(Collectors.toList());
+            order.setComboItems(comboItems);
         }
 
-        if (offerIds != null) {
-            var offers = offerIds.stream()
-                    .map(offerFinder)
-                    .collect(Collectors.toList()); // 👈 List
-            order.setOffers(offers);
+        // 🎁 Ofertas
+        if (offers != null) {
+            var offerItems = offers.stream()
+                    .map(oq -> new OrderOfferItem(
+                            order,
+                            offerFinder.apply(oq.offerId()),
+                            oq.quantity()
+                    ))
+                    .collect(Collectors.toList());
+            order.setOfferItems(offerItems);
         }
 
         return order;

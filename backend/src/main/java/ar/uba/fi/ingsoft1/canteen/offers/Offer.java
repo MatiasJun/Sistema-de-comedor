@@ -44,7 +44,7 @@ public class Offer {
 
     public int getAvailableStock() {
         int productStock = offerProducts.stream()
-                .mapToInt(op -> op.getProduct().getAvailableStock() / op.getQuantity())
+                .mapToInt(op -> op.getProduct().getStock() / op.getQuantity())
                 .min()
                 .orElse(Integer.MAX_VALUE);
 

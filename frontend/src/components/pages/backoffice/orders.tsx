@@ -8,12 +8,36 @@ const TABS = [
     { label: "Listos para Retirar", status: "READY_FOR_PICKUP" },
 ];
 
-
 export default function Orders() {
     const [activeTab, setActiveTab] = useState(0);
     const [orders, setOrders] = useState<BackofficeOrder[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    const handleStatusChange = async (orderId: number) => {
+        const currentStatus = TABS[activeTab].status;
+        let nextStatus: string | null = null;
+
+        if (currentStatus === "PENDING") nextStatus = "IN_PROGRESS";
+        else if (currentStatus === "IN_PROGRESS") nextStatus = "READY_FOR_PICKUP";
+        else if (currentStatus === "READY_FOR_PICKUP") nextStatus = "COMPLETED";
+
+        if (!nextStatus) return;
+
+        try {
+            setLoading(true);
+            await orderService.updateOrderStatus(orderId, nextStatus);
+            setOrders((prev) => prev.filter((o) => o.id !== orderId));
+        } catch (err: unknown) {
+            if (err instanceof Error) {
+                setError(err.message);
+            } else {
+                setError("Error desconocido");
+            }
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
         setLoading(true);
@@ -87,7 +111,8 @@ export default function Orders() {
                         </div>
 
                         <div className="py-2 px-3 bg-slate-50 dark:bg-slate-900/70 rounded-b-lg flex justify-end">
-                            <button className="bg-primary text-white font-semibold py-1 px-3 rounded-md hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary/50 dark:focus:ring-offset-background-dark transition text-sm">
+                            <button onClick={() => handleStatusChange(order.id)}
+                                className="bg-primary text-white font-semibold py-1 px-3 rounded-md hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary/50 dark:focus:ring-offset-background-dark transition text-sm">
                                 {activeTab === 1 ? "Listo para retirar" : activeTab === 2 ? "Retirado" : "Confirmar"}
                             </button>
                         </div>

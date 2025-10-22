@@ -1,12 +1,16 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
+import ar.uba.fi.ingsoft1.canteen.products.Product;
 import ar.uba.fi.ingsoft1.canteen.products.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -31,11 +35,13 @@ public class ComboService {
 
 
     public ComboDTO createCombo(ComboCreateDTO dto) {
-        Combo combo = dto.asCombo(id ->
-                productRepository.findById(id)
-                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + id))
+        Combo combo = dto.asCombo(productId ->
+                productRepository.findById(productId)
+                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId))
         );
-        return new ComboDTO(comboRepository.save(combo));
+
+        combo = comboRepository.save(combo);
+        return new ComboDTO(combo);
     }
 
 
@@ -56,7 +62,7 @@ public class ComboService {
                 .map(ComboDTO::new);
     }
 
-    // utilizarlo cuando se genera el pedido para actualizar la disponibilidad de lo que se compro
+    // utilizarlo cuando se genera el pedido/confirma para actualizar la disponibilidad de lo que se compro
     public Optional<ComboDTO> checkComboAvailable(Long id) {
         return comboRepository.findById(id)
                 .map(combo -> {

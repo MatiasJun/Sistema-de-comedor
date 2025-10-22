@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class IngredientRestController {
 
-    private IngredientService ingredientService;
+    private final IngredientService ingredientService;
 
     @GetMapping
     @Operation(summary = "Obtain all ingredients")

@@ -2,10 +2,7 @@ package ar.uba.fi.ingsoft1.canteen.combos;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -14,9 +11,11 @@ import java.util.Set;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Combo {
     @Id
     @GeneratedValue
+    @EqualsAndHashCode.Include
     private Long id;
 
     @Column(nullable = false, unique = true)
@@ -45,7 +44,7 @@ public class Combo {
 
     public int getAvailableStock() {
         return comboProducts.stream()
-                .mapToInt(cp -> cp.getProduct().getAvailableStock() / cp.getQuantity())
+                .mapToInt(cp -> cp.getProduct().getStock() / cp.getQuantity())
                 .min()
                 .orElse(0);
     }
