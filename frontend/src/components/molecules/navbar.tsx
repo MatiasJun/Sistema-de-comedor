@@ -1,9 +1,11 @@
 import { useState } from "react";
 import SvgLogo from "@/components/ui/svg-logo";
 import { ShoppingBasket, LogOut, Menu, X } from "lucide-react";
+import { useCartStore } from "@/store/cart";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const {openCart} = useCartStore();
 
   return (
     <header className="sticky top-0 z-10 border-b border-primary/20 bg-background-light/80 backdrop-blur-sm dark:bg-background-dark/80">
@@ -19,7 +21,7 @@ export default function Navbar() {
           <button className="min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary/10 px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30">
             Cerrar Sesión
           </button>
-          <button className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white">
+          <button className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white" onClick={openCart}>
             <ShoppingBasket />
           </button>
         </div>
@@ -39,11 +41,11 @@ export default function Navbar() {
         }`}
       >
         <div className="flex flex-col items-center gap-3 pb-3">
-          <button className="flex w-4/5 items-center justify-center rounded-lg bg-primary/10 px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30">
+          <button className="cursor-pointer flex w-4/5 items-center justify-center rounded-lg bg-primary/10 px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30">
             <LogOut className="mr-2 h-4 w-4" />
             Cerrar Sesión
           </button>
-          <button className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white">
+          <button className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white" onClick={openCart}>
             <ShoppingBasket />
           </button>
         </div>
