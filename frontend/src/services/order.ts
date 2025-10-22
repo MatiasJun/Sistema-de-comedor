@@ -1,10 +1,17 @@
 import { apiRequest } from "@/lib/utils";
 import { api } from "./api";
 import { BackofficeOrder } from "@/models/backoffice-order";
+import { CreateOrder, CreateOrderResponse, GetOrderByIdResponse } from "@/models/order";
 
 export const orderService = {
+    createOrder: (order: CreateOrder) =>
+        apiRequest<CreateOrderResponse>(api.post("/orders", order)),
+
     getOrders: (status: string) =>
         apiRequest<BackofficeOrder[]>(api.get(`/orders?status=${status}`)),
+
+    getOrderById: (id: number) =>
+        apiRequest<GetOrderByIdResponse>(api.get(`/orders/${id}`)),
 
     updateOrderStatus: (id: number, newStatus: string) =>
         apiRequest<BackofficeOrder>(

@@ -2,6 +2,7 @@ import { ReactElement, useState } from "react";
 
 import Products from "@/components/pages/student/menu/products/products";
 import Combos from "@/components/pages/student/menu/combos/combos";
+import Cart from "@/components/molecules/cart";
 
 enum MenuDisplay {
   products,
@@ -34,7 +35,8 @@ export default function Menu() {
           </p>
         </div>
       </div>
-      <div>{MENU_DISPLAYS[menuDisplay]}</div>
+      <div className="flex justify-center md:justify-start gap-4 flex-wrap">{MENU_DISPLAYS[menuDisplay]}</div>
+      <Cart />
     </section>
   );
 }
