@@ -3,7 +3,7 @@ import axios, { AxiosError, AxiosInstance } from "axios";
 import { toast } from "react-hot-toast";
 import { BASE_API_URL } from "@/config/app-query-client";
 import { useSessionStore } from "@/store/session";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 const SESSION_EXPIRED = "Sesión expirada, iniciá sesión nuevamente.";
 const SERVER_ERROR = "Error del servidor. Intentá más tarde.";
 /**

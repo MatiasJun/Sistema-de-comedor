@@ -3,7 +3,7 @@ import SvgLogo from "@/components/ui/svg-logo";
 import { ShoppingBasket, LogOut, Menu, X } from "lucide-react";
 import { userService } from "@/services/user";
 import { useSessionStore } from "@/store/session";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
