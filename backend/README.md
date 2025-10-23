@@ -68,7 +68,7 @@ For further reference, please consider the following sections:
 
 ### Testing Endpoints
 
-Remember to download mailhog in docker: docker run -d -d 1025:1025 -p 8025:8025 mailhog/mailhog
+Remember to download mailhog in docker: docker run -d -p 1025:1025 -p 8025:8025 mailhog/mailhog
 
 
 Create a user, be careful with the request body: 

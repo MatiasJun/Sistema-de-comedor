@@ -1,6 +1,7 @@
 package ar.uba.fi.ingsoft1.canteen.config;
 
 import ar.uba.fi.ingsoft1.canteen.common.exception.ItemNotFoundException;
+import ar.uba.fi.ingsoft1.canteen.user.UnverifiedUserException;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -10,6 +11,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalControllerExceptionHandler {
@@ -45,4 +48,17 @@ public class GlobalControllerExceptionHandler {
     public ResponseEntity<String> handleAccessDenied(AccessDeniedException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.FORBIDDEN);
     }
+
+
+    @ExceptionHandler(UnverifiedUserException.class)
+    @ApiResponse(responseCode = "403", description = "User has not verified their email", content = @Content)
+    public ResponseEntity<Map<String, String>> handleUnverifiedUser(UnverifiedUserException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+
+
+
 }
