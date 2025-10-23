@@ -1,6 +1,7 @@
 package ar.uba.fi.ingsoft1.canteen.config;
 
 import ar.uba.fi.ingsoft1.canteen.common.exception.ItemNotFoundException;
+import ar.uba.fi.ingsoft1.canteen.user.InvalidCredentialsException;
 import ar.uba.fi.ingsoft1.canteen.user.UnverifiedUserException;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -58,7 +59,13 @@ public class GlobalControllerExceptionHandler {
                 .body(Map.of("error", ex.getMessage()));
     }
 
-
+    @ExceptionHandler(InvalidCredentialsException.class)
+    @ApiResponse(responseCode = "403", description = "Invalid credentials", content = @Content)
+    public ResponseEntity<Map<String, String>> handleInvalidCredentials(InvalidCredentialsException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
 
 
 }

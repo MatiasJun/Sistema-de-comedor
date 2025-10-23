@@ -84,22 +84,44 @@ class UserService implements UserDetailsService {
     }
 
 
+//    public Optional<UserLoginResponseDTO> loginUser(UserLoginDTO data) {
+//        return userRepository.findByMail(data.mail())
+//                .filter(user -> passwordEncoder.matches(data.password(), user.getPassword()))
+//                .map(user -> {
+//                    if (!user.isVerified()) {
+//                        throw new UnverifiedUserException("El usuario aún no verificó su cuenta.");
+//                    }
+//                    TokenDTO tokens = generateTokens(user);
+//                    return new UserLoginResponseDTO(
+//                            user.getName(),
+//                            user.getSurname(),
+//                            user.getRole(),
+//                            tokens.accessToken(),
+//                            tokens.refreshToken()
+//                    );
+//                });
+//    }
+
     public Optional<UserLoginResponseDTO> loginUser(UserLoginDTO data) {
-        return userRepository.findByMail(data.mail())
-                .filter(user -> passwordEncoder.matches(data.password(), user.getPassword()))
-                .map(user -> {
-                    if (!user.isVerified()) {
-                        throw new UnverifiedUserException("El usuario aún no verificó su cuenta.");
-                    }
-                    TokenDTO tokens = generateTokens(user);
-                    return new UserLoginResponseDTO(
-                            user.getName(),
-                            user.getSurname(),
-                            user.getRole(),
-                            tokens.accessToken(),
-                            tokens.refreshToken()
-                    );
-                });
+        User user = userRepository.findByMail(data.mail())
+                .orElseThrow(() -> new InvalidCredentialsException("Credenciales inválidas - mail o contraseña no coiciden."));
+
+        if (!passwordEncoder.matches(data.password(), user.getPassword())) {
+            throw new InvalidCredentialsException("Credenciales inválidas - mail o contraseña no coiciden");
+        }
+
+        if (!user.isVerified()) {
+            throw new UnverifiedUserException("El usuario aún no verificó su cuenta.");
+        }
+
+        TokenDTO tokens = generateTokens(user);
+        return Optional.of(new UserLoginResponseDTO(
+                user.getName(),
+                user.getSurname(),
+                user.getRole(),
+                tokens.accessToken(),
+                tokens.refreshToken()
+        ));
     }
 
 
