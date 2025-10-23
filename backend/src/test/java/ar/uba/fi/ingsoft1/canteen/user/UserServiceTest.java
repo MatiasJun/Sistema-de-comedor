@@ -138,11 +138,13 @@ class UserServiceTest {
         User user = new User();
         user.setPassword("encoded123");
         user.setVerified(true);
+
         when(userRepository.findByMail("mail@example.com")).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("wrong", "encoded123")).thenReturn(false);
 
-        var result = userService.loginUser(new UserLoginDTO("mail@example.com", "wrong"));
-        assertTrue(result.isEmpty());
+        assertThrows(InvalidCredentialsException.class, () ->
+                userService.loginUser(new UserLoginDTO("mail@example.com", "wrong"))
+        );
     }
 
     @Test
