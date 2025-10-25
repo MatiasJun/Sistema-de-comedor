@@ -1,7 +1,12 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
 
+import ar.uba.fi.ingsoft1.canteen.ingredients.Ingredient;
+import ar.uba.fi.ingsoft1.canteen.products.InsufficientIngredientStockException;
+import ar.uba.fi.ingsoft1.canteen.products.Product;
+import ar.uba.fi.ingsoft1.canteen.products.ProductIngredient;
 import jakarta.persistence.*;
+import jakarta.transaction.Transactional;
 import lombok.*;
 
 import java.util.HashSet;
@@ -51,6 +56,21 @@ public class Combo {
 
     public void checkAvailable() {
         this.available = getAvailableStock() > 0;
+    }
+
+    @Transactional
+    public void useProducts() {
+        for (ComboProduct cp : comboProducts) {
+            Product product = cp.getProduct();
+            int usedQuantity = cp.getQuantity();
+            int newStock = product.getStock() - usedQuantity;
+
+            if (newStock < 0) {
+                throw new InsuficientProductStockException("No hay suficiente stock de " + product.getName());
+            }
+            product.useIngredients();
+            product.setStock(newStock);
+        }
     }
 
 

@@ -1,8 +1,10 @@
 package ar.uba.fi.ingsoft1.canteen.config;
 
+import ar.uba.fi.ingsoft1.canteen.combos.InsuficientProductStockException;
 import ar.uba.fi.ingsoft1.canteen.common.exception.ItemNotFoundException;
 import ar.uba.fi.ingsoft1.canteen.orders.CancelInvalidStatusException;
 import ar.uba.fi.ingsoft1.canteen.orders.InsufficientStockException;
+import ar.uba.fi.ingsoft1.canteen.products.InsufficientIngredientStockException;
 import ar.uba.fi.ingsoft1.canteen.user.InvalidCredentialsException;
 import ar.uba.fi.ingsoft1.canteen.user.UnverifiedUserException;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -83,6 +85,24 @@ public class GlobalControllerExceptionHandler {
     @ExceptionHandler(InsufficientStockException.class)
     @ApiResponse(responseCode = "403", description = "insufficient stock", content = @Content)
     public ResponseEntity<Map<String, String>> handleInsuffientStock(InsufficientStockException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+
+    @ExceptionHandler(InsufficientIngredientStockException.class)
+    @ApiResponse(responseCode = "403", description = "insufficient stock", content = @Content)
+    public ResponseEntity<Map<String, String>> handleIngredientStock(InsufficientIngredientStockException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+
+    @ExceptionHandler(InsuficientProductStockException.class)
+    @ApiResponse(responseCode = "403", description = "insufficient stock", content = @Content)
+    public ResponseEntity<Map<String, String>> handleProductStock(InsuficientProductStockException ex) {
         return ResponseEntity
                 .status(HttpStatus.FORBIDDEN)
                 .body(Map.of("error", ex.getMessage()));

@@ -60,28 +60,19 @@ public class OrderService {
                         "Stock insuficiente para el producto: " + product.getName()
                 );
             }
-
+            product.useIngredients(); // descuenta ingredientes asociados
             product.setStock(product.getStock() - quantity);
             productRepository.save(product);
         });
 
-// 📉 Descontar stock de productos que forman parte de combos
+
+// 📉 Descontar stock del productos que forman parte de combos
         order.getComboItems().forEach(orderComboItem -> {
             Combo combo = orderComboItem.getCombo();
-            combo.getComboProducts().forEach(comboProduct -> {
-                Product product = comboProduct.getProduct();
-                int quantity = comboProduct.getQuantity() * orderComboItem.getQuantity();
-
-                if (product.getStock() < quantity) {
-                    throw new InsufficientStockException(
-                            "Stock insuficiente para el producto en combo: " + product.getName()
-                    );
-                }
-
-                product.setStock(product.getStock() - quantity);
-                productRepository.save(product);
-            });
+            combo.useProducts();
+            comboRepository.save(combo);
         });
+
 
 
 // 📉 Descontar stock de productos que forman parte de ofertas
