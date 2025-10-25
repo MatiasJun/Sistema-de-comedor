@@ -82,5 +82,15 @@ public class Product {
         }
     }
 
+    @Transactional
+    public void restoreIngredients() {
+        for (ProductIngredient pi : productIngredients) {
+            Ingredient ingredient = pi.getIngredient();
+            int usedQuantity = pi.getQuantity();
+            int newStock = ingredient.getStock() + usedQuantity;
+            ingredient.setStock(newStock);
+        }
+    }
+
 }
 

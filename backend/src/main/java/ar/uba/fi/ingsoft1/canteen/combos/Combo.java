@@ -73,5 +73,17 @@ public class Combo {
         }
     }
 
+    @Transactional
+    public void restoreProducts() {
+        for (ComboProduct cp : comboProducts) {
+            Product product = cp.getProduct();
+            int usedQuantity = cp.getQuantity();
+            int newStock = product.getStock() + usedQuantity;
+
+            product.restoreIngredients();
+            product.setStock(newStock);
+        }
+    }
+
 
 }

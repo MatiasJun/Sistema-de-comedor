@@ -163,20 +163,23 @@ public class OrderService {
                     order.getItems().forEach(item -> {
                         Product product = item.getProduct();
                         product.setStock(product.getStock() + item.getQuantity());
+                        product.restoreIngredients();
                         productRepository.save(product);
                     });
 
 
                     order.getComboItems().forEach(orderComboItem -> {
                         Combo combo = orderComboItem.getCombo();
+                        combo.restoreProducts();
                         combo.getComboProducts().forEach(comboProduct -> {
                             Product product = comboProduct.getProduct();
-                            int quantity = comboProduct.getQuantity() * orderComboItem.getQuantity();
-                            product.setStock(product.getStock() + quantity);
                             productRepository.save(product);
                         });
                     });
 
+
+
+                    // esto habria que sacarlo cuando se hagan las ofertas
                     order.getOfferItems().forEach(orderOfferItem -> {
                         Offer offer = orderOfferItem.getOffer();
 
@@ -184,15 +187,15 @@ public class OrderService {
                             Product product = offerProduct.getProduct();
                             int quantity = offerProduct.getQuantity() * orderOfferItem.getQuantity();
                             product.setStock(product.getStock() + quantity);
+                            product.restoreIngredients();
                             productRepository.save(product);
                         });
 
                         offer.getOfferCombos().forEach(offerCombo -> {
                             Combo combo = offerCombo.getCombo();
+                            combo.restoreProducts();
                             combo.getComboProducts().forEach(comboProduct -> {
                                 Product product = comboProduct.getProduct();
-                                int quantity = comboProduct.getQuantity() * orderOfferItem.getQuantity();
-                                product.setStock(product.getStock() + quantity);
                                 productRepository.save(product);
                             });
                         });
