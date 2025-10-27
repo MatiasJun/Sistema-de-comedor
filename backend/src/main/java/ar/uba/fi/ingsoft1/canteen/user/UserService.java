@@ -58,8 +58,15 @@ class UserService implements UserDetailsService {
         if (userRepository.findByMail(data.mail()).isPresent()) {
             throw new IllegalArgumentException("Este mail ya está en uso.");
         }
+
         var user = data.asUser(passwordEncoder::encode);
         user.setVerified(false);
+
+        // 🆕 Asignar avatar predeterminado si el usuario no cargó uno
+        if (user.getAvatarUrl() == null || user.getAvatarUrl().isEmpty()) {
+            user.setAvatarUrl(User.DEFAULT_AVATAR_URL);
+        }
+
         userRepository.save(user);
 
         var token = verificationTokenService.createFor(user);
@@ -82,6 +89,7 @@ class UserService implements UserDetailsService {
 
         return Optional.of(new TokenDTO(null, token.getValue()));
     }
+
 
 
 //    public Optional<UserLoginResponseDTO> loginUser(UserLoginDTO data) {
