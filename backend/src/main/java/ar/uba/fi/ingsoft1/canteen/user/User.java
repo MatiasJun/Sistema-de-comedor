@@ -57,6 +57,10 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private Role role;
 
+    @Column(name = "avatar_url")
+    private String avatarUrl;
+
+
     public User(String mail, String name, String surname, String password, String address, int age, Gender gender, Role role) {
         this.mail = mail;
         this.name = name;
