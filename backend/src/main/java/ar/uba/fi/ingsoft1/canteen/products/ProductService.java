@@ -21,9 +21,8 @@ class ProductService {
     private final IngredientRepository ingredientRepository;
 
     public List<ProductDTO> getProducts() {
-        return productRepository
-                .findByAvailableTrue()
-                .stream()
+        return productRepository.findAll().stream()
+                .filter(product -> product.getStatus() == Status.HABILITADO)
                 .map(ProductDTO::new)
                 .toList();
     }
@@ -33,15 +32,15 @@ class ProductService {
     }
 
     public ProductDTO createProduct(ProductCreateDTO data) {
-
         Product product = data.asProduct(
                 id -> ingredientRepository.findById(id)
                         .orElseThrow(() -> new IllegalArgumentException("Ingrediente no encontrado: " + id))
         );
 
+        product.setStatus(Status.HABILITADO);
+
         return new ProductDTO(productRepository.save(product));
     }
-
 
     public Optional<ProductDTO> updateProduct(Long id, ProductUpdateDTO update) {
         return productRepository.findById(id)
@@ -50,24 +49,16 @@ class ProductService {
                 .map(ProductDTO::new);
     }
 
-    // andando, llamar al confirmar un pedido para checkear la disponibilidad del producto
-    public Optional<ProductDTO> checkProductAvailable(Long id) {
+    public Optional<ProductDTO> setStatus(Long id, Status status) {
         return productRepository.findById(id)
                 .map(product -> {
-                    product.checkAvailable();
+                    product.setStatus(status);
                     return productRepository.save(product);
                 })
                 .map(ProductDTO::new);
     }
 
     public Optional<ProductDTO> setEnabled(Long id, boolean enabled) {
-        return productRepository.findById(id)
-                .map(product -> {
-                    product.setAvailable(enabled);
-                    return productRepository.save(product);
-                })
-                .map(ProductDTO::new);
+        return setStatus(id, enabled ? Status.HABILITADO : Status.DESHABILITADO);
     }
-
-
 }

@@ -1,7 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
-
-import ar.uba.fi.ingsoft1.canteen.ingredients.Ingredient;
+import ar.uba.fi.ingsoft1.canteen.products.Status;
 import ar.uba.fi.ingsoft1.canteen.products.InsufficientIngredientStockException;
 import ar.uba.fi.ingsoft1.canteen.products.Product;
 import ar.uba.fi.ingsoft1.canteen.products.ProductIngredient;
@@ -12,7 +11,7 @@ import lombok.*;
 import java.util.HashSet;
 import java.util.Set;
 
-@Entity (name="combo")
+@Entity(name="combo")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -36,6 +35,11 @@ public class Combo {
     @Column(nullable = false)
     private boolean available;
 
+    // 👇 Nuevo campo
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Status status = Status.HABILITADO;
+
     @OneToMany(mappedBy = "combo", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<ComboProduct> comboProducts = new HashSet<>();
 
@@ -45,6 +49,7 @@ public class Combo {
         this.price = price;
         this.available = available;
         this.comboProducts = comboProducts;
+        this.status = Status.HABILITADO; // Valor por defecto
     }
 
     public int getAvailableStock() {
@@ -84,6 +89,4 @@ public class Combo {
             product.setStock(newStock);
         }
     }
-
-
 }

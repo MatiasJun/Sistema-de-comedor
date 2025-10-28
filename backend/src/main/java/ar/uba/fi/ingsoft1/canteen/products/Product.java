@@ -37,14 +37,17 @@ public class Product {
     @Column(nullable = false)
     private boolean available;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Status status = Status.HABILITADO;
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     private Set<ProductIngredient> productIngredients = new HashSet<>();
 
-
-    public Product(String name, String description, String category, float price, int stock, Set<ProductIngredient> productIngredient, Set<Combo> combos, boolean available) {
+    public Product(String name, String description, String category, float price, int stock,
+                   Set<ProductIngredient> productIngredient, Set<Combo> combos, boolean available) {
         this.name = name;
         this.description = description;
         this.category = category;
@@ -52,10 +55,10 @@ public class Product {
         this.stock = stock;
         this.productIngredients = productIngredient;
         this.available = available;
+        this.status = Status.HABILITADO; // Valor por defecto
     }
 
     public int getAvailableStock() {
-
         return productIngredients.stream()
                 .mapToInt(pi -> pi.getIngredient().getStock() / pi.getQuantity())
                 .min()
@@ -65,8 +68,6 @@ public class Product {
     public void checkAvailable() {
         this.available = getAvailableStock() > 0;
     }
-
-
 
     @Transactional
     public void useIngredients() {
@@ -91,6 +92,4 @@ public class Product {
             ingredient.setStock(newStock);
         }
     }
-
 }
-
