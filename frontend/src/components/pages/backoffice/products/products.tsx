@@ -1,6 +1,81 @@
+import { Edit, Ellipsis } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useSheet } from "@/hooks/use-sheet";
+import { useGetProducts } from "@/hooks/use-get-product";
+import { Product } from "@/models/product";
+import EditProduct from "./edit-product";
 
 export default function Products() {
+  const { products } = useGetProducts();
+  const [selectedProduct, setSelectedProduct] = useState<Product>();
+
+  const [openDropdown, setOpenDropdown] = useState<number | null>(null);
+  const { openSheet, closeSheet, isSheetOpen } = useSheet();
+
   return (
-    <div>Products</div>
-  )
+    <>
+      <Table>
+        <TableCaption>Listado del stock de Productos</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Nombre</TableHead>
+            <TableHead>Categoria</TableHead>
+            <TableHead>Descripción</TableHead>
+            <TableHead>Precio</TableHead>
+            <TableHead>Stock</TableHead>
+            <TableHead>Acciones</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {products?.map((product, idx) => (
+            <TableRow key={idx}>
+              <TableCell className="font-medium">{product.name}</TableCell>
+              <TableCell className="font-medium">{product.category}</TableCell>
+              <TableCell className="font-medium">{product.description.slice(0,10)}...</TableCell>
+              <TableCell className="font-medium">{product.price}</TableCell>
+              <TableCell>{product.stock}</TableCell>
+              <TableCell className="text-right relative">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setOpenDropdown(openDropdown === idx ? null : idx)}
+                  className="p-2 cursor-pointer"
+                >
+                  <Ellipsis className="h-4 w-4" />
+                </Button>
+
+                {openDropdown === idx && (
+                  <div className=" absolute right-0 top-8 z-10 bg-white border border-gray-200 rounded-md shadow-lg min-w-[120px]">
+                    <div className="py-1">
+                      <button
+                        onClick={() => {
+                            setSelectedProduct(product);
+                            openSheet()
+                            setOpenDropdown(null);
+                        }}
+                        className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                      >
+                        <Edit className="h-4 w-4" />
+                        Editar
+                      </button>
+                      {/* <button
+                        onClick={() => handleDelete(ingredient.id || idx)}
+                        className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-600 hover:bg-red-50 cursor-pointer"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        Eliminar
+                      </button> */}
+                    </div>
+                  </div>
+                )}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <EditProduct isOpen={isSheetOpen} closeSheet={closeSheet} product={selectedProduct}/>
+    </>
+  );
 }
