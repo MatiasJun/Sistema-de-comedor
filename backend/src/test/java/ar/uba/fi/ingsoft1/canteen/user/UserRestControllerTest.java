@@ -1,13 +1,17 @@
 package ar.uba.fi.ingsoft1.canteen.user;
 
 import ar.uba.fi.ingsoft1.canteen.config.security.JwtService;
+import ar.uba.fi.ingsoft1.canteen.config.security.SecurityConfig;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -21,7 +25,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(UserRestController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@AutoConfigureMockMvc
+@Import(SecurityConfig.class)
 class UserRestControllerTest {
 
     @Autowired
@@ -32,6 +37,9 @@ class UserRestControllerTest {
 
     @MockitoBean
     private JwtService jwtService;
+
+    @MockitoBean
+    private AuthenticationManager authenticationManager;
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -228,4 +236,46 @@ class UserRestControllerTest {
                 .andExpect(status().isOk());
     }
 
+    // -------------------- GET STAFF USERS --------------------
+    @Test
+    @WithMockUser(authorities = "ADMIN")
+    void getAllStaffUsers_WithAdminRole_ShouldReturnOk() throws Exception {
+        // Prepare test data
+        List<StaffUserDTO> staffUsers = List.of(
+            new StaffUserDTO(1L, "Active", "Staff", "active@staff.com", true),
+            new StaffUserDTO(2L, "Inactive", "Staff", "inactive@staff.com", false)
+        );
+        
+        when(userService.getAllStaffUsers()).thenReturn(staffUsers);
+
+        // Perform request and verify
+        mockMvc.perform(get("/users/staff"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].name").value("Active"))
+                .andExpect(jsonPath("$[0].hasAccess").value(true))
+                .andExpect(jsonPath("$[1].id").value(2))
+                .andExpect(jsonPath("$[1].name").value("Inactive"))
+                .andExpect(jsonPath("$[1].hasAccess").value(false));
+    }
+
+    @Test
+    @WithMockUser(authorities = "STUDENT")
+    void getAllStaffUsers_WithoutAdminRole_ShouldReturnForbidden() throws Exception {
+        mockMvc.perform(get("/users/staff"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(authorities = "ADMIN")
+    void getAllStaffUsers_WithEmptyList_ShouldReturnOkWithEmptyArray() throws Exception {
+        when(userService.getAllStaffUsers()).thenReturn(List.of());
+
+        mockMvc.perform(get("/users/staff"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$.length()").value(0));
+    }
 }

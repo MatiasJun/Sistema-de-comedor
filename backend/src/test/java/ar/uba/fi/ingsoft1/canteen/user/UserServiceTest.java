@@ -18,6 +18,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -162,12 +163,12 @@ class UserServiceTest {
     @Test
     void updateUserAccessByIdOk() {
         User user = new User();
-        user.setRole(Role.STAFF);
+        user.setRole(Role.STAFF_INACTIVE);
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
 
         var result = userService.updateUserAccessById(1L, true);
         assertTrue(result.isPresent());
-        assertEquals(Role.CASHER, result.get().getRole());
+        assertEquals(Role.STAFF_ACTIVE, result.get().getRole());
         verify(userRepository).save(user);
     }
 
@@ -259,5 +260,64 @@ class UserServiceTest {
     void userLogoutDelegates() {
         userService.userLogout("ref123");
         verify(refreshTokenService).deleteByValue("ref123");
+    }
+
+    @Test
+    void getAllStaffUsers_ShouldReturnMappedDTOs() {
+        // Create test users with different roles
+        User activeStaff = new User(
+            "active@staff.com", 
+            "Active", 
+            "Staff", 
+            "password123",
+            "Test Address 123",
+            30,
+            Gender.MALE,
+            Role.STAFF_ACTIVE
+        );
+
+        User inactiveStaff = new User(
+            "inactive@staff.com",
+            "Inactive",
+            "Staff",
+            "password123",
+            "Test Address 456",
+            25,
+            Gender.FEMALE,
+            Role.STAFF_INACTIVE
+        );
+
+        // Mock repository to return our test users
+        when(userRepository.findByRoleIn(List.of(Role.STAFF_INACTIVE, Role.STAFF_ACTIVE)))
+                .thenReturn(List.of(activeStaff, inactiveStaff));
+
+        // Call the method under test
+        List<StaffUserDTO> result = userService.getAllStaffUsers();
+
+        // Verify results
+        assertEquals(2, result.size());
+
+        // Verify active staff user mapping
+        StaffUserDTO activeDTO = result.stream()
+                .filter(dto -> dto.name().equals("Active"))
+                .findFirst()
+                .orElseThrow();
+        assertEquals("Active", activeDTO.name());
+        assertEquals("Staff", activeDTO.surname());
+        assertEquals("active@staff.com", activeDTO.email());
+        assertTrue(activeDTO.hasAccess());
+
+        // Verify inactive staff user mapping
+        StaffUserDTO inactiveDTO = result.stream()
+                .filter(dto -> dto.name().equals("Inactive"))
+                .findFirst()
+                .orElseThrow();
+        assertEquals("Inactive", inactiveDTO.name());
+        assertEquals("Staff", inactiveDTO.surname());
+        assertEquals("inactive@staff.com", inactiveDTO.email());
+        assertFalse(inactiveDTO.hasAccess());
+
+        // Verify repository was called with correct roles
+        verify(userRepository).findByRoleIn(List.of(Role.STAFF_INACTIVE, Role.STAFF_ACTIVE));
     }
 }

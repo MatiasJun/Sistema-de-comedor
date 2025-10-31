@@ -7,4 +7,5 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByMail(String mail);
+    List<User> findByRoleIn(List<Role> roles);
 }
