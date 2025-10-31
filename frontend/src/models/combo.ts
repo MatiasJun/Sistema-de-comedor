@@ -1,4 +1,4 @@
-interface Combo {
+export interface Combo {
     id: number,
     available: boolean,
     description: string,
@@ -7,3 +7,7 @@ interface Combo {
 }
 
 export type GetComboResponseType = Combo[]
+
+export type EditCombo = {
+    price: number;
+}
