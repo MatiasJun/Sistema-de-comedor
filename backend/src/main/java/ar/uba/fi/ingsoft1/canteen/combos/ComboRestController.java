@@ -1,6 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
-import ar.uba.fi.ingsoft1.canteen.products.ProductDTO;
+import ar.uba.fi.ingsoft1.canteen.products.Status;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -19,10 +19,11 @@ import java.util.List;
 @RequiredArgsConstructor
 @Tag(name = "Combos")
 public class ComboRestController {
+
     private final ComboService comboService;
 
     @GetMapping
-    @Operation(summary = "Obtain all available combos")
+    @Operation(summary = "Obtain all enabled combos")
     public ResponseEntity<List<ComboDTO>> getCombos() {
         return ResponseEntity.ok(comboService.getCombos());
     }
@@ -43,8 +44,8 @@ public class ComboRestController {
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(summary = "Update combo")
     public ResponseEntity<ComboDTO> updateCombo(
             @PathVariable Long id,
@@ -55,14 +56,26 @@ public class ComboRestController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // 🔄 Endpoint nuevo para cambiar estado con enum
+    @PatchMapping("/{id}/status")
     @PreAuthorize("hasAuthority('ADMIN')")
+    @Operation(summary = "Update combo status (HABILITADO/DESHABILITADO)")
+    public ResponseEntity<ComboDTO> updateComboStatus(
+            @PathVariable Long id,
+            @RequestParam Status status
+    ) {
+        return comboService.setStatus(id, status)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Mantengo este por compatibilidad
     @PatchMapping("/{id}/enabled")
-    @Operation(summary = "Turns enable-disable combo")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    @Operation(summary = "Enable or disable combo")
     public ResponseEntity<ComboDTO> toggleCombo(@PathVariable Long id, @RequestParam boolean enabled) {
         return comboService.setEnabled(id, enabled)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
-
-
 }

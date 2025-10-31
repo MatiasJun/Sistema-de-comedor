@@ -1,7 +1,9 @@
 package ar.uba.fi.ingsoft1.canteen.products;
 
 import ar.uba.fi.ingsoft1.canteen.combos.Combo;
+import ar.uba.fi.ingsoft1.canteen.ingredients.Ingredient;
 import jakarta.persistence.*;
+import jakarta.transaction.Transactional;
 import lombok.*;
 
 import java.util.HashSet;
@@ -13,36 +15,39 @@ import java.util.Set;
 @AllArgsConstructor
 public class Product {
 
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-        @Column(nullable = false, unique = true)
-        private String name;
+    @Column(nullable = false, unique = true)
+    private String name;
 
-        @Column(nullable = false)
-        private String description;
+    @Column(nullable = false)
+    private String description;
 
-        @Column(nullable = false)
-        private String category;
+    @Column(nullable = false)
+    private String category;
 
-        @Column(nullable = false)
-        private float price;
+    @Column(nullable = false)
+    private float price;
 
-        @Column(nullable = false)
-        private int stock;
+    @Column(nullable = false)
+    private int stock;
 
-        @Column(nullable = false)
-        private boolean available;
+    @Column(nullable = false)
+    private boolean available;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Status status = Status.HABILITADO;
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
     private Set<ProductIngredient> productIngredients = new HashSet<>();
 
-
-    public Product(String name, String description, String category, float price, int stock,  Set<ProductIngredient> productIngredient, Set <Combo> combos, boolean available) {
+    public Product(String name, String description, String category, float price, int stock,
+                   Set<ProductIngredient> productIngredient, Set<Combo> combos, boolean available) {
         this.name = name;
         this.description = description;
         this.category = category;
@@ -50,10 +55,10 @@ public class Product {
         this.stock = stock;
         this.productIngredients = productIngredient;
         this.available = available;
+        this.status = Status.HABILITADO; // Valor por defecto
     }
 
     public int getAvailableStock() {
-
         return productIngredients.stream()
                 .mapToInt(pi -> pi.getIngredient().getStock() / pi.getQuantity())
                 .min()
@@ -64,5 +69,27 @@ public class Product {
         this.available = getAvailableStock() > 0;
     }
 
+    @Transactional
+    public void useIngredients() {
+        for (ProductIngredient pi : productIngredients) {
+            Ingredient ingredient = pi.getIngredient();
+            int usedQuantity = pi.getQuantity();
+            int newStock = ingredient.getStock() - usedQuantity;
 
+            if (newStock < 0) {
+                throw new InsufficientIngredientStockException("No hay suficiente stock de " + ingredient.getName());
+            }
+            ingredient.setStock(newStock);
+        }
+    }
+
+    @Transactional
+    public void restoreIngredients() {
+        for (ProductIngredient pi : productIngredients) {
+            Ingredient ingredient = pi.getIngredient();
+            int usedQuantity = pi.getQuantity();
+            int newStock = ingredient.getStock() + usedQuantity;
+            ingredient.setStock(newStock);
+        }
+    }
 }

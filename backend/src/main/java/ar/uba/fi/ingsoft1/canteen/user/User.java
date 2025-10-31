@@ -57,6 +57,13 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private Role role;
 
+    @Column(name = "avatar_url")
+    private String avatarUrl;
+
+    public static final String DEFAULT_AVATAR_URL = "/images/avatars/default.png";
+
+
+
     public User(String mail, String name, String surname, String password, String address, int age, Gender gender, Role role) {
         this.mail = mail;
         this.name = name;

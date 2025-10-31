@@ -1,6 +1,12 @@
 package ar.uba.fi.ingsoft1.canteen.config;
 
+import ar.uba.fi.ingsoft1.canteen.combos.InsuficientProductStockException;
 import ar.uba.fi.ingsoft1.canteen.common.exception.ItemNotFoundException;
+import ar.uba.fi.ingsoft1.canteen.orders.CancelInvalidStatusException;
+import ar.uba.fi.ingsoft1.canteen.orders.InsufficientStockException;
+import ar.uba.fi.ingsoft1.canteen.products.InsufficientIngredientStockException;
+import ar.uba.fi.ingsoft1.canteen.user.InvalidCredentialsException;
+import ar.uba.fi.ingsoft1.canteen.user.UnverifiedUserException;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -10,6 +16,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalControllerExceptionHandler {
@@ -45,4 +53,59 @@ public class GlobalControllerExceptionHandler {
     public ResponseEntity<String> handleAccessDenied(AccessDeniedException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.FORBIDDEN);
     }
+
+
+    @ExceptionHandler(UnverifiedUserException.class)
+    @ApiResponse(responseCode = "403", description = "User has not verified their email", content = @Content)
+    public ResponseEntity<Map<String, String>> handleUnverifiedUser(UnverifiedUserException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    @ApiResponse(responseCode = "403", description = "Invalid credentials", content = @Content)
+    public ResponseEntity<Map<String, String>> handleInvalidCredentials(InvalidCredentialsException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+
+    @ExceptionHandler(CancelInvalidStatusException.class)
+    @ApiResponse(responseCode = "403", description = "invalid cancel status", content = @Content)
+    public ResponseEntity<Map<String, String>> handleInvalidCancelStatus(CancelInvalidStatusException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+
+
+    @ExceptionHandler(InsufficientStockException.class)
+    @ApiResponse(responseCode = "403", description = "insufficient stock", content = @Content)
+    public ResponseEntity<Map<String, String>> handleInsuffientStock(InsufficientStockException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+
+    @ExceptionHandler(InsufficientIngredientStockException.class)
+    @ApiResponse(responseCode = "403", description = "insufficient stock", content = @Content)
+    public ResponseEntity<Map<String, String>> handleIngredientStock(InsufficientIngredientStockException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+
+    @ExceptionHandler(InsuficientProductStockException.class)
+    @ApiResponse(responseCode = "403", description = "insufficient stock", content = @Content)
+    public ResponseEntity<Map<String, String>> handleProductStock(InsuficientProductStockException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
 }

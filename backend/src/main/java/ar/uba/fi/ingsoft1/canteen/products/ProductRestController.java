@@ -21,16 +21,17 @@ import java.util.Optional;
 @RequiredArgsConstructor
 @Tag(name = "Products")
 class ProductRestController {
+
     private final ProductService productService;
 
     @GetMapping
-    @Operation(summary = "get all products available")
+    @Operation(summary = "Get all products available")
     public List<ProductDTO> getProducts() {
         return productService.getProducts();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "get a product by id")
+    @Operation(summary = "Get a product by id")
     public ResponseEntity<ProductDTO> getProductById(@PathVariable long id) {
         return productService.getProductById(id)
                 .map(ResponseEntity::ok)
@@ -41,9 +42,7 @@ class ProductRestController {
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAuthority('ADMIN')")
     @Operation(summary = "Create new product")
-    public ProductDTO createProduct(
-            @NonNull @RequestBody ProductCreateDTO data
-    ) {
+    public ProductDTO createProduct(@NonNull @RequestBody ProductCreateDTO data) {
         return productService.createProduct(data);
     }
 
@@ -57,15 +56,15 @@ class ProductRestController {
         return productService.updateProduct(id, data);
     }
 
-
-    
+    @PatchMapping("/{id}/status")
     @PreAuthorize("hasAuthority('ADMIN')")
-    @PatchMapping("/{id}/enabled")
-    @Operation(summary = "Turns enable-disable product")
-    public ResponseEntity<ProductDTO> toggleProduct(@PathVariable Long id, @RequestParam boolean enabled) {
-        return productService.setEnabled(id, enabled)
+    @Operation(summary = "Update product status (HABILITADO/DESHABILITADO)")
+    public ResponseEntity<ProductDTO> updateProductStatus(
+            @PathVariable Long id,
+            @RequestParam Status status
+    ) {
+        return productService.setStatus(id, status)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
-
 }

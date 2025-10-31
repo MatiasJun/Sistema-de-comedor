@@ -58,7 +58,15 @@ public class OrderRestController {
         return orderService.updateOrderStatus(id, data);
     }
 
-    // Opcional para extender después:
-    // - PATCH para cancelar pedido si aún no está en preparación
-    // - PATCH para cambiar estado desde cocina
+
+    @DeleteMapping("/{id}/cancel")
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Cancel (delete) order and restore stock")
+    public ResponseEntity<Void> deleteOrder(@PathVariable Long id) {
+        boolean deleted = orderService.deleteOrder(id);
+        return deleted
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
+    }
+
 }

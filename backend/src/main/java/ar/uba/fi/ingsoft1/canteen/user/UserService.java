@@ -58,8 +58,15 @@ class UserService implements UserDetailsService {
         if (userRepository.findByMail(data.mail()).isPresent()) {
             throw new IllegalArgumentException("Este mail ya está en uso.");
         }
+
         var user = data.asUser(passwordEncoder::encode);
         user.setVerified(false);
+
+        // 🆕 Asignar avatar predeterminado si el usuario no cargó uno
+        if (user.getAvatarUrl() == null || user.getAvatarUrl().isEmpty()) {
+            user.setAvatarUrl(User.DEFAULT_AVATAR_URL);
+        }
+
         userRepository.save(user);
 
         var token = verificationTokenService.createFor(user);
@@ -84,22 +91,45 @@ class UserService implements UserDetailsService {
     }
 
 
+
+//    public Optional<UserLoginResponseDTO> loginUser(UserLoginDTO data) {
+//        return userRepository.findByMail(data.mail())
+//                .filter(user -> passwordEncoder.matches(data.password(), user.getPassword()))
+//                .map(user -> {
+//                    if (!user.isVerified()) {
+//                        throw new UnverifiedUserException("El usuario aún no verificó su cuenta.");
+//                    }
+//                    TokenDTO tokens = generateTokens(user);
+//                    return new UserLoginResponseDTO(
+//                            user.getName(),
+//                            user.getSurname(),
+//                            user.getRole(),
+//                            tokens.accessToken(),
+//                            tokens.refreshToken()
+//                    );
+//                });
+//    }
+
     public Optional<UserLoginResponseDTO> loginUser(UserLoginDTO data) {
-        return userRepository.findByMail(data.mail())
-                .filter(user -> passwordEncoder.matches(data.password(), user.getPassword()))
-                .map(user -> {
-                    if (!user.isVerified()) {
-                        throw new UnverifiedUserException("El usuario aún no verificó su cuenta.");
-                    }
-                    TokenDTO tokens = generateTokens(user);
-                    return new UserLoginResponseDTO(
-                            user.getName(),
-                            user.getSurname(),
-                            user.getRole(),
-                            tokens.accessToken(),
-                            tokens.refreshToken()
-                    );
-                });
+        User user = userRepository.findByMail(data.mail())
+                .orElseThrow(() -> new InvalidCredentialsException("Credenciales inválidas - mail o contraseña no coiciden."));
+
+        if (!passwordEncoder.matches(data.password(), user.getPassword())) {
+            throw new InvalidCredentialsException("Credenciales inválidas - mail o contraseña no coiciden");
+        }
+
+        if (!user.isVerified()) {
+            throw new UnverifiedUserException("El usuario aún no verificó su cuenta.");
+        }
+
+        TokenDTO tokens = generateTokens(user);
+        return Optional.of(new UserLoginResponseDTO(
+                user.getName(),
+                user.getSurname(),
+                user.getRole(),
+                tokens.accessToken(),
+                tokens.refreshToken()
+        ));
     }
 
 
