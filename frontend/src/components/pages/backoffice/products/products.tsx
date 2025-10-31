@@ -25,6 +25,7 @@ export default function Products() {
             <TableHead>Descripción</TableHead>
             <TableHead>Precio</TableHead>
             <TableHead>Stock</TableHead>
+            <TableHead>Disponible</TableHead>
             <TableHead>Acciones</TableHead>
           </TableRow>
         </TableHeader>
@@ -36,6 +37,7 @@ export default function Products() {
               <TableCell className="font-medium">{product.description.slice(0,10)}...</TableCell>
               <TableCell className="font-medium">{product.price}</TableCell>
               <TableCell>{product.stock}</TableCell>
+              <TableCell className="font-medium">{product.available ? "Si" : "No"}</TableCell>
               <TableCell className="text-right relative">
                 <Button
                   variant="ghost"

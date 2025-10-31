@@ -22,6 +22,7 @@ export default function Combos() {
             <TableHead>Nombre</TableHead>
             <TableHead>Descripción</TableHead>
             <TableHead>Precio</TableHead>
+            <TableHead>Disponible</TableHead>
             <TableHead>Acciones</TableHead>
           </TableRow>
         </TableHeader>
@@ -31,6 +32,7 @@ export default function Combos() {
               <TableCell className="font-medium">{combo.name}</TableCell>
               <TableCell className="font-medium">{combo.description.slice(0,10)}...</TableCell>
               <TableCell className="font-medium">{combo.price}</TableCell>
+              <TableCell className="font-medium">{combo.available ? "Si" : "No"}</TableCell>
               <TableCell className="text-right relative">
                 <Button
                   variant="ghost"
