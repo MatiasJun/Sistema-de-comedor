@@ -9,4 +9,10 @@ export interface Product {
     available: boolean
 }
 
+
 export type GetProductsResponseType = Product[]
+
+export type EditProduct = {
+    price: number;
+    stock: number;
+}

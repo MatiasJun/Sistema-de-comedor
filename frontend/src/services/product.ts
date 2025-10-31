@@ -1,8 +1,10 @@
 import { apiRequest } from "@/lib/utils";
-import { GetProductsResponseType } from "@/models/product";
+import { GetProductsResponseType, EditProduct } from "@/models/product";
 
 import { api } from "./api";
 
 export const menuService = {
   getMenuProducts: () => apiRequest<GetProductsResponseType>(api.get("/products")),
+  editProduct: (id: number, newProduct: EditProduct) =>
+    apiRequest<null>(api.patch(`/products/${id}`, newProduct)),
 };
