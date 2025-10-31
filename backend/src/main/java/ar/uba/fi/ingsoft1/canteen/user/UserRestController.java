@@ -13,6 +13,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -121,6 +122,13 @@ class UserRestController {
         return ResponseEntity.ok().build();
     }
 
+    @GetMapping("/staff")
+    @Operation(summary = "Get all staff users")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public ResponseEntity<List<StaffUserDTO>> getAllStaffUsers() {
+        List<StaffUserDTO> staffUsers = userService.getAllStaffUsers();
+        return ResponseEntity.ok(staffUsers);
+    }
 
 
 

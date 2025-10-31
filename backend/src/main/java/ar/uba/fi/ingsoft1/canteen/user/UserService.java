@@ -14,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -137,9 +138,9 @@ class UserService implements UserDetailsService {
     public Optional<User> updateUserAccessById(Long id, boolean hasAccess) {
         return userRepository.findById(id).map(user -> {
             if (hasAccess) {
-                user.setRole(Role.CASHER);
+                user.setRole(Role.STAFF_ACTIVE);
             } else {
-                user.setRole(Role.STAFF);
+                user.setRole(Role.STAFF_INACTIVE);
             }
             userRepository.save(user);
             return user;
@@ -213,6 +214,18 @@ class UserService implements UserDetailsService {
         refreshTokenService.deleteByValue(refreshToken);
     }
 
+    public List<StaffUserDTO> getAllStaffUsers() {
+        List<User> staffUsers = userRepository.findByRoleIn(List.of(Role.STAFF_INACTIVE, Role.STAFF_ACTIVE));
+        return staffUsers.stream()
+                .map(user -> new StaffUserDTO(
+                        user.getId(),
+                        user.getName(),
+                        user.getSurname(),
+                        user.getMail(),
+                        user.getRole() == Role.STAFF_ACTIVE
+                ))
+                .toList();
+    }
 
 
 }
