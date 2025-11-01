@@ -4,6 +4,7 @@ export interface Combo {
     description: string,
     name: string,
     price: number
+    stock: number;
 }
 
 export type GetComboResponseType = Combo[]
