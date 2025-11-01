@@ -55,13 +55,12 @@ public class OrderService {
             Product product = item.getProduct();
             int quantity = item.getQuantity();
 
-            if (product.getStock() < quantity) {
+            if (product.getAvailableStock() < quantity) {
                 throw new IllegalStateException(
                         "Stock insuficiente para el producto: " + product.getName()
                 );
             }
-            product.useIngredients(); // descuenta ingredientes asociados
-            product.setStock(product.getStock() - quantity);
+            product.useIngredients(quantity); // descuenta ingredientes asociados
             productRepository.save(product);
         });
 
@@ -83,13 +82,13 @@ public class OrderService {
                 Product product = offerProduct.getProduct();
                 int quantity = offerProduct.getQuantity() * orderOfferItem.getQuantity();
 
-                if (product.getStock() < quantity) {
+                if (product.getAvailableStock() < quantity) {
                     throw new InsufficientStockException(
                             "Stock insuficiente para el producto en oferta: " + product.getName()
                     );
                 }
 
-                product.setStock(product.getStock() - quantity);
+                product.useIngredients(quantity);
                 productRepository.save(product);
             });
 
@@ -99,13 +98,13 @@ public class OrderService {
                     Product product = comboProduct.getProduct();
                     int quantity = comboProduct.getQuantity() * orderOfferItem.getQuantity();
 
-                    if (product.getStock() < quantity) {
+                    if (product.getAvailableStock() < quantity) {
                         throw new InsufficientStockException(
                                 "Stock insuficiente para el producto en combo dentro de oferta: " + product.getName()
                         );
                     }
 
-                    product.setStock(product.getStock() - quantity);
+                    product.useIngredients(quantity);
                     productRepository.save(product);
                 });
             });
@@ -162,8 +161,7 @@ public class OrderService {
 
                     order.getItems().forEach(item -> {
                         Product product = item.getProduct();
-                        product.setStock(product.getStock() + item.getQuantity());
-                        product.restoreIngredients();
+                        product.restoreIngredients(item.getQuantity());
                         productRepository.save(product);
                     });
 
@@ -186,8 +184,7 @@ public class OrderService {
                         offer.getOfferProducts().forEach(offerProduct -> {
                             Product product = offerProduct.getProduct();
                             int quantity = offerProduct.getQuantity() * orderOfferItem.getQuantity();
-                            product.setStock(product.getStock() + quantity);
-                            product.restoreIngredients();
+                            product.restoreIngredients(quantity);
                             productRepository.save(product);
                         });
 

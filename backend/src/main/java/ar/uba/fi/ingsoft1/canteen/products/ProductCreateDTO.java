@@ -1,6 +1,5 @@
 package ar.uba.fi.ingsoft1.canteen.products;
 
-import ar.uba.fi.ingsoft1.canteen.combos.Combo;
 import ar.uba.fi.ingsoft1.canteen.ingredients.Ingredient;
 import jakarta.validation.constraints.NotNull;
 
@@ -37,7 +36,7 @@ record ProductCreateDTO(
                 .collect(Collectors.toSet());
         product.setProductIngredients(relations);
 
-        product.recalculateStock(); // calcula el stock inicial basado en los ingredientes
+        // product.recalculateStock(); // calcula el stock inicial basado en los ingredientes
 
 
         return product;

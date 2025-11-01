@@ -44,11 +44,11 @@ public class IngredientService {
                     Ingredient updated = update.applyTo(existing);
                     Ingredient saved = ingredientRepository.save(updated);
 
-                    updateProductsAvailability(saved);
+                    //updateProductsAvailability(saved);
                     return new IngredientDTO(saved);
                 });
     }
-
+/*
     private void updateProductsAvailability(Ingredient ingredient) {
         List<Product> allProducts = productRepository.findAll();
         List<Product> toSave = new ArrayList<>();
@@ -60,14 +60,14 @@ public class IngredientService {
 
             if (!usesIngredient) continue;
 
-            product.recalculateStock();
+            //product.recalculateStock();
             toSave.add(product);
         }
 
         if (!toSave.isEmpty()) {
             productRepository.saveAll(toSave);
         }
-    }
+    }*/
 
 
 

@@ -32,9 +32,6 @@ public class Product {
     private float price;
 
     @Column(nullable = false)
-    private int stock;
-
-    @Column(nullable = false)
     private boolean available;
 
     @Enumerated(EnumType.STRING)
@@ -69,11 +66,11 @@ public class Product {
     }
 
     @Transactional
-    public void useIngredients() {
+    public void useIngredients(int quantityProductsMade) {
         for (ProductIngredient pi : productIngredients) {
             Ingredient ingredient = pi.getIngredient();
             int usedQuantity = pi.getQuantity();
-            int newStock = ingredient.getStock() - usedQuantity;
+            int newStock = ingredient.getStock() - usedQuantity * quantityProductsMade;
 
             if (newStock < 0) {
                 throw new InsufficientIngredientStockException("No hay suficiente stock de " + ingredient.getName());
@@ -83,16 +80,16 @@ public class Product {
     }
 
     @Transactional
-    public void restoreIngredients() {
+    public void restoreIngredients(int quantityProductsMade) {
         for (ProductIngredient pi : productIngredients) {
             Ingredient ingredient = pi.getIngredient();
             int usedQuantity = pi.getQuantity();
-            int newStock = ingredient.getStock() + usedQuantity;
+            int newStock = ingredient.getStock() + usedQuantity * quantityProductsMade;
             ingredient.setStock(newStock);
         }
     }
 
-
+/*
     public void recalculateStock() {
         if (productIngredients == null || productIngredients.isEmpty()) {
             this.stock = 0;
@@ -108,4 +105,5 @@ public class Product {
                 .min()
                 .orElse(0);
     }
+ */
 }

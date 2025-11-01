@@ -1,9 +1,7 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
 import ar.uba.fi.ingsoft1.canteen.products.Status;
-import ar.uba.fi.ingsoft1.canteen.products.InsufficientIngredientStockException;
 import ar.uba.fi.ingsoft1.canteen.products.Product;
-import ar.uba.fi.ingsoft1.canteen.products.ProductIngredient;
 import jakarta.persistence.*;
 import jakarta.transaction.Transactional;
 import lombok.*;
@@ -54,7 +52,7 @@ public class Combo {
 
     public int getAvailableStock() {
         return comboProducts.stream()
-                .mapToInt(cp -> cp.getProduct().getStock() / cp.getQuantity())
+                .mapToInt(cp -> cp.getProduct().getAvailableStock() / cp.getQuantity())
                 .min()
                 .orElse(0);
     }
@@ -68,13 +66,12 @@ public class Combo {
         for (ComboProduct cp : comboProducts) {
             Product product = cp.getProduct();
             int usedQuantity = cp.getQuantity();
-            int newStock = product.getStock() - usedQuantity;
+            int newStock = product.getAvailableStock() - usedQuantity;
 
             if (newStock < 0) {
                 throw new InsuficientProductStockException("No hay suficiente stock de " + product.getName());
             }
-            product.useIngredients();
-            product.setStock(newStock);
+            product.useIngredients(usedQuantity);
         }
     }
 
@@ -83,10 +80,8 @@ public class Combo {
         for (ComboProduct cp : comboProducts) {
             Product product = cp.getProduct();
             int usedQuantity = cp.getQuantity();
-            int newStock = product.getStock() + usedQuantity;
 
-            product.restoreIngredients();
-            product.setStock(newStock);
+            product.restoreIngredients(usedQuantity);
         }
     }
 }
