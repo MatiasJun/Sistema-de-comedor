@@ -12,7 +12,7 @@ import { Label } from "@radix-ui/react-label";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import {userService} from "@/services/user.ts";
-import {RecoverPasswordType} from "@/models/recover-password.ts";
+import {ResetPasswordRequestType} from "@/models/reset-password-request.ts";
 
 interface RecoverPasswordDialogProps {
     open: boolean;
@@ -20,14 +20,15 @@ interface RecoverPasswordDialogProps {
 }
 
 export function RecoverPasswordDialog({ open, onOpenChange }: RecoverPasswordDialogProps) {
-    const { register, handleSubmit, formState: { isSubmitting }, reset } = useForm<{ email: string }>();
+    const { register, handleSubmit, formState: { isSubmitting }, reset } = useForm<{ email: unknown }>();
 
-    const onSubmit = async (data: RecoverPasswordType) => {
+    const onSubmit = async (data: ResetPasswordRequestType) => {
         try {
-            userService.requestPasswordReset(data.email);
+            await userService.requestPasswordReset(data);
             toast.success("Si el email está registrado, te enviamos un enlace para recuperar tu contraseña.");
             reset();
             onOpenChange(false);
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (error) {
             toast.error("No se pudo procesar la solicitud. Verifica el email e intenta de nuevo.");
         }
