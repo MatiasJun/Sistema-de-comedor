@@ -88,4 +88,21 @@ public class Product {
             ingredient.setStock(newStock);
         }
     }
+
+
+    public void recalculateStock() {
+        if (productIngredients == null || productIngredients.isEmpty()) {
+            this.stock = 0;
+            return;
+        }
+        this.stock = productIngredients.stream()
+                .mapToInt(pi -> {
+                    Ingredient ing = pi.getIngredient();
+                    int available1 = ing.getStock();
+                    int required = pi.getQuantity();
+                    return available1 / required;
+                })
+                .min()
+                .orElse(0);
+    }
 }
