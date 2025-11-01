@@ -36,7 +36,7 @@ record ProductCreateDTO(
                 .collect(Collectors.toSet());
         product.setProductIngredients(relations);
 
-        product.recalculateStock(); // calcula el stock inicial basado en los ingredientes
+        // product.recalculateStock(); // calcula el stock inicial basado en los ingredientes
 
 
         return product;
