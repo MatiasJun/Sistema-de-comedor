@@ -6,6 +6,7 @@ import {
   UserLoginType,
 } from "@/models/login";
 import { StudentRegisterType } from "@/models/register";
+import {ResetPasswordRequestType} from "@/models/reset-password-request.ts";
 
 export const userService = {
   studentRegister: (user: StudentRegisterType) =>
@@ -25,10 +26,22 @@ export const userService = {
     );
   },
 
-  requestPasswordReset: (email: string) => {
-      apiRequest<null>(
-          api.post("/users/password-reset/request", {email})
+  requestPasswordReset: (resetRequestData: ResetPasswordRequestType) => {
+      return apiRequest<null>(
+          api.post("/users/password-reset/request", resetRequestData)
       );
+  },
+
+  resetPassword: async (token: string, newPassword: string) => {
+      try {
+          const response = await api.patch("/users/password-reset", {
+              token,
+              newPassword,
+          });
+          return response.data;
+      } catch (err: any) {
+          throw err.response?.data?.message || "Error al cambiar la contraseña";
+      }
   },
 
 };
