@@ -32,9 +32,6 @@ public class Product {
     private float price;
 
     @Column(nullable = false)
-    private int stock;
-
-    @Column(nullable = false)
     private boolean available;
 
     @Enumerated(EnumType.STRING)
@@ -46,13 +43,12 @@ public class Product {
     @ToString.Exclude
     private Set<ProductIngredient> productIngredients = new HashSet<>();
 
-    public Product(String name, String description, String category, float price, int stock,
+    public Product(String name, String description, String category, float price,
                    Set<ProductIngredient> productIngredient, Set<Combo> combos, boolean available) {
         this.name = name;
         this.description = description;
         this.category = category;
         this.price = price;
-        this.stock = stock;
         this.productIngredients = productIngredient;
         this.available = available;
         this.status = Status.HABILITADO; // Valor por defecto
@@ -70,11 +66,11 @@ public class Product {
     }
 
     @Transactional
-    public void useIngredients() {
+    public void useIngredients(int quantityProductsMade) {
         for (ProductIngredient pi : productIngredients) {
             Ingredient ingredient = pi.getIngredient();
             int usedQuantity = pi.getQuantity();
-            int newStock = ingredient.getStock() - usedQuantity;
+            int newStock = ingredient.getStock() - usedQuantity * quantityProductsMade;
 
             if (newStock < 0) {
                 throw new InsufficientIngredientStockException("No hay suficiente stock de " + ingredient.getName());
@@ -84,11 +80,11 @@ public class Product {
     }
 
     @Transactional
-    public void restoreIngredients() {
+    public void restoreIngredients(int quantityProductsMade) {
         for (ProductIngredient pi : productIngredients) {
             Ingredient ingredient = pi.getIngredient();
             int usedQuantity = pi.getQuantity();
-            int newStock = ingredient.getStock() + usedQuantity;
+            int newStock = ingredient.getStock() + usedQuantity * quantityProductsMade;
             ingredient.setStock(newStock);
         }
     }

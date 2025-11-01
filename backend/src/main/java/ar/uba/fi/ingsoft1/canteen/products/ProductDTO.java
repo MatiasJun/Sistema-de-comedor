@@ -10,6 +10,6 @@ public record ProductDTO(
         boolean available
 ) {
     public ProductDTO(Product product) {
-        this(product.getId(), product.getName(), product.getDescription(), product.getCategory(), product.getPrice(), product.getStock(), product.isAvailable());
+        this(product.getId(), product.getName(), product.getDescription(), product.getCategory(), product.getPrice(), product.getAvailableStock(), product.isAvailable());
     }
 }
