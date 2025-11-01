@@ -19,6 +19,22 @@ export const userService = {
       authApi.post("/users/login", loginData)
     ),
 
+  getStaff: () =>
+    apiRequest<{
+      id: number;
+      name: string;
+      surname: string;
+      email: string;
+      hasAccess: boolean;
+    }[]>(
+      api.get("/users/staff")
+    ),
+
+  updateStaffAccess: (userId: number, hasAccess: boolean) =>
+    apiRequest<void>(
+      api.patch(`/users/${userId}/system-access`, { hasAccess })
+    ),
+
   logout: () => {
     const session = useSessionStore.getState().session;
     return apiRequest<null>(
