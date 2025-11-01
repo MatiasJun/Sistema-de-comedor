@@ -75,7 +75,7 @@ Create a user, be careful with the request body:
 
 enum gender: [MALE, FEMALE, OTHER]
 
-enum role: [ADMIN,STAFF,STUDENT,CASHER]
+enum role: [ADMIN,STAFF_ACTIVE,STAFF_INACTIVE,STUDENT]
 
 Open mailhog to receive verification mail from a new user
 

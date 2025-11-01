@@ -4,7 +4,7 @@ import { requiredString } from "./common";
 export const gender = z.enum(["MALE", "FEMALE", "OTHER"], { error: "El género es obligatorio" });
 export type UserGenderType = z.infer<typeof gender>;
 
-export const role = z.enum(["ADMIN", "STUDENT", "STAFF", "CASHER"]);
+export const role = z.enum(["ADMIN", "STUDENT", "STAFF_ACTIVE", "STAFF_INACTIVE"]);
 export type UserRoleype = z.infer<typeof role>;
 
 export const mail = z.email("El email debe ser válido").min(1, "El email es obligatorio");

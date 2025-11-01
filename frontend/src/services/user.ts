@@ -1,5 +1,5 @@
 import { apiRequest } from "@/lib/utils";
-import { api } from "./api";
+import { api, authApi } from "./api";
 import { useSessionStore } from "@/store/session";
 import {
   UserLoginResponseType,
@@ -15,7 +15,7 @@ export const userService = {
 
   userLogin: (loginData: UserLoginType) =>
     apiRequest<UserLoginResponseType>(
-      api.post("/users/login", loginData)
+      authApi.post("/users/login", loginData)
     ),
 
   logout: () => {

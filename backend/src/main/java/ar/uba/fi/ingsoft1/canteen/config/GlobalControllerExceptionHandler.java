@@ -5,6 +5,7 @@ import ar.uba.fi.ingsoft1.canteen.common.exception.ItemNotFoundException;
 import ar.uba.fi.ingsoft1.canteen.orders.CancelInvalidStatusException;
 import ar.uba.fi.ingsoft1.canteen.orders.InsufficientStockException;
 import ar.uba.fi.ingsoft1.canteen.products.InsufficientIngredientStockException;
+import ar.uba.fi.ingsoft1.canteen.user.InactiveStaffUserException;
 import ar.uba.fi.ingsoft1.canteen.user.InvalidCredentialsException;
 import ar.uba.fi.ingsoft1.canteen.user.UnverifiedUserException;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -71,6 +72,13 @@ public class GlobalControllerExceptionHandler {
                 .body(Map.of("error", ex.getMessage()));
     }
 
+    @ExceptionHandler(InactiveStaffUserException.class)
+    @ApiResponse(responseCode = "403", description = "User has no access", content = @Content)
+    public ResponseEntity<Map<String, String>> handleInactiveStaffUser(InactiveStaffUserException ex) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
 
     @ExceptionHandler(CancelInvalidStatusException.class)
     @ApiResponse(responseCode = "403", description = "invalid cancel status", content = @Content)

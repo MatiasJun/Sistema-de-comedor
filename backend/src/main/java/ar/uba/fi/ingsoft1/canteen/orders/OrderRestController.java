@@ -49,7 +49,7 @@ public class OrderRestController {
 
 
     @PatchMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('CASHER', 'STAFF', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('STAFF_ACTIVE', 'ADMIN')")
     @Operation(summary = "Update status order")
     public Optional<OrderDTO> updateStatusOrder(
             @PathVariable Long id,

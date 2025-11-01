@@ -123,6 +123,10 @@ class UserService implements UserDetailsService {
             throw new UnverifiedUserException("El usuario aún no verificó su cuenta.");
         }
 
+        if (user.isStaffWithoutAccess()) {
+            throw new InactiveStaffUserException("El usuario de personal no tiene acceso. Contacte al administrador.");
+        }
+
         TokenDTO tokens = generateTokens(user);
         return Optional.of(new UserLoginResponseDTO(
                 user.getName(),
