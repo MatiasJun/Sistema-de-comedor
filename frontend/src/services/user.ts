@@ -23,5 +23,12 @@ export const userService = {
     return apiRequest<null>(
       api.post("/users/logout", { refreshToken: session?.refreshToken })
     );
-  }
+  },
+
+  requestPasswordReset: (email: string) => {
+      apiRequest<null>(
+          api.post("/users/password-reset/request", {email})
+      );
+  },
+
 };
