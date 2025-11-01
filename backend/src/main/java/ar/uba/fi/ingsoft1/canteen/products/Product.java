@@ -89,7 +89,7 @@ public class Product {
         }
     }
 
-
+/*
     public void recalculateStock() {
         if (productIngredients == null || productIngredients.isEmpty()) {
             this.stock = 0;
@@ -105,4 +105,5 @@ public class Product {
                 .min()
                 .orElse(0);
     }
+ */
 }
