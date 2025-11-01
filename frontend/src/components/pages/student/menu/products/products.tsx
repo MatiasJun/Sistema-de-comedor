@@ -6,9 +6,13 @@ export default function Products() {
   const { products } = useGetProducts();
   const { addProduct } = useCartStore();
 
+    const sortedProducts = products
+        ? [...products].sort((a, b) => (a.stock === 0 ? 1 : b.stock === 0 ? -1 : 0))
+        : [];
+
   return (
     <>
-      {products?.map((product) => (
+      {sortedProducts?.map((product) => (
         <ProductCard
           product={product}
           onClick={() => {
