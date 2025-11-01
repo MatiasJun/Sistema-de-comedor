@@ -53,6 +53,7 @@ public class ComboService {
         return comboRepository.findById(id)
                 .map(combo -> {
                     combo.setStatus(status);
+                    combo.setAvailable(status == Status.HABILITADO);
                     return comboRepository.save(combo);
                 })
                 .map(ComboDTO::new);

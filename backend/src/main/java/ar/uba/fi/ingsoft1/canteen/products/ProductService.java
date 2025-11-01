@@ -53,6 +53,7 @@ class ProductService {
         return productRepository.findById(id)
                 .map(product -> {
                     product.setStatus(status);
+                    product.setAvailable(status == Status.HABILITADO);
                     return productRepository.save(product);
                 })
                 .map(ProductDTO::new);
