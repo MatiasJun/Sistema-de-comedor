@@ -1,5 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.ingredients;
 
+import ar.uba.fi.ingsoft1.canteen.products.ProductRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
@@ -12,7 +13,8 @@ import static org.mockito.Mockito.*;
 class IngredientServiceTest {
 
     private final IngredientRepository repository = mock(IngredientRepository.class);
-    private final IngredientService service = new IngredientService(repository);
+    private final ProductRepository productRepository = mock(ProductRepository.class);
+    private final IngredientService service = new IngredientService(repository, productRepository);
 
     @Test
     void testGetIngredientsReturnsListOfDTOs() {
