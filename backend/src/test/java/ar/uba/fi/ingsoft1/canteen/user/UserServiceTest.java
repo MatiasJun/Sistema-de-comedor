@@ -161,6 +161,20 @@ class UserServiceTest {
     }
 
     @Test
+    void loginUserInactiveStaffShouldThrow() {
+        User user = new User();
+        user.setVerified(true);
+        user.setPassword("encoded123");
+        user.setRole(Role.STAFF_INACTIVE);
+
+        when(userRepository.findByMail("staff@example.com")).thenReturn(Optional.of(user));
+        when(passwordEncoder.matches("pass123", "encoded123")).thenReturn(true);
+
+        assertThrows(InactiveStaffUserException.class,
+                () -> userService.loginUser(new UserLoginDTO("staff@example.com", "pass123")));
+    }
+
+    @Test
     void updateUserAccessByIdOk() {
         User user = new User();
         user.setRole(Role.STAFF_INACTIVE);
