@@ -137,7 +137,8 @@ export default function Cart({ children }: CartProps) {
                       variant="outline"
                       size="sm"
                       onClick={() => handleIncrease(item)}
-                      className="h-8 w-8 p-0"
+                      disabled={item.quantity >= item.stock}
+                      className="h-8 w-8 p-0 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Plus className="h-3 w-3" />
                     </Button>
