@@ -17,4 +17,8 @@ export const orderService = {
         apiRequest<BackofficeOrder>(
             api.patch(`/orders/${id}`, { status: newStatus })
         ),
+
+    cancelOrder: async (orderId: number) =>
+        apiRequest<void>(api.delete(`/orders/${orderId}/cancel`)),
+
 };

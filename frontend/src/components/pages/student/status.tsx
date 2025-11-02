@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { OrderStatus } from "@/models/order";
 import { orderService } from "@/services/order";
 import { useOrderStore } from "@/store/order";
+import toast from "react-hot-toast";
 
 type StatusItem = {
     label: string,
@@ -182,12 +183,35 @@ export default function Status() {
               </div>
             )}
           </div>
-
-          <div className="mt-6 space-y-3">
-            <Button onClick={() => navigate("/")} className="w-full">
-              Hacer otro pedido
-            </Button>
-          </div>
+            <div className="mt-6 space-y-3">
+                {order.status === "PENDING" && (
+                    <Button
+                        variant="destructive"
+                        onClick={async () => {
+                            try {
+                                setLoading(true);
+                                await orderService.cancelOrder(order.orderId);
+                                toast.success("Se canceló el pedido exitosamente");
+                                navigate("/"); // volver al inicio o donde prefieras
+                            } catch (err: unknown) {
+                                if (err instanceof Error) {
+                                    setError(err.message);
+                                }else {
+                                    setError("Error al cancelar el pedido");
+                                }
+                            } finally {
+                                setLoading(false);
+                            }
+                        }}
+                        className="w-full bg-red-500 hover:bg-red-600 text-white"
+                    >
+                        Cancelar pedido
+                    </Button>
+                )}
+                {/*<Button onClick={() => navigate("/")} className="w-full">
+                    Hacer otro pedido
+                </Button>*/}
+            </div>
         </div>
       </div>
     </div>
