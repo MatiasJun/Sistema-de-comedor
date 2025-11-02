@@ -5,6 +5,7 @@ interface CartItem {
   id: number;
   quantity: number;
   name: string;
+  stock: number;
   price: string;
 }
 
@@ -15,8 +16,19 @@ const addItemToCollection = (items: CartItem[], newItem: CartItem): CartItem[] =
     return [...items, newItem];
   }
 
-  return items.map((p, idx) => (idx === existingProductIndex ? { ...p, quantity: p.quantity + newItem.quantity } : p));
+    return items.map((p, idx) => {
+        if (idx !== existingProductIndex) return p;
+
+        const updatedQuantity = p.quantity + newItem.quantity;
+
+        if (updatedQuantity > p.stock) {
+            return { ...p, quantity: p.stock };
+        }
+
+        return { ...p, quantity: updatedQuantity };
+    });
 };
+
 
 const removeItemFromCollection = (items: CartItem[], id: number): CartItem[] => {
   return items.filter((item) => item.id !== id);
