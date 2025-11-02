@@ -119,6 +119,19 @@ export default function Cart({ children }: CartProps) {
                     <h4 className="font-medium">{item.name}</h4>
                     <p className="text-sm text-gray-600 capitalize">{item.type}</p>
                     <p className="text-sm font-semibold text-green-600">{item.price}</p>
+                    {/*Leyenda de poco stock*/}
+                      {item.stock <=5 && item.stock > 1 && (
+                    <p className="text-xs text-yellow-600 font-semibold">
+                      Últimos {item.stock} en stock
+                    </p>
+                    )}
+                    {/*Leyenda de útlimo en stock*/}
+                    {item.stock == 1 && (
+                    <p className="text-xs text-yellow-600 font-semibold">
+                      Último en stock
+                    </p>
+                    )}
+
                   </div>
                   
                   <div className="flex items-center gap-2">
