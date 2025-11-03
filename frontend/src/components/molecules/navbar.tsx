@@ -16,11 +16,20 @@ export default function Navbar() {
     const { session } = useSessionStore();
     const [avatarUrl, setAvatarUrl] = useState(defaultAvatar);
 
+
+    //cache buster en ambos para que la imagen se cargue correctamente
+    const handleAvatarUpdated = (newUrl: string) => {
+        setAvatarUrl(`${newUrl}?t=${Date.now()}`);
+    };
+
     useEffect(() => {
         if (session) {
-            setAvatarUrl(userService.getAvatar(session.id));
+            const url = userService.getAvatar(session.id);
+            setAvatarUrl(`${url}?t=${Date.now()}`);
         }
     }, [session]);
+
+
 
     return (
         <header className="sticky top-0 z-10 border-b border-primary/20 bg-background-light/80 backdrop-blur-sm dark:bg-background-dark/80">
@@ -96,7 +105,7 @@ export default function Navbar() {
             <AvatarDialog
                 open={avatarModalOpen}
                 onOpenChange={setAvatarModalOpen}
-                onAvatarUpdated={setAvatarUrl}
+                onAvatarUpdated={handleAvatarUpdated}
             />
         </header>
     );
