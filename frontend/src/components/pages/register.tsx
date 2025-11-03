@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
+import {Link, useNavigate } from "react-router";
 
 import { InputLabelGroup } from "@/components/molecules/input-label-group";
 import { Button } from "@/components/ui/button";
@@ -52,12 +52,15 @@ export default function Register() {
     <section className="w-full min-h-dvh flex justify-center items-center p-8">
       <section className="w-11/12 lg:w-2/5 rounded-lg p-8 border-2 border-border-light">
         <h1 className="text-center text-3xl font-extrabold text-light dark:text-dark">Creá tu cuenta de estudiante</h1>
-        <p className="mt-2 text-center text-sm text-text-light/80 dark:text-text-dark/80">
-          ¿Ya tienes una cuenta?{" "}
-          <a className="font-medium text-primary hover:text-primary/90" href="#">
-            Iniciá Sesión.
-          </a>
-        </p>
+          <p className="mt-2 text-center text-sm text-text-light/80 dark:text-text-dark/80">
+              ¿Ya tienes una cuenta?{" "}
+              <Link
+                  to="/login"
+                  className="font-medium text-primary hover:text-primary/90"
+              >
+                  Iniciá Sesión.
+              </Link>
+          </p>
         <form
           className="space-y-6 mt-4 flex flex-col items-center justify-center"
           onSubmit={handleSubmit(onSubmit)}
