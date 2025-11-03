@@ -63,11 +63,6 @@ class UserService implements UserDetailsService {
         var user = data.asUser(passwordEncoder::encode);
         user.setVerified(false);
 
-        // 🆕 Asignar avatar predeterminado si el usuario no cargó uno
-        if (user.getAvatarUrl() == null || user.getAvatarUrl().isEmpty()) {
-            user.setAvatarUrl(User.DEFAULT_AVATAR_URL);
-        }
-
         userRepository.save(user);
 
         var token = verificationTokenService.createFor(user);
@@ -129,6 +124,7 @@ class UserService implements UserDetailsService {
 
         TokenDTO tokens = generateTokens(user);
         return Optional.of(new UserLoginResponseDTO(
+                user.getId(),
                 user.getName(),
                 user.getSurname(),
                 user.getRole(),
