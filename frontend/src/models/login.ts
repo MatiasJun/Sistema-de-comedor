@@ -8,6 +8,7 @@ export const UserLogin = z.object({
 export type UserLoginType = z.infer<typeof UserLogin>;
 
 export const UserLoginResponse = z.object({
+  id: z.number(),
   accessToken: z.string(),
   refreshToken: z.string(),
   name,
