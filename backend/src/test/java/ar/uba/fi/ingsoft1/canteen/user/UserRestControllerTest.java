@@ -94,7 +94,7 @@ class UserRestControllerTest {
     @Test
     void loginShouldReturnOkWhenCredentialsAreValid() throws Exception {
         UserLoginResponseDTO responseDTO = new UserLoginResponseDTO(
-                "Juan", "Perez", Role.STUDENT, "access-token", "refresh-token"
+                1L, "Juan", "Perez", Role.STUDENT, "access-token", "refresh-token"
         );
         when(userService.loginUser(any(UserLoginDTO.class))).thenReturn(Optional.of(responseDTO));
 

@@ -76,4 +76,20 @@ export const userService = {
     }
   },
 
+    getAvatar: (userId: number) => {
+        // Retorna la URL completa para el <img>
+        return `${api.defaults.baseURL}/users/${userId}/avatar`;
+    },
+
+    updateAvatar: (userId: number, formData: FormData) =>
+        apiRequest<void>(
+            api.put(`/users/${userId}/avatar`, formData, {
+                headers: { "Content-Type": "multipart/form-data" },
+            })
+        ),
+
+    deleteAvatar: (userId: number) =>
+        apiRequest<void>(api.delete(`/users/${userId}/avatar`)),
+
+
 };

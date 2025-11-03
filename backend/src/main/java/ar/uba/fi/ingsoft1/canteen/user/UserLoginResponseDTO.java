@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 
 
 public record  UserLoginResponseDTO(
+        @NotNull Long id,
         @NotBlank String name,
         @NotBlank String surname,
         @NotNull Role role,

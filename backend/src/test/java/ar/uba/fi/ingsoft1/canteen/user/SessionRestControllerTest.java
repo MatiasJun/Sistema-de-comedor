@@ -7,7 +7,6 @@ import org.mockito.MockitoAnnotations;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;
 
@@ -34,8 +33,7 @@ class SessionRestControllerTest {
 
     @Test
     void loginReturnsCreatedWhenCredentialsAreValid() throws Exception {
-        UserLoginDTO loginDTO = new UserLoginDTO("agustin", "pass");
-        UserLoginResponseDTO response = new UserLoginResponseDTO("Juan","Perez", Role.STUDENT,"access123", "refresh456");
+        UserLoginResponseDTO response = new UserLoginResponseDTO(1L, "Juan","Perez", Role.STUDENT,"access123", "refresh456");
 
         when(userService.loginUser(any(UserLoginDTO.class))).thenReturn(Optional.of(response));
 
@@ -64,7 +62,6 @@ class SessionRestControllerTest {
 
     @Test
     void refreshReturnsOkWhenTokenValid() throws Exception {
-        RefreshDTO refreshDTO = new RefreshDTO("refreshToken");
 
         TokenDTO tokenResponse = new TokenDTO("newAccessToken", "newRefreshToken");
 

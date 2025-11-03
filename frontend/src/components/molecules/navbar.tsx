@@ -1,66 +1,103 @@
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import SvgLogo from "@/components/ui/svg-logo";
-import { ShoppingBasket, LogOut, Menu, X } from "lucide-react";
+import { ShoppingBasket, Menu, X } from "lucide-react";
 import { useCartStore } from "@/store/cart";
 import { userService } from "@/services/user";
 import { useSessionStore } from "@/store/session";
 import { useNavigate } from "react-router";
+import defaultAvatar from "@/assets/images/avatar.png";
+import { AvatarDialog } from "@/components/molecules/avatar-dialog";// 👈 nuevo import
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const {openCart} = useCartStore();
-  const navigate = useNavigate();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [avatarModalOpen, setAvatarModalOpen] = useState(false);
+    const { openCart } = useCartStore();
+    const navigate = useNavigate();
+    const { session } = useSessionStore();
+    const [avatarUrl, setAvatarUrl] = useState(defaultAvatar);
 
-  return (
-    <header className="sticky top-0 z-10 border-b border-primary/20 bg-background-light/80 backdrop-blur-sm dark:bg-background-dark/80">
-      <nav className="flex items-center justify-between px-4 py-3 md:px-10">
-        <div className="flex items-center gap-3">
-          <SvgLogo />
-          <h1 className="text-xl font-bold text-background-dark dark:text-background-light">
-            Comedor Fiuba
-          </h1>
-        </div>
+    useEffect(() => {
+        if (session) {
+            setAvatarUrl(userService.getAvatar(session.id));
+        }
+    }, [session]);
 
-        <div className="hidden sm:flex items-center gap-3">
-          <button onClick={async () => {
-            try {
-              await userService.logout();
-              useSessionStore.getState().reset();
-              navigate('/login');
-            } catch (error) {
-              console.error('Error during logout:', error);
-            }
-          }} className="min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary/10 px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30">
-            Cerrar Sesión
-          </button>
-          <button className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white" onClick={openCart}>
-            <ShoppingBasket />
-          </button>
-        </div>
+    return (
+        <header className="sticky top-0 z-10 border-b border-primary/20 bg-background-light/80 backdrop-blur-sm dark:bg-background-dark/80">
+            <nav className="flex items-center justify-between px-4 py-3 md:px-10">
+                <div className="flex items-center gap-3">
+                    <SvgLogo />
+                    <h1 className="text-xl font-bold text-background-dark dark:text-background-light">
+                        Comedor Fiuba
+                    </h1>
+                </div>
 
-        <button
-          className="sm:hidden flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label="Abrir menú móvil"
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-      </nav>
+                <div className="hidden sm:flex items-center gap-3">
+                    <div className="relative">
+                        <button
+                            onClick={() => setMenuOpen((prev) => !prev)}
+                            className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary shadow-md focus:outline-none cursor-pointer hover:ring-2 hover:ring-primary/40 transition-all"
+                        >
+                            <img
+                                src={avatarUrl}
+                                alt="Avatar del usuario"
+                                className="w-full h-full object-cover"
+                                onError={(e) => (e.currentTarget.src = defaultAvatar)}
+                            />
+                        </button>
 
-      <div
-        className={`sm:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-32 opacity-100" : "max-h-0 opacity-0"
-          }`}
-      >
-        <div className="flex flex-col items-center gap-3 pb-3">
-          <button className="cursor-pointer flex w-4/5 items-center justify-center rounded-lg bg-primary/10 px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30">
-            <LogOut className="mr-2 h-4 w-4" />
-            Cerrar Sesión
-          </button>
-          <button className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white" onClick={openCart}>
-            <ShoppingBasket />
-          </button>
-        </div>
-      </div>
-    </header>
-  );
+                        {menuOpen && (
+                            <div className="absolute top-full right-0 mt-2 w-44 rounded-xl bg-background-light dark:bg-background-dark border border-primary/10 shadow-lg z-50">
+                                <button
+                                    onClick={() => {
+                                        setMenuOpen(false);
+                                        setAvatarModalOpen(true); // 👈 abre el popup
+                                    }}
+                                    className="w-full text-left px-4 py-2 text-sm hover:bg-primary/10 dark:hover:bg-primary/20 rounded-t-xl transition-colors cursor-pointer"
+                                >
+                                    Editar avatar
+                                </button>
+
+                                <button
+                                    onClick={async () => {
+                                        try {
+                                            await userService.logout();
+                                            useSessionStore.getState().reset();
+                                            navigate("/login");
+                                        } catch (error) {
+                                            console.error("Error during logout:", error);
+                                        }
+                                    }}
+                                    className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-b-xl transition-colors cursor-pointer"
+                                >
+                                    Cerrar sesión
+                                </button>
+                            </div>
+                        )}
+                    </div>
+
+                    <button
+                        className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white"
+                        onClick={openCart}
+                    >
+                        <ShoppingBasket />
+                    </button>
+                </div>
+
+                <button
+                    className="sm:hidden flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white"
+                    onClick={() => setMenuOpen((prev) => !prev)}
+                    aria-label="Abrir menú móvil"
+                >
+                    {menuOpen ? <X /> : <Menu />}
+                </button>
+            </nav>
+
+            <AvatarDialog
+                open={avatarModalOpen}
+                onOpenChange={setAvatarModalOpen}
+                onAvatarUpdated={setAvatarUrl}
+            />
+        </header>
+    );
 }

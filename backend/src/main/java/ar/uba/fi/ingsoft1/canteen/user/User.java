@@ -1,7 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.user;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Pattern;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -57,10 +56,10 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private Role role;
 
-    @Column(name = "avatar_url")
-    private String avatarUrl;
+    @Column(name = "avatar")
+    private byte[] avatar;
 
-    public static final String DEFAULT_AVATAR_URL = "/images/avatars/default.png";
+    public static final String DEFAULT_AVATAR_PATH = "/images/avatar.png";
 
 
 
@@ -73,6 +72,7 @@ public class User implements UserDetails {
         this.gender = gender;
         this.age = age;
         this.role = role;
+        this.avatar = null;
         this.verified = false;
     }
 

@@ -3,7 +3,6 @@ package ar.uba.fi.ingsoft1.canteen.config.security;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -27,9 +26,7 @@ public class SecurityConfig {
     public static final String[] PUBLIC_ENDPOINTS = {"/users", "/sessions", "/users/verify",
                                                      "/users/login", "/users/forward-verification",
                                                      "/users/password-reset/request","/users/password-reset",
-                                                      "/users/logout"};
-
-
+                                                      "/users/logout", "/users/*/avatar"};
     private final JwtAuthFilter authFilter;
 
     @Autowired

@@ -10,6 +10,7 @@ class UserLoginResponseDTOTest {
 
     private UserLoginResponseDTO validDto() {
         return new UserLoginResponseDTO(
+                1L,
                 "Juan",
                 "Perez",
                 Role.STUDENT,
@@ -25,31 +26,31 @@ class UserLoginResponseDTOTest {
 
     @Test
     void shouldFailWhenNameIsBlank() {
-        var dto = new UserLoginResponseDTO(" ", "Perez", Role.STUDENT, "access", "refresh");
+        var dto = new UserLoginResponseDTO(1L, " ", "Perez", Role.STUDENT, "access", "refresh");
         assertInvalidField(dto, "name");
     }
 
     @Test
     void shouldFailWhenSurnameIsBlank() {
-        var dto = new UserLoginResponseDTO("Juan", "", Role.STUDENT, "access", "refresh");
+        var dto = new UserLoginResponseDTO(1L, "Juan", "", Role.STUDENT, "access", "refresh");
         assertInvalidField(dto, "surname");
     }
 
     @Test
     void shouldFailWhenRoleIsNull() {
-        var dto = new UserLoginResponseDTO("Juan", "Perez", null, "access", "refresh");
+        var dto = new UserLoginResponseDTO(1L, "Juan", "Perez", null, "access", "refresh");
         assertInvalidField(dto, "role");
     }
 
     @Test
     void shouldFailWhenAccessTokenIsBlank() {
-        var dto = new UserLoginResponseDTO("Juan", "Perez", Role.STUDENT, " ", "refresh");
+        var dto = new UserLoginResponseDTO(1L, "Juan", "Perez", Role.STUDENT, " ", "refresh");
         assertInvalidField(dto, "accessToken");
     }
 
     @Test
     void shouldFailWhenRefreshTokenIsBlank() {
-        var dto = new UserLoginResponseDTO("Juan", "Perez", Role.STUDENT, "access", "");
+        var dto = new UserLoginResponseDTO(1L, "Juan", "Perez", Role.STUDENT, "access", "");
         assertInvalidField(dto, "refreshToken");
     }
 }
