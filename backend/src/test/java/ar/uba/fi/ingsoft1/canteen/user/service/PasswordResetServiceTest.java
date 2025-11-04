@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Optional;
 
@@ -22,6 +23,7 @@ class PasswordResetServiceTest {
     private UserRepository userRepository;
     private EmailService emailService;
     private PasswordResetService passwordResetService;
+    private static final String TEST_BASE_URL = "http://localhost:3000";
 
     @BeforeEach
     void setUp() {
@@ -29,6 +31,12 @@ class PasswordResetServiceTest {
         userRepository = mock(UserRepository.class);
         emailService = mock(EmailService.class);
         passwordResetService = new PasswordResetService(tokenService, userRepository, emailService);
+        // Use ReflectionTestUtils to set the private field that would normally be injected by @Value
+        org.springframework.test.util.ReflectionTestUtils.setField(
+            passwordResetService, 
+            "BACKEND_EXTERNAL_URL", 
+            TEST_BASE_URL
+        );
     }
 
     @Test
@@ -47,7 +55,7 @@ class PasswordResetServiceTest {
         verify(emailService).sendMail(
                 eq("test@example.com"),
                 eq("Recuperación de contraseña"),
-                contains("Usá este link para restablecer tu contraseña: https://tu-frontend.com/reset-password?token=abc123")
+                contains("Usá este link para restablecer tu contraseña: " + TEST_BASE_URL + "/reset-password?token=abc123")
         );
     }
 

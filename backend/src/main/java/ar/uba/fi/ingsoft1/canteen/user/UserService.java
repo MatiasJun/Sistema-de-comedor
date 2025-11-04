@@ -7,6 +7,7 @@ import ar.uba.fi.ingsoft1.canteen.user.refresh_token.RefreshTokenService;
 import ar.uba.fi.ingsoft1.canteen.user.verification_token.VerificationToken;
 import ar.uba.fi.ingsoft1.canteen.user.verification_token.VerificationTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -28,6 +29,9 @@ class UserService implements UserDetailsService {
     private final EmailService emailService;
     private final VerificationTokenService verificationTokenService;
     private final PasswordResetService passwordResetService;
+
+    @Value("${app.base-url}")
+    private String BACKEND_EXTERNAL_URL;
 
     @Autowired
     UserService(
@@ -66,7 +70,7 @@ class UserService implements UserDetailsService {
         userRepository.save(user);
 
         var token = verificationTokenService.createFor(user);
-        String verificationLink = "http://localhost:8080/users/verify?token=" + token.getValue();
+        String verificationLink = BACKEND_EXTERNAL_URL + "/users/verify?token=" + token.getValue();
 
         emailService.sendMail(
                 user.getMail(),
@@ -171,7 +175,7 @@ class UserService implements UserDetailsService {
 
         RefreshToken verificationToken = refreshTokenService.createFor(user);
 
-        String link = "https://localhost:8080/users/verify?token=" + verificationToken.getValue();
+        String link = BACKEND_EXTERNAL_URL + "/users/verify?token=" + verificationToken.getValue();
 
         emailService.sendMail(
                 user.getMail(),
