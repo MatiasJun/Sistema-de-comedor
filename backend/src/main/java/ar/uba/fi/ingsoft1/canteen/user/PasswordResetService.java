@@ -15,8 +15,8 @@ public class PasswordResetService {
     private final UserRepository userRepository;
     private final EmailService emailService;
 
-    @Value("${app.base-url}")
-    private String BACKEND_EXTERNAL_URL;
+    @Value("${app.frontend-url}")
+    private String FRONTEND_EXTERNAL_URL;
 
     @Autowired
     public PasswordResetService(RefreshTokenService tokenService, UserRepository userRepository, EmailService emailService) {
@@ -35,7 +35,7 @@ public class PasswordResetService {
                 user.getUsername(),
                 "Recuperación de contraseña",
                 "Usá este link para restablecer tu contraseña: " +
-                        BACKEND_EXTERNAL_URL + "/reset-password?token=" + token.getValue()
+                        FRONTEND_EXTERNAL_URL + "/reset-password?token=" + token.getValue()
         );
     }
 

@@ -34,7 +34,7 @@ class PasswordResetServiceTest {
         // Use ReflectionTestUtils to set the private field that would normally be injected by @Value
         org.springframework.test.util.ReflectionTestUtils.setField(
             passwordResetService, 
-            "BACKEND_EXTERNAL_URL", 
+            "FRONTEND_EXTERNAL_URL", 
             TEST_BASE_URL
         );
     }
