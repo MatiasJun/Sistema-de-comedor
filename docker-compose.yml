@@ -68,6 +68,7 @@ services:
   mailhog:
     image: mailhog/mailhog:latest
     container_name: mailhog
+    command: ["-smtp-bind-addr", "0.0.0.0:12345"]
     ports:
       - "8025:8025"  # Web UI
-      - "1025:12345"  # SMTP
+      - "12345:12345"  # SMTP
