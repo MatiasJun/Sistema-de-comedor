@@ -21,7 +21,7 @@ export default function EditIngredientStock({ children, isOpen, closeSheet, ingr
 
   useEffect(() => {
     reset({ stock: ingredient?.stock });
-  }, [ingredient]);
+  }, [ingredient, reset]);
 
   const { stock } = watch();
   const onSubmit = async () => {

@@ -27,7 +27,7 @@ export default function EditCombo({ children, isOpen, closeSheet, combo }: Props
 
   useEffect(() => {
     reset(combo);
-  }, [combo]);
+  }, [combo, reset]);
   const formValues = watch();
   const onSubmit = async () => {
     const res = await comboService.editCombo(combo!.id, formValues);

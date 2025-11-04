@@ -14,27 +14,25 @@ export default function ManagerMenu() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const fetchData = async () => {
-        setLoading(true);
-        setError(null);
-        try {
-            if (TABS[activeTab].type === "PRODUCT") {
-                const data = await menuService.getMenuProducts();
-                setProducts(data ?? []);
-            } else {
-                const data = await comboService.getCombos();
-                setCombos(data ?? []);
-            }
-        } catch (err: unknown) {
-            if (err instanceof Error) setError(err.message);
-            else setError("Error desconocido");
-        } finally {
-            setLoading(false);
-        }
-    };
-
     useEffect(() => {
-        fetchData();
+        (async () => {
+            setLoading(true);
+            setError(null);
+            try {
+                if (TABS[activeTab].type === "PRODUCT") {
+                    const data = await menuService.getMenuProducts();
+                    setProducts(data ?? []);
+                } else {
+                    const data = await comboService.getCombos();
+                    setCombos(data ?? []);
+                }
+            } catch (err: unknown) {
+                if (err instanceof Error) setError(err.message);
+                else setError("Error desconocido");
+            } finally {
+                setLoading(false);
+            }
+        })();
     }, [activeTab]);
 
     const handleToggle = async (id: number, enabled: boolean) => {

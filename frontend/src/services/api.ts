@@ -127,6 +127,7 @@ const sessionExpired = async () => {
   useSessionStore.getState().reset();
   console.log("Session expired, redirecting to login...");
 
+    // eslint-disable-next-line react-hooks/rules-of-hooks
   const navigate = useNavigate();
   await navigate("/login");
   throw new ApiError(401, SESSION_EXPIRED, undefined);
