@@ -1,10 +1,14 @@
-import { Edit, Ellipsis } from "lucide-react";
+import { Edit, Ellipsis, Eye, EyeClosed } from "lucide-react";
 import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { useSheet } from "@/hooks/use-sheet";
 import { useGetCombo } from "@/hooks/use-get-combo";
+import { useSheet } from "@/hooks/use-sheet";
 import { Combo } from "@/models/combo";
+import { comboService } from "@/services/combo";
+
+import CreateCombo from "./create-combo";
 import EditCombo from "./edit-combo";
 
 export default function Combos() {
@@ -12,9 +16,15 @@ export default function Combos() {
   const [selectedCombo, setSelectedCombo] = useState<Combo>();
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
   const { openSheet, closeSheet, isSheetOpen } = useSheet();
-
+  const { openSheet: openCreateSheet, closeSheet: closeCreateSheet, isSheetOpen: isCreateSheetOpen } = useSheet();
+  const handleToggleCombo = async (id: number, enabled: boolean) => {
+    await comboService.toggleCombo(id, enabled);
+  };
   return (
     <>
+      <Button onClick={openCreateSheet} className="mb-4 ms-auto">
+        Agrega un combo nuevo
+      </Button>
       <Table>
         <TableCaption>Listado del stock de Combos</TableCaption>
         <TableHeader>
@@ -30,9 +40,16 @@ export default function Combos() {
           {combos?.map((combo, idx) => (
             <TableRow key={idx}>
               <TableCell className="font-medium">{combo.name}</TableCell>
-              <TableCell className="font-medium">{combo.description.slice(0,10)}...</TableCell>
+              <TableCell className="font-medium">{combo.description.slice(0, 10)}...</TableCell>
               <TableCell className="font-medium">{combo.price}</TableCell>
-              <TableCell className="font-medium">{combo.available ? "Si" : "No"}</TableCell>
+              <TableCell className="font-medium">
+                {" "}
+                {combo.available ? (
+                  <Eye className="cursor-pointer" onClick={() => handleToggleCombo(combo.id, false)} />
+                ) : (
+                  <EyeClosed className="cursor-pointer"  onClick={() => handleToggleCombo(combo.id, true)} />
+                )}
+              </TableCell>
               <TableCell className="text-right relative">
                 <Button
                   variant="ghost"
@@ -48,9 +65,9 @@ export default function Combos() {
                     <div className="py-1">
                       <button
                         onClick={() => {
-                            setSelectedCombo(combo);
-                            openSheet()
-                            setOpenDropdown(null);
+                          setSelectedCombo(combo);
+                          openSheet();
+                          setOpenDropdown(null);
                         }}
                         className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
                       >
@@ -72,7 +89,8 @@ export default function Combos() {
           ))}
         </TableBody>
       </Table>
-      <EditCombo isOpen={isSheetOpen} closeSheet={closeSheet} combo={selectedCombo}/>
+      <EditCombo isOpen={isSheetOpen} closeSheet={closeSheet} combo={selectedCombo} />
+      <CreateCombo isOpen={isCreateSheetOpen} closeSheet={closeCreateSheet} />
     </>
   );
 }

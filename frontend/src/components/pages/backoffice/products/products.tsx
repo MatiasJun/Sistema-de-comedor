@@ -49,10 +49,10 @@ export default function Products() {
               <TableCell>{product.stock}</TableCell>
               <TableCell className="font-medium">
                 {product.available ? (
-                    <Eye onClick={() => handleToggleProduct(product.id, "DESHABILITADO")} />
+                    <Eye className="cursor-pointer"  onClick={() => handleToggleProduct(product.id, "DESHABILITADO")} />
                 ) : (
 
-                  <EyeClosed onClick={() => handleToggleProduct(product.id, "HABILITADO")} />
+                  <EyeClosed className="cursor-pointer"  onClick={() => handleToggleProduct(product.id, "HABILITADO")} />
                 )}
               </TableCell>
               <TableCell className="text-right relative">
