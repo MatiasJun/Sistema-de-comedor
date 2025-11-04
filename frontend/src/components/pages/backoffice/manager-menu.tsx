@@ -39,7 +39,7 @@ export default function ManagerMenu() {
         try {
             setLoading(true);
             if (TABS[activeTab].type === "PRODUCT") {
-                await menuService.toggleProduct(id, enabled);
+                await menuService.toggleProduct(id, enabled ?  "HABILITADO" : "DESHABILITADO");
                 setProducts((prev) =>
                     prev.map((p) => (p.id === id ? { ...p, available: enabled } : p))
                 );
