@@ -41,3 +41,5 @@ export const CreateProduct = z.object({
 });
 
 export type CreateProductType = z.infer<typeof CreateProduct>;
+
+export type ProductStatus = "HABILITADO" | "DESHABILITADO";

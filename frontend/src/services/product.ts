@@ -1,5 +1,5 @@
 import { apiRequest } from "@/lib/utils";
-import { GetProductsResponseType, EditProduct, CreateProductType } from "@/models/product";
+import { GetProductsResponseType, EditProduct, CreateProductType, ProductStatus } from "@/models/product";
 import { api } from "./api";
 
 export const menuService = {
@@ -12,6 +12,6 @@ export const menuService = {
     editProduct: (id: number, newProduct: EditProduct) =>
         apiRequest<null>(api.patch(`/products/${id}`, newProduct)),
 
-    toggleProduct: (id: number, enabled: boolean) =>
-        apiRequest<null>(api.patch(`/products/${id}/enabled?enabled=${enabled}`)),
+    toggleProduct: (id: number, status: ProductStatus) =>
+        apiRequest<null>(api.patch(`/products/${id}/status?status=${status}`,)),
 };
