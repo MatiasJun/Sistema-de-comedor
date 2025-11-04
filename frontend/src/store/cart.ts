@@ -29,7 +29,6 @@ const addItemToCollection = (items: CartItem[], newItem: CartItem): CartItem[] =
     });
 };
 
-
 const removeItemFromCollection = (items: CartItem[], id: number): CartItem[] => {
   return items.filter((item) => item.id !== id);
 };
