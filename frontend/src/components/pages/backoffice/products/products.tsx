@@ -1,10 +1,14 @@
-import { Edit, Ellipsis } from "lucide-react";
+import { Edit, Ellipsis, Eye, EyeClosed } from "lucide-react";
 import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { useSheet } from "@/hooks/use-sheet";
 import { useGetProducts } from "@/hooks/use-get-product";
-import { Product } from "@/models/product";
+import { useSheet } from "@/hooks/use-sheet";
+import { Product, ProductStatus } from "@/models/product";
+import { menuService } from "@/services/product";
+
+import CreateProduct from "./create-product";
 import EditProduct from "./edit-product";
 
 export default function Products() {
@@ -13,9 +17,15 @@ export default function Products() {
 
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
   const { openSheet, closeSheet, isSheetOpen } = useSheet();
-
+  const { openSheet: openCreateSheet, closeSheet: closeCreateSheet, isSheetOpen: isCreateSheetOpen } = useSheet();
+  const handleToggleProduct = async (id: number, status: ProductStatus) => {
+    await menuService.toggleProduct(id, status);
+  };
   return (
     <>
+      <Button onClick={openCreateSheet} className="mb-4 ms-auto">
+        Agrega un producto nuevo
+      </Button>
       <Table>
         <TableCaption>Listado del stock de Productos</TableCaption>
         <TableHeader>
@@ -34,10 +44,17 @@ export default function Products() {
             <TableRow key={idx}>
               <TableCell className="font-medium">{product.name}</TableCell>
               <TableCell className="font-medium">{product.category}</TableCell>
-              <TableCell className="font-medium">{product.description.slice(0,10)}...</TableCell>
+              <TableCell className="font-medium">{product.description.slice(0, 10)}...</TableCell>
               <TableCell className="font-medium">{product.price}</TableCell>
               <TableCell>{product.stock}</TableCell>
-              <TableCell className="font-medium">{product.available ? "Si" : "No"}</TableCell>
+              <TableCell className="font-medium">
+                {product.available ? (
+                    <Eye className="cursor-pointer"  onClick={() => handleToggleProduct(product.id, "DESHABILITADO")} />
+                ) : (
+
+                  <EyeClosed className="cursor-pointer"  onClick={() => handleToggleProduct(product.id, "HABILITADO")} />
+                )}
+              </TableCell>
               <TableCell className="text-right relative">
                 <Button
                   variant="ghost"
@@ -53,9 +70,9 @@ export default function Products() {
                     <div className="py-1">
                       <button
                         onClick={() => {
-                            setSelectedProduct(product);
-                            openSheet()
-                            setOpenDropdown(null);
+                          setSelectedProduct(product);
+                          openSheet();
+                          setOpenDropdown(null);
                         }}
                         className="flex items-center gap-2 w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
                       >
@@ -77,7 +94,8 @@ export default function Products() {
           ))}
         </TableBody>
       </Table>
-      <EditProduct isOpen={isSheetOpen} closeSheet={closeSheet} product={selectedProduct}/>
+      <EditProduct isOpen={isSheetOpen} closeSheet={closeSheet} product={selectedProduct} />
+      <CreateProduct isOpen={isCreateSheetOpen} closeSheet={closeCreateSheet} />
     </>
   );
 }
