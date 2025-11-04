@@ -14,12 +14,10 @@ variables:
     --no-transfer-progress
     -DinstallAtEnd=true
     -DdeployAtEnd=true
-
 stages:
   - test
   - build
   - deploy
-
 test-backend:
   image: maven:3-eclipse-temurin-21
   cache:
@@ -34,7 +32,53 @@ test-backend:
       - backend/**/*
   tags:
     - test-env
+test-frontend:
+  image: node:20
+  cache:
+    key:
+      files:
+        - package.json
+        - package-lock.json
+    paths:
+      - node_modules
+  stage: test
+  script:
+    - cd frontend
+    - npm ci
+    - npm run lint
+    - npm test
+  only:
+    changes:
+      - frontend/**/*
+  tags:
+    - test-env
+build_frontend:
+  stage: build
+  script:
+    - cd frontend
+    - docker build -t $FRONTEND_IMAGE .
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $FRONTEND_IMAGE
+  only:
+    refs:
+      - master
+      - main
+  tags:
 
+    - build-env
+build_ingress:
+  stage: build
+  script:
+    - cd ingress
+    - docker build -t $INGRESS_IMAGE .
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $INGRESS_IMAGE
+  only:
+    refs:
+      - master
+      - main
+  tags:
+    - build-env
 build_backend:
   stage: build
   script:
@@ -48,7 +92,6 @@ build_backend:
       - main
   tags:
     - build-env
-
 deploy:
   stage: deploy
   script:
