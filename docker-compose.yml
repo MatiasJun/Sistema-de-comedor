@@ -70,4 +70,4 @@ services:
     container_name: mailhog
     ports:
       - "8025:8025"  # Web UI
-      - "12345:12345"  # SMTP
+      - "1025:12345"  # SMTP
