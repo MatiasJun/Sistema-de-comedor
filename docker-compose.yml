@@ -40,6 +40,8 @@ services:
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_SHOW_SQL: "true"
       SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: "org.hibernate.dialect.PostgreSQLDialect"
+      BACKEND_EXTERNAL_URL: "${EXTERNAL_URL}/api"
+      MAIL_HOST: "mailhog"
 
   frontend:
     build: ./frontend
@@ -62,3 +64,10 @@ services:
       - "${DOCKER_SOCKET}:/var/run/docker.sock"
     environment:
       DOZZLE_BASE: /logs
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: mailhog
+    ports:
+      - "8025:8025"  # Web UI
+      - "1025:1025"  # SMTP

@@ -4,6 +4,7 @@ package ar.uba.fi.ingsoft1.canteen.user;
 import ar.uba.fi.ingsoft1.canteen.user.refresh_token.RefreshToken;
 import ar.uba.fi.ingsoft1.canteen.user.refresh_token.RefreshTokenService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +14,9 @@ public class PasswordResetService {
     private final RefreshTokenService tokenService;
     private final UserRepository userRepository;
     private final EmailService emailService;
+
+    @Value("${app.base-url}")
+    private String BACKEND_EXTERNAL_URL;
 
     @Autowired
     public PasswordResetService(RefreshTokenService tokenService, UserRepository userRepository, EmailService emailService) {
@@ -31,7 +35,7 @@ public class PasswordResetService {
                 user.getUsername(),
                 "Recuperación de contraseña",
                 "Usá este link para restablecer tu contraseña: " +
-                        "https://tu-frontend.com/reset-password?token=" + token.getValue()
+                        BACKEND_EXTERNAL_URL + "/reset-password?token=" + token.getValue()
         );
     }
 
