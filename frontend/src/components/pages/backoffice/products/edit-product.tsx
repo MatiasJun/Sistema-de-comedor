@@ -29,7 +29,7 @@ export default function EditProduct({ children, isOpen, closeSheet, product }: P
 
   useEffect(() => {
     reset(product);
-  }, [product]);
+  }, [product, reset]);
 
   const formValues = watch();
   const onSubmit = async () => {

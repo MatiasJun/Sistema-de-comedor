@@ -7,13 +7,13 @@ export type OrderStatus =
 type Product = {
     productId: number,
     quantity: number,
-    stock: number
+    stock?: number
 }
 
 type Combo = {
     comboId: number,
     quantity: number,
-    stock: number
+    stock?: number
 }
 
 type Offer = {
