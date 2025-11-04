@@ -171,7 +171,7 @@ class UserService implements UserDetailsService {
 
         RefreshToken verificationToken = refreshTokenService.createFor(user);
 
-        String link = "https://grupo-08.tp1.ingsoft1.fiuba.ar/users/verify?token=" + verificationToken.getValue();
+        String link = "https://localhost:8080/users/verify?token=" + verificationToken.getValue();
 
         emailService.sendMail(
                 user.getMail(),

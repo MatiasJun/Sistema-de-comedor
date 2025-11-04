@@ -31,7 +31,7 @@ public class PasswordResetService {
                 user.getUsername(),
                 "Recuperación de contraseña",
                 "Usá este link para restablecer tu contraseña: " +
-                        "https://grupo-08.tp1.ingsoft1.fiuba.ar/reset-password?token=" + token.getValue()
+                        "https://tu-frontend.com/reset-password?token=" + token.getValue()
         );
     }
 
