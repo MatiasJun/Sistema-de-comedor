@@ -74,6 +74,7 @@ export default function IngredientField({ control, name, label = "Ingredientes" 
         ))}
 
         <Button
+            type="button"
           disabled={availableIngredients.length === 0}
           className="px-4 py-3 rounded-lg"
           onClick={() => {
