@@ -13,10 +13,11 @@ interface Props {
   children?: React.ReactNode;
   isOpen: boolean;
   closeSheet: () => void;
+  onEdited: () => void;
   combo: Combo | undefined;
 }
 
-export default function EditCombo({ children, isOpen, closeSheet, combo }: Props) {
+export default function EditCombo({ children, isOpen, closeSheet,onEdited, combo }: Props) {
   const {
     formState: { errors },
     handleSubmit,
@@ -32,8 +33,9 @@ export default function EditCombo({ children, isOpen, closeSheet, combo }: Props
   const onSubmit = async () => {
     const res = await comboService.editCombo(combo!.id, formValues);
     if (!res) return;
-    toast.success("Actualizado stock de productos!");
+    toast.success("Actualizado stock de combos!");
     closeSheet();
+    onEdited()
   };
   
   return (

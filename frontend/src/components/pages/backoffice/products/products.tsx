@@ -1,25 +1,29 @@
-import { Edit, Ellipsis, Eye, EyeClosed } from "lucide-react";
+import { Edit, Ellipsis } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useGetProducts } from "@/hooks/use-get-product";
 import { useSheet } from "@/hooks/use-sheet";
-import { Product, ProductStatus } from "@/models/product";
+import { Product } from "@/models/product";
 import { menuService } from "@/services/product";
 
 import CreateProduct from "./create-product";
 import EditProduct from "./edit-product";
+import { Switch } from "@/components/ui/switch";
 
 export default function Products() {
-  const { products, refetch } = useGetProducts();
+  const { products, refetch, setProducts } = useGetProducts();
   const [selectedProduct, setSelectedProduct] = useState<Product>();
-
+  const [isLoading, setIsLoading] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
   const { openSheet, closeSheet, isSheetOpen } = useSheet();
   const { openSheet: openCreateSheet, closeSheet: closeCreateSheet, isSheetOpen: isCreateSheetOpen } = useSheet();
-  const handleToggleProduct = async (id: number, status: ProductStatus) => {
-    await menuService.toggleProduct(id, status);
+  const handleToggleProduct = async (id: number, status: boolean) => {
+    setIsLoading(true)
+    await menuService.toggleProduct(id, status ? "HABILITADO" : "DESHABILITADO");
+    setProducts((prev) => prev.map((combo) => (combo.id == id ? { ...combo, available: !combo.available } : combo)));
+    setIsLoading(false)
   };
   return (
     <>
@@ -48,12 +52,11 @@ export default function Products() {
               <TableCell className="font-medium">{product.price}</TableCell>
               <TableCell>{product.stock}</TableCell>
               <TableCell className="font-medium">
-                {product.available ? (
-                    <Eye className="cursor-pointer"  onClick={() => handleToggleProduct(product.id, "DESHABILITADO")} />
-                ) : (
-
-                  <EyeClosed className="cursor-pointer"  onClick={() => handleToggleProduct(product.id, "HABILITADO")} />
-                )}
+                <Switch
+                  checked={product.available}
+                  onCheckedChange={() => handleToggleProduct(product.id, !product.available)}
+                  disabled={isLoading}
+                />
               </TableCell>
               <TableCell className="text-right relative">
                 <Button
@@ -94,7 +97,7 @@ export default function Products() {
           ))}
         </TableBody>
       </Table>
-      <EditProduct isOpen={isSheetOpen} closeSheet={closeSheet} product={selectedProduct} />
+      <EditProduct isOpen={isSheetOpen} closeSheet={closeSheet} product={selectedProduct} onEditProduct={refetch}/>
       <CreateProduct isOpen={isCreateSheetOpen} closeSheet={closeCreateSheet} onCreated={refetch} />
     </>
   );

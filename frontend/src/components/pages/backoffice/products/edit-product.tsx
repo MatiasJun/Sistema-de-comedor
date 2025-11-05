@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import Counter from "@/components/atoms/counter";
 import { InputLabelGroup } from "@/components/molecules/input-label-group";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,12 +13,12 @@ interface Props {
   children?: React.ReactNode;
   isOpen: boolean;
   closeSheet: () => void;
+  onEditProduct: () => void;
   product: Product | undefined;
 }
 
-export default function EditProduct({ children, isOpen, closeSheet, product }: Props) {
+export default function EditProduct({ children, isOpen, closeSheet, onEditProduct, product }: Props) {
   const {
-    control,
     formState: { errors },
     handleSubmit,
     watch,
@@ -36,6 +35,7 @@ export default function EditProduct({ children, isOpen, closeSheet, product }: P
     const res = await menuService.editProduct(product!.id, formValues);
     if (!res) return;
     toast.success("Actualizado stock de productos!");
+    onEditProduct()
     closeSheet();
   };
   return (
@@ -50,21 +50,13 @@ export default function EditProduct({ children, isOpen, closeSheet, product }: P
         </SheetHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col justify-between h-full items-center">
             <div className="flex flex-col gap-4 w-full items-center">
-
-            <div className="flex flex-col w-max gap-3 items-center">
-                <Label htmlFor="stock" aria-label="stock">
-                Cantidad de {product?.name}
-                </Label>
-                <Counter control={control} name="stock" />
-            </div>
             <InputLabelGroup>
                 <Label>Precio</Label>
                 <Input {...register("price", { valueAsNumber: true })} error={errors.price} type="number" />
             </InputLabelGroup>
             </div>
           <Button type="submit" className="w-full">
-            {" "}
-            Actualizar{" "}
+            Actualizar
           </Button>
         </form>
       </SheetContent>
