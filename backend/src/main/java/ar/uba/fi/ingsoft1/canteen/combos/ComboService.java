@@ -1,7 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
 import ar.uba.fi.ingsoft1.canteen.products.ProductRepository;
-import ar.uba.fi.ingsoft1.canteen.products.Product;
 import ar.uba.fi.ingsoft1.canteen.products.Status;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,14 +24,20 @@ public class ComboService {
                 .toList();
     }
 
+    public List<ComboDTO> getAllCombos() {
+        return comboRepository.findAll().stream()
+                .map(ComboDTO::new)
+                .toList();
+    }
+
     public Optional<ComboDTO> getComboById(long id) {
         return comboRepository.findById(id).map(ComboDTO::new);
     }
 
     public ComboDTO createCombo(ComboCreateDTO dto) {
-        Combo combo = dto.asCombo(productId ->
-                productRepository.findById(productId)
-                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId))
+        Combo combo = dto.asCombo(id ->
+                productRepository.findById(id)
+                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + id))
         );
 
         // por defecto, los combos nuevos están habilitados

@@ -1,7 +1,5 @@
 package ar.uba.fi.ingsoft1.canteen.products;
 
-import ar.uba.fi.ingsoft1.canteen.combos.ComboDTO;
-import ar.uba.fi.ingsoft1.canteen.offers.OfferDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.NonNull;
@@ -9,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,8 +24,13 @@ class ProductRestController {
     private final ProductService productService;
 
     @GetMapping
-    @Operation(summary = "Get all products available")
-    public List<ProductDTO> getProducts() {
+    public List<ProductDTO> getProducts(Authentication authentication) {
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(auth -> auth.getAuthority().equals("ADMIN"));
+
+        if (isAdmin) {
+            return productService.getAllProducts();
+        }
         return productService.getProducts();
     }
 

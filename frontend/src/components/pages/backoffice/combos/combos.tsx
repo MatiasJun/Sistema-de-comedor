@@ -12,7 +12,7 @@ import CreateCombo from "./create-combo";
 import EditCombo from "./edit-combo";
 
 export default function Combos() {
-  const { combos } = useGetCombo();
+  const { combos, refetch } = useGetCombo();
   const [selectedCombo, setSelectedCombo] = useState<Combo>();
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
   const { openSheet, closeSheet, isSheetOpen } = useSheet();
@@ -90,7 +90,7 @@ export default function Combos() {
         </TableBody>
       </Table>
       <EditCombo isOpen={isSheetOpen} closeSheet={closeSheet} combo={selectedCombo} />
-      <CreateCombo isOpen={isCreateSheetOpen} closeSheet={closeCreateSheet} />
+      <CreateCombo isOpen={isCreateSheetOpen} closeSheet={closeCreateSheet} onCreated={refetch} />
     </>
   );
 }
