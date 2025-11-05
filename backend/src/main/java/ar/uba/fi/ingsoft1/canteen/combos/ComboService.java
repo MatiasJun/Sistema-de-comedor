@@ -1,7 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.combos;
 
 import ar.uba.fi.ingsoft1.canteen.products.ProductRepository;
-import ar.uba.fi.ingsoft1.canteen.products.Product;
 import ar.uba.fi.ingsoft1.canteen.products.Status;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,6 +20,12 @@ public class ComboService {
     public List<ComboDTO> getCombos() {
         return comboRepository.findAll().stream()
                 .filter(combo -> combo.getStatus() == Status.HABILITADO)
+                .map(ComboDTO::new)
+                .toList();
+    }
+
+    public List<ComboDTO> getAllCombos() {
+        return comboRepository.findAll().stream()
                 .map(ComboDTO::new)
                 .toList();
     }
