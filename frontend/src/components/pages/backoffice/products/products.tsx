@@ -12,7 +12,7 @@ import CreateProduct from "./create-product";
 import EditProduct from "./edit-product";
 
 export default function Products() {
-  const { products } = useGetProducts();
+  const { products, refetch } = useGetProducts();
   const [selectedProduct, setSelectedProduct] = useState<Product>();
 
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
@@ -95,7 +95,7 @@ export default function Products() {
         </TableBody>
       </Table>
       <EditProduct isOpen={isSheetOpen} closeSheet={closeSheet} product={selectedProduct} />
-      <CreateProduct isOpen={isCreateSheetOpen} closeSheet={closeCreateSheet} />
+      <CreateProduct isOpen={isCreateSheetOpen} closeSheet={closeCreateSheet} onCreated={refetch} />
     </>
   );
 }
