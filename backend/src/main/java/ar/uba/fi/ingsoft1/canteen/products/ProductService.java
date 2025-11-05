@@ -19,7 +19,7 @@ class ProductService {
 
     public List<ProductDTO> getProducts() {
         return productRepository.findAll().stream()
-                .filter(product -> product.getStatus() == Status.HABILITADO)
+                .filter(product -> product.isAvailable())
                 .map(ProductDTO::new)
                 .toList();
     }
