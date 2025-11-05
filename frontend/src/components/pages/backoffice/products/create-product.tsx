@@ -16,9 +16,10 @@ interface Props {
   children?: React.ReactNode;
   isOpen: boolean;
   closeSheet: () => void;
+  onCreated?: () => void;
 }
 
-export default function CreateProduct({ children, isOpen, closeSheet }: Props) {
+export default function CreateProduct({ children, isOpen, closeSheet, onCreated }: Props) {
   const {
     control,
     formState: { errors },
@@ -35,6 +36,7 @@ export default function CreateProduct({ children, isOpen, closeSheet }: Props) {
     if (!res) return;
     toast.success("¡Creado nuevo producto!");
     closeSheet();
+    onCreated?.();
   };
 
   return (

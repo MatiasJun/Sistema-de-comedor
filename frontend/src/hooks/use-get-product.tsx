@@ -1,20 +1,30 @@
-import { useEffect, useState, useTransition } from "react";
-import { GetProductsResponseType } from "@/models/product";
+import { useEffect, useState, useCallback } from "react";
 import { menuService } from "@/services/product";
 
-export const useGetProducts = () => {
-  const [products, setProducts] = useState<GetProductsResponseType>([]);
-  const [isLoading, startTransition] = useTransition();
-  useEffect(() => {
-    startTransition(async () => {
-      const response = await menuService.getMenuProducts();
-      if (!response) return;
-      if (response.length == 0) {
-        return;
-      }
-      setProducts(response);
-    });
-  }, []);
+export function useGetProducts() {
+    const [products, setProducts] = useState<any[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
-  return { products, setProducts, isLoading, startTransition };
-};
+    // 👇 useCallback evita recrear la función innecesariamente
+    const fetchProducts = useCallback(async () => {
+        setLoading(true);
+        setError(null);
+        try {
+            const data = await menuService.getMenuProducts();
+            setProducts(data ?? []);
+        } catch (err: unknown) {
+            if (err instanceof Error) setError(err.message);
+            else setError("Error desconocido");
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        fetchProducts();
+    }, [fetchProducts]);
+
+    // 👇 ahora devolvemos refetch para poder usarlo afuera
+    return { products, loading, error, refetch: fetchProducts };
+}
