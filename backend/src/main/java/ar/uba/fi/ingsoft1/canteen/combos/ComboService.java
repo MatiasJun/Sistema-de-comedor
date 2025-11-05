@@ -35,9 +35,9 @@ public class ComboService {
     }
 
     public ComboDTO createCombo(ComboCreateDTO dto) {
-        Combo combo = dto.asCombo(productId ->
-                productRepository.findById(productId)
-                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId))
+        Combo combo = dto.asCombo(id ->
+                productRepository.findById(id)
+                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + id))
         );
 
         // por defecto, los combos nuevos están habilitados

@@ -33,12 +33,13 @@ public class Combo {
     @Column(nullable = false)
     private boolean available;
 
-    // 👇 Nuevo campo
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Status status = Status.HABILITADO;
 
     @OneToMany(mappedBy = "combo", cascade = CascadeType.ALL, orphanRemoval = true)
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
     private Set<ComboProduct> comboProducts = new HashSet<>();
 
     public Combo(String name, String description, float price, boolean available, Set<ComboProduct> comboProducts) {
