@@ -74,6 +74,7 @@ export default function ProductField({ control, name, label = "Productos" }: Pro
         ))}
 
         <Button
+          type = "button"
           disabled={availableProducts.length === 0}
           className="px-4 py-3 rounded-lg"
           onClick={() => {
