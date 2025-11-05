@@ -1,4 +1,4 @@
-import { Edit, Ellipsis, Eye, EyeClosed } from "lucide-react";
+import { Edit, Ellipsis  } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -10,15 +10,23 @@ import { comboService } from "@/services/combo";
 
 import CreateCombo from "./create-combo";
 import EditCombo from "./edit-combo";
+import { Switch } from "@/components/ui/switch";
 
 export default function Combos() {
-  const { combos, refetch } = useGetCombo();
+  const { combos, setCombo, refetch } = useGetCombo();
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedCombo, setSelectedCombo] = useState<Combo>();
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
   const { openSheet, closeSheet, isSheetOpen } = useSheet();
   const { openSheet: openCreateSheet, closeSheet: closeCreateSheet, isSheetOpen: isCreateSheetOpen } = useSheet();
+
   const handleToggleCombo = async (id: number, enabled: boolean) => {
+    setIsLoading(true)
     await comboService.toggleCombo(id, enabled);
+    setCombo((prev) =>
+      prev.map((combo) => combo.id == id ? {...combo, available: !combo.available} : combo)
+  )
+  setIsLoading(false)
   };
   return (
     <>
@@ -43,12 +51,7 @@ export default function Combos() {
               <TableCell className="font-medium">{combo.description.slice(0, 10)}...</TableCell>
               <TableCell className="font-medium">{combo.price}</TableCell>
               <TableCell className="font-medium">
-                {" "}
-                {combo.available ? (
-                  <Eye className="cursor-pointer" onClick={() => handleToggleCombo(combo.id, false)} />
-                ) : (
-                  <EyeClosed className="cursor-pointer"  onClick={() => handleToggleCombo(combo.id, true)} />
-                )}
+                <Switch disabled={isLoading} checked={combo.available} onCheckedChange={() => handleToggleCombo(combo.id, !combo.available)}/>
               </TableCell>
               <TableCell className="text-right relative">
                 <Button
@@ -89,7 +92,7 @@ export default function Combos() {
           ))}
         </TableBody>
       </Table>
-      <EditCombo isOpen={isSheetOpen} closeSheet={closeSheet} combo={selectedCombo} />
+      <EditCombo isOpen={isSheetOpen} closeSheet={closeSheet} combo={selectedCombo} onEdited={refetch} />
       <CreateCombo isOpen={isCreateSheetOpen} closeSheet={closeCreateSheet} onCreated={refetch} />
     </>
   );

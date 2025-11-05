@@ -15,7 +15,7 @@ interface Props {
   children?: React.ReactNode;
   isOpen: boolean;
   closeSheet: () => void;
-  onCreated?: () => void;
+  onCreated: () => void;
 }
 
 export default function CreateCombo({ children, isOpen, closeSheet, onCreated }: Props) {
@@ -35,7 +35,7 @@ export default function CreateCombo({ children, isOpen, closeSheet, onCreated }:
     if (!res) return;
     toast.success("¡Creado nuevo combo!");
     closeSheet();
-    onCreated?.();
+    onCreated();
   };
 
   return (

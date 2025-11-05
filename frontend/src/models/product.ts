@@ -15,7 +15,6 @@ export type GetProductsResponseType = Product[];
 
 export type EditProduct = {
   price: number;
-  stock: number;
 };
 
 const price = z
