@@ -47,13 +47,14 @@ public class Product {
     private Set<ProductIngredient> productIngredients = new HashSet<>();
 
     public Product(String name, String description, String category, float price,
-                   Set<ProductIngredient> productIngredient, Set<Combo> combos, boolean available) {
+                   Set<ProductIngredient> productIngredient, boolean available) {
         this.name = name;
         this.description = description;
         this.category = category;
         this.price = price;
         this.productIngredients = productIngredient;
         this.available = available;
+        this.image = null;
         this.status = Status.HABILITADO; // Valor por defecto
     }
 
@@ -92,21 +93,4 @@ public class Product {
         }
     }
 
-/*
-    public void recalculateStock() {
-        if (productIngredients == null || productIngredients.isEmpty()) {
-            this.stock = 0;
-            return;
-        }
-        this.stock = productIngredients.stream()
-                .mapToInt(pi -> {
-                    Ingredient ing = pi.getIngredient();
-                    int available1 = ing.getStock();
-                    int required = pi.getQuantity();
-                    return available1 / required;
-                })
-                .min()
-                .orElse(0);
-    }
- */
 }
