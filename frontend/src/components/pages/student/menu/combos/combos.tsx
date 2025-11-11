@@ -36,6 +36,7 @@ export default function Combos() {
         <ProductCard
           product={combo}
           onClick={() => handleAddToCart(combo)}
+          type="combo"
         />
       ))}
     </>

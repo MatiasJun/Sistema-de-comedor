@@ -27,7 +27,7 @@ public class SecurityConfig {
                                                      "/users/login", "/users/forward-verification",
                                                      "/users/password-reset/request","/users/password-reset",
                                                       "/users/logout", "/users/*/avatar", "/products/*/image",
-                                                      "/combos/*/images"};
+                                                      "/combos/*/image"};
     private final JwtAuthFilter authFilter;
 
     @Autowired
