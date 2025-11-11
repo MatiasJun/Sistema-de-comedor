@@ -3,8 +3,8 @@ package ar.uba.fi.ingsoft1.canteen.orders;
 public record OrderItemDTO(
         Long id,
         String productName,
-        Integer quantity,
-        Double price
+        int quantity,
+        float price
 ) {
     public static OrderItemDTO fromEntity(OrderItem item) {
         return new OrderItemDTO(
