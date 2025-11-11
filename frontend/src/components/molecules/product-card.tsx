@@ -1,5 +1,6 @@
 import productImg from "@/assets/images/generic_food.webp";
 import { Button } from "@/components/ui/button";
+import { menuService } from "@/services/product";
 
 interface ProductUI {
     id: number;
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export default function ProductCard({ product, onClick }: Props) {
+    const imageUrl = menuService.getImage(product.id);
     const isAvailable = product.stock > 0;
 
     return (
@@ -23,7 +25,7 @@ export default function ProductCard({ product, onClick }: Props) {
                 <img
                     alt={product.description}
                     className={`h-full w-full object-cover ${!isAvailable ? "opacity-50" : ""}`}
-                    src={productImg}
+                    src={imageUrl || productImg}
                 />
 
                 {!isAvailable && (
