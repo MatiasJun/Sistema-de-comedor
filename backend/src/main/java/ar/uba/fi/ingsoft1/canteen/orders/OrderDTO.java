@@ -7,6 +7,7 @@
 
     public record OrderDTO(
             long id,
+            long userId,
             String time,
             String userName,
             String userSurname,
@@ -18,6 +19,7 @@
         public OrderDTO(Order order) {
             this(
                     order.getId(),
+                    order.getUser().getId(),
                     order.getHour().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")),
                     order.getUser().getName(),
                     order.getUser().getSurname(),

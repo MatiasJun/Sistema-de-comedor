@@ -39,7 +39,7 @@ public class OrderRestController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAnyAuthority('STAFF_ACTIVE', 'ADMIN') or @orderSecurity.isOwner(authentication, #id)")
     @Operation(summary = "Get order by id")
     public ResponseEntity<OrderDTO> getOrderById(@PathVariable long id) {
         Optional<OrderDTO> order = orderService.getOrderById(id);
