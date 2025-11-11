@@ -11,7 +11,7 @@ public record OrderItemDTO(
                 item.getId(),
                 item.getProduct().getName(),
                 item.getQuantity(),
-                item.getProduct().getPrice()  // <-- este es el cambio
+                item.getProduct().getPrice()
         );
     }
 }
