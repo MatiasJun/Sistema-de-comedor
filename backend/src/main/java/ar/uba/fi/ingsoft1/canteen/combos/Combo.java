@@ -37,6 +37,9 @@ public class Combo {
     @Column(nullable = false)
     private Status status = Status.HABILITADO;
 
+    @Column
+    private byte[] image;
+
     @OneToMany(mappedBy = "combo", cascade = CascadeType.ALL, orphanRemoval = true)
     @EqualsAndHashCode.Exclude
     @ToString.Exclude
@@ -48,6 +51,7 @@ public class Combo {
         this.price = price;
         this.available = available;
         this.comboProducts = comboProducts;
+        this.image = null;
         this.status = Status.HABILITADO; // Valor por defecto
     }
 

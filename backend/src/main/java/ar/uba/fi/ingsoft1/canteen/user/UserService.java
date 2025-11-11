@@ -90,26 +90,6 @@ class UserService implements UserDetailsService {
         return Optional.of(new TokenDTO(null, token.getValue()));
     }
 
-
-
-//    public Optional<UserLoginResponseDTO> loginUser(UserLoginDTO data) {
-//        return userRepository.findByMail(data.mail())
-//                .filter(user -> passwordEncoder.matches(data.password(), user.getPassword()))
-//                .map(user -> {
-//                    if (!user.isVerified()) {
-//                        throw new UnverifiedUserException("El usuario aún no verificó su cuenta.");
-//                    }
-//                    TokenDTO tokens = generateTokens(user);
-//                    return new UserLoginResponseDTO(
-//                            user.getName(),
-//                            user.getSurname(),
-//                            user.getRole(),
-//                            tokens.accessToken(),
-//                            tokens.refreshToken()
-//                    );
-//                });
-//    }
-
     public Optional<UserLoginResponseDTO> loginUser(UserLoginDTO data) {
         User user = userRepository.findByMail(data.mail())
                 .orElseThrow(() -> new InvalidCredentialsException("Credenciales inválidas - mail o contraseña no coiciden."));

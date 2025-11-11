@@ -77,7 +77,6 @@ export const userService = {
   },
 
     getAvatar: (userId: number) => {
-        // Retorna la URL completa para el <img>
         return `${api.defaults.baseURL}/users/${userId}/avatar`;
     },
 
