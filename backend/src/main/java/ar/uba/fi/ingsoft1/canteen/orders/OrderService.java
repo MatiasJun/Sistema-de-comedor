@@ -204,7 +204,24 @@ public class OrderService {
                 .orElse(false);
     }
 
+    public List<OrderResponseDTO> getUserOrders(Long userId) {
+        return orderRepository.findByUserId(userId)
+                .stream()
+                .map(OrderResponseDTO::fromEntity)
+                .toList();
+    }
 
+    public List<OrderResponseDTO> getActiveUserOrders(Long userId) {
+        return orderRepository.findByUserIdAndStatusNot(userId, OrderStatus.COMPLETED)
+                .stream()
+                .map(OrderResponseDTO::fromEntity)
+                .toList();
+    }
+
+    public Optional<OrderResponseDTO> getOrderDetailsForUser(Long userId, Long orderId) {
+        return orderRepository.findByIdAndUserId(orderId, userId)
+                .map(OrderResponseDTO::fromEntity);
+    }
 
 
 }

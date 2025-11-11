@@ -29,7 +29,7 @@ public class Product {
     private String category;
 
     @Column(nullable = false)
-    private float price;
+    private Double price;
 
     @Column(nullable = false)
     private boolean available;
@@ -43,7 +43,7 @@ public class Product {
     @ToString.Exclude
     private Set<ProductIngredient> productIngredients = new HashSet<>();
 
-    public Product(String name, String description, String category, float price,
+    public Product(String name, String description, String category, Double price,
                    Set<ProductIngredient> productIngredient, Set<Combo> combos, boolean available) {
         this.name = name;
         this.description = description;

@@ -77,4 +77,12 @@ public class Order {
                 .toList();
     }
 
+    @Getter
+    private LocalDateTime timeCreated;
+
+    public Double getTotal() {
+        return items.stream()
+                .mapToDouble(i -> i.getProduct().getPrice() * i.getQuantity())
+                .sum();
+    }
 }
