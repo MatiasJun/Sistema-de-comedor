@@ -24,7 +24,7 @@ record ProductCreateDTO(
 ) {
     public Product asProduct(Function<Long, Ingredient> ingredientFinder) {
 
-        Product product = new Product(name, description, category, price, null, null, available);
+        Product product = new Product(name, description, category, price, null, available);
 
         //Buscamos ingredientes que utiliza el producto dado (con su cantidad) y seteamos en el Set
         Set<ProductIngredient> relations = ingredients.stream()
