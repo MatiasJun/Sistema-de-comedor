@@ -38,6 +38,9 @@ public class Product {
     @Column(nullable = false)
     private Status status = Status.HABILITADO;
 
+    @Column(name = "image")
+    private byte[] image;
+
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @EqualsAndHashCode.Exclude
     @ToString.Exclude

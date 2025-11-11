@@ -26,7 +26,7 @@ public class SecurityConfig {
     public static final String[] PUBLIC_ENDPOINTS = {"/users", "/sessions", "/users/verify",
                                                      "/users/login", "/users/forward-verification",
                                                      "/users/password-reset/request","/users/password-reset",
-                                                      "/users/logout", "/users/*/avatar"};
+                                                      "/users/logout", "/users/*/avatar", "/products/*/image"};
     private final JwtAuthFilter authFilter;
 
     @Autowired
