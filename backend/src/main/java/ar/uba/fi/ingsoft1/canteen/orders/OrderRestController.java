@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
 
 import java.util.List;
 import java.util.Optional;
@@ -69,4 +70,12 @@ public class OrderRestController {
                 : ResponseEntity.notFound().build();
     }
 
+    @GetMapping("/history")
+    @PreAuthorize("hasAuthority('STUDENT')")
+    @Operation(summary = "Obtain order history for the authenticated student")
+    public ResponseEntity<List<OrderDTO>> getOrderHistory(Authentication authentication) {
+        String userEmail = authentication.getName();
+        List<OrderDTO> history = orderService.getOrdersByUser(userEmail);
+        return ResponseEntity.ok(history);
+    }
 }

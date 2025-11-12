@@ -50,7 +50,7 @@ public class OrderService {
         );
         order.setUser(user);
 
-// 📉 Descontar stock de productos individuales
+// Descontar stock de productos individuales
         order.getItems().forEach(item -> {
             Product product = item.getProduct();
             int quantity = item.getQuantity();
@@ -65,7 +65,7 @@ public class OrderService {
         });
 
 
-// 📉 Descontar stock del productos que forman parte de combos
+// Descontar stock del productos que forman parte de combos
         order.getComboItems().forEach(orderComboItem -> {
             Combo combo = orderComboItem.getCombo();
             combo.useProducts();
@@ -74,7 +74,7 @@ public class OrderService {
 
 
 
-// 📉 Descontar stock de productos que forman parte de ofertas
+// Descontar stock de productos que forman parte de ofertas
         order.getOfferItems().forEach(orderOfferItem -> {
             Offer offer = orderOfferItem.getOffer();
 
@@ -223,5 +223,14 @@ public class OrderService {
                 .map(OrderResponseDTO::fromEntity);
     }
 
+    public List<OrderDTO> getOrdersByUser(String userEmail) {
+        User user = userRepository.findByMail(userEmail)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado: " + userEmail));
+
+        return orderRepository.findByUserOrderByHourDesc(user)
+                .stream()
+                .map(OrderDTO::new)
+                .toList();
+    }
 
 }
