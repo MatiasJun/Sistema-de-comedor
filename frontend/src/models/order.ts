@@ -35,3 +35,18 @@ export type CreateOrderResponse = {
 export type GetOrderByIdResponse = {
     status: OrderStatus
 }
+
+export type StudentOrderItem = {
+    id: number;
+    productName: string;
+    quantity: number;
+    price: number;
+};
+
+export type StudentOrderHistory = {
+    id: number;
+    time: string;
+    status: OrderStatus;
+    total: number;
+    items: StudentOrderItem[];
+};
