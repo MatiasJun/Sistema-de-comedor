@@ -1,6 +1,7 @@
 import { apiRequest } from "@/lib/utils";
 import { api } from "./api";
 import { BackofficeOrder } from "@/models/backoffice-order";
+import { OrderDTO } from "@/models/order";
 import {
     CreateOrder,
     CreateOrderResponse,
@@ -28,4 +29,8 @@ export const orderService = {
 
     getStudentOrderHistory: () =>
         apiRequest<StudentOrderHistory[]>(api.get("/orders/history")),
+
+    getActiveUserOrders: (userId: number) =>
+        apiRequest<OrderDTO[]>(api.get(`/users/${userId}/orders/active`)),
+
 };

@@ -16,6 +16,24 @@ type Combo = {
     stock?: number
 }
 
+
+export type OrderItemDTO = {
+    id: number,
+    productName: string,
+    quantity: number,
+    price: number;
+};
+
+
+export type OrderDTO = {
+    id: number;
+    status: OrderStatus;
+    items: OrderItemDTO[];
+    total: number;
+};
+
+
+
 type Offer = {
     offerId: number,
     quantity: number
