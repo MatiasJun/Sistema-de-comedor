@@ -1,5 +1,5 @@
 import { Controller, Control, useFieldArray, useWatch } from "react-hook-form";
-import { useGetIngredients } from "@/hooks/use-get-ingretient";
+import { useGetIngredients } from "@/hooks/use-get-ingredient.ts";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Trash2, Plus } from "lucide-react";
