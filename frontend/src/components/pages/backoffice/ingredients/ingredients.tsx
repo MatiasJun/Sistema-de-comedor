@@ -37,7 +37,7 @@ export default function Ingredients() {
                     <TableRow>
                         <TableHead>Nombre</TableHead>
                         <TableHead>Stock</TableHead>
-                        <TableHead>Acciones</TableHead>
+                        <TableHead className="text-right pr-10">Acciones</TableHead>
                     </TableRow>
                 </TableHeader>
 
@@ -47,12 +47,12 @@ export default function Ingredients() {
                             <TableCell className="font-medium">{ingredient.name}</TableCell>
                             <TableCell>{ingredient.stock}</TableCell>
 
-                            <TableCell className="text-right relative">
+                            <TableCell className="text-right pr-10 relative">
                                 <Button
                                     variant="ghost"
                                     size="sm"
                                     onClick={() => setOpenDropdown(openDropdown === idx ? null : idx)}
-                                    className="p-2 cursor-pointer"
+                                    className="p-2 cursor-pointer ml-auto"
                                 >
                                     <Ellipsis className="h-4 w-4" />
                                 </Button>

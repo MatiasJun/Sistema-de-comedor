@@ -180,7 +180,7 @@ export default function Combos() {
                                 </TableCell>
 
                                 {/* acciones */}
-                                <TableCell className="text-right relative">
+                                <TableCell className="relative">
                                     <Button
                                         variant="ghost"
                                         size="sm"
