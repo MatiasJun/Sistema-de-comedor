@@ -24,18 +24,16 @@ public class OrderSecurity {
         }
 
         OrderDTO order = orderOpt.get();
-        User principal = (User) authentication.getPrincipal();
-        Long currentUserId = principal.getId();
+        JwtUserDetails userDetails = (JwtUserDetails) authentication.getPrincipal();
+
+        Optional<User> userOpt = userRepository.findByMail(userDetails.username());
+        if (userOpt.isEmpty()) {
+            return false;
+        }
+
+        Long currentUserId = userOpt.get().getId();
 
         return order.userId() == currentUserId;
     }
 
 }
-
-
-
-
-
-
-
-

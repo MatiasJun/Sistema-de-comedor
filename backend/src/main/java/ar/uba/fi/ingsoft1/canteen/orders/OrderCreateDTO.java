@@ -12,54 +12,45 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public record OrderCreateDTO(
-        @NotNull Set<ProductQuantityDTO> products,
-        Set<ComboQuantityDTO> combos,   // ✅ ahora objetos con comboId + quantity
-        Set<OfferQuantityDTO> offers    // ✅ ahora objetos con offerId + quantity
-) {
+                @NotNull Set<ProductQuantityDTO> products,
+                Set<ComboQuantityDTO> combos) {
 
-    public Order asOrder(
-            Long userId,
-            Function<Long, Product> productFinder,
-            Function<Long, Combo> comboFinder,
-            Function<Long, Offer> offerFinder,
-            LocalDateTime dateTime
-    ) {
-        Order order = new Order(userId, dateTime);
+        public Order asOrder(
+                        Long userId,
+                        Function<Long, Product> productFinder,
+                        Function<Long, Combo> comboFinder,
+                        List<Offer> availableOffers,
+                        LocalDateTime dateTime) {
+                Order order = new Order(userId, dateTime);
 
-        // 🧾 Productos
-        List<OrderItem> items = products.stream()
-                .map(pq -> new OrderItem(
-                        order,
-                        productFinder.apply(pq.productId()),
-                        pq.quantity()
-                ))
-                .collect(Collectors.toList());
-        order.setItems(items);
+                // 🧾 Productos
+                List<OrderItem> items = products.stream()
+                                .map(pq -> new OrderItem(
+                                                order,
+                                                productFinder.apply(pq.productId()),
+                                                pq.quantity()))
+                                .collect(Collectors.toList());
+                order.setItems(items);
 
-        // 🧃 Combos
-        if (combos != null) {
-            var comboItems = combos.stream()
-                    .map(cq -> new OrderComboItem(
-                            order,
-                            comboFinder.apply(cq.comboId()),
-                            cq.quantity()
-                    ))
-                    .collect(Collectors.toList());
-            order.setComboItems(comboItems);
+                // 🧃 Combos
+                if (combos != null) {
+                        var comboItems = combos.stream()
+                                        .map(cq -> new OrderComboItem(
+                                                        order,
+                                                        comboFinder.apply(cq.comboId()),
+                                                        cq.quantity()))
+                                        .collect(Collectors.toList());
+                        order.setComboItems(comboItems);
+                }
+
+                var offerItems = availableOffers.stream()
+                                .filter(offer -> offer.doesApplyToOrder(order))
+                                .map(offer -> new OrderOfferItem(
+                                                order,
+                                                offer))
+                                .collect(Collectors.toList());
+                order.setOfferItems(offerItems);
+
+                return order;
         }
-
-        // 🎁 Ofertas
-        if (offers != null) {
-            var offerItems = offers.stream()
-                    .map(oq -> new OrderOfferItem(
-                            order,
-                            offerFinder.apply(oq.offerId()),
-                            oq.quantity()
-                    ))
-                    .collect(Collectors.toList());
-            order.setOfferItems(offerItems);
-        }
-
-        return order;
-    }
 }

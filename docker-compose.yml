@@ -16,7 +16,6 @@ services:
       POSTGRES_PASSWORD: "${DB_APP_PASSWORD}"
     volumes:
       - "${VOLUME_DIR}/data:/var/lib/postgresql/data"
-      - ./backend/src/main/resources/db-init:/docker-entrypoint-initdb.d
     ports:
       - "${DB_PORT}:5432"
     healthcheck:
