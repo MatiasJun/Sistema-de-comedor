@@ -22,6 +22,7 @@ import {
     type CreateProductType,
 } from "@/models/product";
 import { menuService } from "@/services/product";
+import {useUiStore} from "@/store/uiStore.ts";
 
 interface Props {
     children?: React.ReactNode;
@@ -38,6 +39,7 @@ export default function CreateProduct({
                                       }: Props) {
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
+    const { startLoading, stopLoading } = useUiStore();
 
     const {
         control,
@@ -61,9 +63,11 @@ export default function CreateProduct({
     };
 
     const onSubmit = async (data: CreateProductType) => {
+        startLoading();
         const created = await menuService.createProduct(data);
         if (!created) {
             toast.error("Error al crear el producto");
+            stopLoading();
             return;
         }
 
@@ -78,6 +82,7 @@ export default function CreateProduct({
         reset();
         closeSheet();
         onCreated?.();
+        stopLoading();
     };
 
     return (

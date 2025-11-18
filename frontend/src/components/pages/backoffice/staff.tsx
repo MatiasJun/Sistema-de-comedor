@@ -1,6 +1,7 @@
 import { Plus, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { userService } from "@/services/user";
+import {useUiStore} from "@/store/uiStore.ts";
 
 type StaffMember = {
     id: string;
@@ -21,6 +22,8 @@ export function Staff() {
         email: ""
     });
     const [formError, setFormError] = useState<string | null>(null);
+    const { startLoading, stopLoading } = useUiStore();
+
 
     const loadStaff = async () => {
         setLoading(true);
@@ -108,6 +111,7 @@ export function Staff() {
                     </header>
 
                     <form onSubmit={async (e) => {
+                        startLoading();
                         e.preventDefault();
                         setFormError(null);
 
@@ -116,9 +120,11 @@ export function Staff() {
                             setIsPanelOpen(false);
                             loadStaff(); // Refresh the staff list
                             setFormData({ name: "", surname: "", email: "" }); // Reset form
+                            stopLoading();
                         } catch (err: any) {
                             setFormError(err.message || "Error al crear la cuenta");
                             console.error(err);
+                            stopLoading();
                         }
                     }} className="flex-1 p-6 space-y-6 overflow-y-auto">
                         {formError && (

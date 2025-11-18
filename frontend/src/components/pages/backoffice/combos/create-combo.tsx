@@ -22,6 +22,7 @@ import {
     CreateCombo as CreateComboSchema,
 } from "@/models/combo";
 import ProductField from "@/components/molecules/product-field";
+import {useUiStore} from "@/store/uiStore.ts";
 
 interface Props {
     children?: React.ReactNode;
@@ -38,6 +39,7 @@ export default function CreateCombo({
                                     }: Props) {
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
+    const { startLoading, stopLoading } = useUiStore();
 
     const {
         control,
@@ -61,9 +63,11 @@ export default function CreateCombo({
     };
 
     const onSubmit = async (data: CreateComboType) => {
+        startLoading();
         const created = await comboService.createCombo(data);
         if (!created) {
             toast.error("Error al crear el combo");
+            stopLoading();
             return;
         }
 
@@ -78,6 +82,7 @@ export default function CreateCombo({
         reset();
         closeSheet();
         onCreated();
+        stopLoading();
     };
 
     return (
