@@ -1,7 +1,6 @@
 package ar.uba.fi.ingsoft1.canteen.orders;
 
 import ar.uba.fi.ingsoft1.canteen.combos.ComboDTO;
-import ar.uba.fi.ingsoft1.canteen.offers.OfferDTO;
 
 import java.util.List;
 
@@ -14,7 +13,9 @@ public record OrderDTO(
                 String status,
                 List<OrderItemDTO> items,
                 List<ComboDTO> combos,
-                List<OfferDTO> offers) {
+                List<OrderOfferDTO> offers,
+                Double subtotal,
+                Double total) {
         public OrderDTO(Order order) {
                 this(
                                 order.getId(),
@@ -30,7 +31,11 @@ public record OrderDTO(
                                                 .map(ComboDTO::new)
                                                 .toList(),
                                 order.getOffers().stream()
-                                                .map(OfferDTO::new)
-                                                .toList());
+                                                .map(offer -> OrderOfferDTO.fromOfferWithDiscount(
+                                                                offer,
+                                                                offer.calculateDiscount(order)))
+                                                .toList(),
+                                order.getSubtotal(),
+                                order.getTotalAmount());
         }
 }

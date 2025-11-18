@@ -30,21 +30,26 @@ public class OrderService {
     private final ComboRepository comboRepository;
     private final OfferRepository offerRepository;
 
+    public OrderDTO previewOrder(OrderCreateDTO data) {
+        Long userId = getAuthenticatedUserId();
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new InsufficientStockException("Usuario no encontrado: " + userId));
+
+        Order order = buildOrderFromDTO(data, userId, user);
+
+        // Set temporary ID for DTO serialization (0 indicates preview/not saved)
+        order.setId(0L);
+
+        // Return DTO without persisting
+        return new OrderDTO(order);
+    }
+
     public OrderDTO createOrder(OrderCreateDTO data) {
         Long userId = getAuthenticatedUserId();
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new InsufficientStockException("Usuario no encontrado: " + userId));
 
-        List<Offer> availableOffers = offerRepository.findByAvailableTrue();
-        Order order = data.asOrder(
-                userId,
-                productId -> productRepository.findById(productId)
-                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId)),
-                comboId -> comboRepository.findById(comboId)
-                        .orElseThrow(() -> new IllegalArgumentException("Combo no encontrado: " + comboId)),
-                availableOffers,
-                LocalDateTime.now());
-        order.setUser(user);
+        Order order = buildOrderFromDTO(data, userId, user);
 
         // Descontar stock de productos individuales
         order.getItems().forEach(item -> {
@@ -68,6 +73,20 @@ public class OrderService {
 
         Order saved = orderRepository.save(order);
         return new OrderDTO(saved);
+    }
+
+    private Order buildOrderFromDTO(OrderCreateDTO data, Long userId, User user) {
+        List<Offer> availableOffers = offerRepository.findByAvailableTrue();
+        Order order = data.asOrder(
+                userId,
+                productId -> productRepository.findById(productId)
+                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId)),
+                comboId -> comboRepository.findById(comboId)
+                        .orElseThrow(() -> new IllegalArgumentException("Combo no encontrado: " + comboId)),
+                availableOffers,
+                LocalDateTime.now());
+        order.setUser(user);
+        return order;
     }
 
     public List<OrderDTO> getActiveOrders(Optional<OrderStatus> status) {
