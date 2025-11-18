@@ -9,6 +9,11 @@ import org.springframework.transaction.annotation.Transactional;
 import ar.uba.fi.ingsoft1.canteen.offers.conditions.OfferCondition;
 import ar.uba.fi.ingsoft1.canteen.offers.benefits.OfferBenefit;
 import ar.uba.fi.ingsoft1.canteen.offers.benefits.PercentageDiscountOfferBenefit;
+import ar.uba.fi.ingsoft1.canteen.offers.benefits.FixedAmountOfferBenefit;
+import ar.uba.fi.ingsoft1.canteen.offers.benefits.FreeItemOfferBenefit;
+import ar.uba.fi.ingsoft1.canteen.offers.conditions.HasItemOfferCondition;
+import ar.uba.fi.ingsoft1.canteen.offers.conditions.MinAmountOfferCondition;
+import ar.uba.fi.ingsoft1.canteen.offers.conditions.WeekdayOfferCondition;
 
 
 import lombok.RequiredArgsConstructor;
@@ -37,11 +42,9 @@ public class OfferService {
 
         Offer offer = dto.asOffer();
 
-        // Validar que tenga al menos 1 condición y 1 beneficio
         validateNonEmpty(offer.getConditions(), offer.getBenefits());
-
-        // Validar porcentajes de descuento (nuevo)
-        validatePercentageDiscounts(offer.getBenefits());
+        validateBenefits(offer.getBenefits());
+        validateConditions(offer.getConditions());
 
         return new OfferDTO(offerRepository.save(offer));
     }
@@ -73,21 +76,77 @@ public class OfferService {
         }
     }
 
-    private void validatePercentageDiscounts(List<OfferBenefit> benefits) {
+    private void validateBenefits(List<OfferBenefit> benefits) {
         for (OfferBenefit benefit : benefits) {
-            if (benefit instanceof PercentageDiscountOfferBenefit discount) {
 
-                Integer pct = discount.getPercentage();
-
+            if (benefit instanceof PercentageDiscountOfferBenefit pctBenefit) {
+                Integer pct = pctBenefit.getPercentage();
                 if (pct == null) {
                     throw new IllegalArgumentException("El porcentaje de descuento no puede ser null.");
                 }
-
                 if (pct <= 0 || pct > 100) {
                     throw new IllegalArgumentException("El porcentaje de descuento debe ser mayor a 0 y menor o igual a 100.");
                 }
             }
+
+            if (benefit instanceof FixedAmountOfferBenefit fixed) {
+                Float amount = fixed.getAmount();
+                if (amount == null) {
+                    throw new IllegalArgumentException("El descuento fijo no puede ser null.");
+                }
+                if (amount <= 0) {
+                    throw new IllegalArgumentException("El descuento fijo debe ser mayor a 0.");
+                }
+            }
+
+            if (benefit instanceof FreeItemOfferBenefit freeItem) {
+                Integer qty = freeItem.getQuantity();
+                if (qty == null) {
+                    throw new IllegalArgumentException("La cantidad de items gratis no puede ser null.");
+                }
+                if (qty <= 0) {
+                    throw new IllegalArgumentException("La cantidad de items gratis debe ser mayor a 0.");
+                }
+            }
+
         }
     }
+
+    private void validateConditions(List<OfferCondition> conditions) {
+        for (OfferCondition condition : conditions) {
+
+            if (condition instanceof HasItemOfferCondition hasItem) {
+                Integer minQty = hasItem.getMinQuantity();
+                if (minQty == null) {
+                    throw new IllegalArgumentException("La condición de cantidad mínima no puede ser null.");
+                }
+                if (minQty <= 0) {
+                    throw new IllegalArgumentException("La condición de cantidad mínima debe ser mayor a 0.");
+                }
+            }
+
+            if (condition instanceof MinAmountOfferCondition minAmountCond) {
+                Double minAmount = minAmountCond.getMinAmount();
+                if (minAmount == null) {
+                    throw new IllegalArgumentException("La condición de monto mínimo no puede ser null.");
+                }
+                if (minAmount <= 0) {
+                    throw new IllegalArgumentException("La condición de monto mínimo debe ser mayor a 0.");
+                }
+            }
+
+            if (condition instanceof WeekdayOfferCondition weekdayCond) {
+                var weekdays = weekdayCond.getWeekdays();
+                if (weekdays == null) {
+                    throw new IllegalArgumentException("La condición de días de la semana no puede ser null.");
+                }
+                if (weekdays.isEmpty()) {
+                    throw new IllegalArgumentException("La condición de días de la semana debe tener al menos un día.");
+                }
+            }
+        }
+    }
+
+
 
 }
