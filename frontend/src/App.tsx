@@ -5,7 +5,7 @@ import { PublicRouter } from "./routes/public";
 import { StudentRouter } from "./routes/student";
 import { useSessionStore } from "./store/session";
 import { BackOfficeRouter } from "./routes/backoffice";
-
+import { GlobalLoader } from './components/molecules/global-loader';
 export function App() {
   const session = useSessionStore((store) => store.session);
 
@@ -25,6 +25,7 @@ export function App() {
     <QueryClientProvider client={appQueryClient}>
       <Toaster />
       {router}
+        <GlobalLoader />
     </QueryClientProvider>
   );
 }

@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 import { ShoppingCart, Check } from "lucide-react";
 import { useOrderStore } from "@/store/order";
 import { orderService } from "@/services/order";
+import {useUiStore} from "@/store/uiStore.ts";
 
 export default function Checkout() {
     const {createOrder} = useOrderStore();
@@ -16,6 +17,7 @@ export default function Checkout() {
     getTotalItems,
     clearCart 
   } = useCartStore();
+  const { startLoading, stopLoading } = useUiStore();
 
   const allItems = [
     ...products.map(item => ({ ...item, type: 'product' as const })),
@@ -33,11 +35,14 @@ export default function Checkout() {
     const parsedCombos = combos.map((p) => ({quantity: p.quantity, comboId: p.id}))
     const parsedOffers = offers.map((p) => ({quantity: p.quantity, offerId: p.id}))
     const response =  await orderService.createOrder({products: parsedProducts, combos: parsedCombos,offers: parsedOffers})
+        startLoading();
         if (!response) {
-        return;
-    }
+            stopLoading();
+            return;
+        }
     createOrder(response.id);
     clearCart();
+    stopLoading();
     navigate('/status');
   };
 
@@ -119,7 +124,7 @@ export default function Checkout() {
               <Button 
                 variant="outline" 
                 onClick={() => navigate('/')}
-                className="w-full mt-3"
+                className="w-full mt-3 cursor-pointer"
               >
                 Continuar comprando
               </Button>
