@@ -8,8 +8,13 @@ import {
     GetOrderByIdResponse,
     StudentOrderHistory
 } from "@/models/order";
+import type { OrderPreview } from "@/types/order-preview";
 
 export const orderService = {
+
+    previewOrder: (order: CreateOrder) =>
+        apiRequest<OrderPreview>(api.post("/orders/preview", order)),
+
     createOrder: (order: CreateOrder) =>
         apiRequest<CreateOrderResponse>(api.post("/orders", order)),
 

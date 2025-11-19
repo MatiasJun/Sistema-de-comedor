@@ -3,15 +3,18 @@ import { ReactElement, useState } from "react";
 import Products from "@/components/pages/student/menu/products/products";
 import Combos from "@/components/pages/student/menu/combos/combos";
 import Cart from "@/components/molecules/cart";
+import Offers from "@/components/pages/student/menu/offers/offers.tsx";
 
 enum MenuDisplay {
   products,
   combos,
+  offers
 }
 
 const MENU_DISPLAYS: Record<MenuDisplay, ReactElement> = {
   [MenuDisplay.combos]: <Combos />,
   [MenuDisplay.products]: <Products />,
+  [MenuDisplay.offers]: <Offers />
 };
 
 export default function Menu() {
@@ -32,6 +35,16 @@ export default function Menu() {
             onClick={() => setMenuDisplay(MenuDisplay.combos)}
           >
             Combos
+          </p>
+          <p
+            className={`cursor-pointer border-b-2 pb-2 text-sm ${
+              menuDisplay === MenuDisplay.offers
+              ? "border-primary font-bold text-primary"
+              : "border-transparent font-medium text-background-dark/60 hover:text-primary dark:text-background-light/60 dark:hover:text-primary"
+            }`}
+            onClick={() => setMenuDisplay(MenuDisplay.offers)}
+            >
+            Ofertas
           </p>
         </div>
       </div>

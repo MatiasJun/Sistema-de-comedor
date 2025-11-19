@@ -1,119 +1,168 @@
-/*package ar.uba.fi.ingsoft1.product_example.products;
+package ar.uba.fi.ingsoft1.canteen.products;
 
-import ar.uba.fi.ingsoft1.product_example.config.security.JwtService;
-import ar.uba.fi.ingsoft1.product_example.config.security.SecurityConfig;
+import ar.uba.fi.ingsoft1.canteen.config.security.JwtService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.context.annotation.Import;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import java.util.Optional;
-
-import static org.mockito.Mockito.when;
-
-@WebMvcTest(controllers = ProductRestController.class)
-@Import({SecurityConfig.class, JwtService.class})
+@WebMvcTest(ProductRestController.class)
 class ProductRestControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
+        @Autowired
+        private MockMvc mockMvc;
 
-    @MockitoBean
-    private ProductService productService;
+        @Autowired
+        private ObjectMapper objectMapper;
 
-    @Test
-    @WithMockUser
-    void getExistingProductById() throws Exception {
-        final long id = 1;
-        final String name = "Name";
-        final String description = "Description";
+        @MockBean
+        private ProductService productService;
 
-        var dto = new ProductDTO(id, name, description);
-        when(productService.getProductById(id)).thenReturn(Optional.of(dto));
+        @MockBean
+        private JwtService jwtService;
 
-        var request = get("/products/" + id)
-                .contentType(MediaType.APPLICATION_JSON);
-        mockMvc.perform(request).andExpectAll(
-                status().isOk(),
-                jsonPath("$.id").value(id),
-                jsonPath("$.name").value(name),
-                jsonPath("$.description").value(description)
-        );
-    }
+        @Test
+        void getProducts_asAdmin_shouldReturnAllProducts() throws Exception {
+                ProductDTO product = new ProductDTO(1L, "Pizza", "Delicious pizza", "Food", 500.0f, 100, true);
 
-    @Test
-    @WithMockUser
-    void getAbsentProductById() throws Exception {
-        final long id = 1;
+                when(productService.getAllProducts()).thenReturn(List.of(product));
 
-        when(productService.getProductById(id)).thenReturn(Optional.empty());
+                mockMvc.perform(get("/products")
+                                .with(SecurityMockMvcRequestPostProcessors.user("admin")
+                                                .authorities(new SimpleGrantedAuthority("ADMIN"))))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$[0].id").value(1))
+                                .andExpect(jsonPath("$[0].name").value("Pizza"));
+        }
 
-        var request = get("/products/" + id)
-                .contentType(MediaType.APPLICATION_JSON);
-        mockMvc.perform(request).andExpectAll(
-                status().isNotFound()
-        );
-    }
+        @Test
+        void getProducts_asUser_shouldReturnAvailableProducts() throws Exception {
+                ProductDTO product = new ProductDTO(1L, "Pizza", "Delicious pizza", "Food", 500.0f, 100, true);
 
-    @Test
-    @WithMockUser(roles = {"ADMIN"})
-    void createProductSuccessfully() throws Exception {
-        var newProduct = new ProductCreateDTO("Name", "Description", 1);
-        var resultProduct = new ProductDTO(1L, "Name", "Description");
-        when(productService.createProduct(newProduct)).thenReturn(resultProduct);
+                when(productService.getProducts()).thenReturn(List.of(product));
 
-        var request = post("/products")
-                .content("{\"name\":\"Name\",\"description\":\"Description\",\"brandId\":1}")
-                .contentType(MediaType.APPLICATION_JSON);
-        mockMvc.perform(request).andExpectAll(
-                status().isCreated(),
-                jsonPath("$.id").value(resultProduct.id()),
-                jsonPath("$.name").value(resultProduct.name()),
-                jsonPath("$.description").value(resultProduct.description())
-        );
-    }
+                mockMvc.perform(get("/products")
+                                .with(SecurityMockMvcRequestPostProcessors.user("user")
+                                                .authorities(new SimpleGrantedAuthority("USER"))))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$[0].id").value(1));
+        }
 
-    @Test
-    @WithMockUser
-    void createProductWithRegularUser() throws Exception {
-        var newProduct = new ProductCreateDTO("Name", "Description", 1);
-        var resultProduct = new ProductDTO(1L, "Name", "Description");
-        when(productService.createProduct(newProduct)).thenReturn(resultProduct);
+        @Test
+        void getProductById_whenExists_shouldReturnProduct() throws Exception {
+                ProductDTO product = new ProductDTO(1L, "Pizza", "Delicious pizza", "Food", 500.0f, 100, true);
 
-        var request = post("/products")
-                .content("{\"name\":\"Name\",\"description\":\"Description\",\"brandId\":1}")
-                .contentType(MediaType.APPLICATION_JSON);
-        mockMvc.perform(request).andExpectAll(
-                status().isForbidden()
-        );
-    }
+                when(productService.getProductById(1L)).thenReturn(Optional.of(product));
 
-    @Test
-    @WithMockUser(roles = {"ADMIN"})
-    void createProductWithMalformedJson() throws Exception {
-        var request = post("/products")
-                .content("{")
-                .contentType(MediaType.APPLICATION_JSON);
-        mockMvc.perform(request).andExpectAll(
-                status().isBadRequest()
-        );
-    }
+                mockMvc.perform(get("/products/1")
+                                .with(SecurityMockMvcRequestPostProcessors.user("user")))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.id").value(1))
+                                .andExpect(jsonPath("$.name").value("Pizza"));
+        }
 
-    @Test
-    @WithMockUser(roles = {"ADMIN"})
-    void createProductWithBadJson() throws Exception {
-        var request = post("/products")
-                .content("{\"error\":1}")
-                .contentType(MediaType.APPLICATION_JSON);
-        mockMvc.perform(request).andExpectAll(
-                status().isBadRequest()
-        );
-    }
-}*/
+        @Test
+        void getProductById_whenNotExists_shouldReturn404() throws Exception {
+                when(productService.getProductById(999L)).thenReturn(Optional.empty());
+
+                mockMvc.perform(get("/products/999")
+                                .with(SecurityMockMvcRequestPostProcessors.user("user")))
+                                .andExpect(status().isNotFound());
+        }
+
+        @Test
+        void createProduct_shouldReturnCreatedProduct() throws Exception {
+                ProductCreateDTO createDTO = new ProductCreateDTO("Pizza", "Delicious pizza", "Food",
+                                500.0f, Set.of(new IngredientQuantityDTO(1L, 2)), null, true);
+                ProductDTO createdProduct = new ProductDTO(1L, "Pizza", "Delicious pizza", "Food", 500.0f, 100, true);
+
+                when(productService.createProduct(any(ProductCreateDTO.class))).thenReturn(createdProduct);
+
+                mockMvc.perform(post("/products")
+                                .with(SecurityMockMvcRequestPostProcessors.csrf())
+                                .with(SecurityMockMvcRequestPostProcessors.user("admin")
+                                                .authorities(new SimpleGrantedAuthority("ADMIN")))
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(createDTO)))
+                                .andExpect(status().isCreated())
+                                .andExpect(jsonPath("$.id").value(1))
+                                .andExpect(jsonPath("$.name").value("Pizza"));
+        }
+
+        @Test
+        void updateProduct_whenExists_shouldReturnUpdatedProduct() throws Exception {
+                ProductUpdateDTO updateDTO = new ProductUpdateDTO(Optional.of(600.0f));
+                ProductDTO updatedProduct = new ProductDTO(1L, "Pizza", "Delicious pizza", "Food", 600.0f, 100, true);
+
+                when(productService.updateProduct(eq(1L), any(ProductUpdateDTO.class)))
+                                .thenReturn(Optional.of(updatedProduct));
+
+                mockMvc.perform(patch("/products/1")
+                                .with(SecurityMockMvcRequestPostProcessors.csrf())
+                                .with(SecurityMockMvcRequestPostProcessors.user("admin")
+                                                .authorities(new SimpleGrantedAuthority("ADMIN")))
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(updateDTO)))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.price").value(600.0));
+        }
+
+        @Test
+        void updateProduct_whenNotExists_shouldReturnEmptyOptional() throws Exception {
+                ProductUpdateDTO updateDTO = new ProductUpdateDTO(Optional.of(600.0f));
+
+                when(productService.updateProduct(eq(999L), any(ProductUpdateDTO.class)))
+                                .thenReturn(Optional.empty());
+
+                mockMvc.perform(patch("/products/999")
+                                .with(SecurityMockMvcRequestPostProcessors.csrf())
+                                .with(SecurityMockMvcRequestPostProcessors.user("admin")
+                                                .authorities(new SimpleGrantedAuthority("ADMIN")))
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(updateDTO)))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$").doesNotExist());
+        }
+
+        @Test
+        void updateProductStatus_whenExists_shouldReturnUpdatedProduct() throws Exception {
+                ProductDTO updatedProduct = new ProductDTO(1L, "Pizza", "Delicious pizza", "Food", 500.0f, 100, false);
+
+                when(productService.setStatus(1L, Status.DESHABILITADO)).thenReturn(Optional.of(updatedProduct));
+
+                mockMvc.perform(patch("/products/1/status")
+                                .with(SecurityMockMvcRequestPostProcessors.csrf())
+                                .with(SecurityMockMvcRequestPostProcessors.user("admin")
+                                                .authorities(new SimpleGrantedAuthority("ADMIN")))
+                                .param("status", "DESHABILITADO"))
+                                .andExpect(status().isOk())
+                                .andExpect(jsonPath("$.available").value(false));
+        }
+
+        @Test
+        void updateProductStatus_whenNotExists_shouldReturn404() throws Exception {
+                when(productService.setStatus(999L, Status.DESHABILITADO)).thenReturn(Optional.empty());
+
+                mockMvc.perform(patch("/products/999/status")
+                                .with(SecurityMockMvcRequestPostProcessors.csrf())
+                                .with(SecurityMockMvcRequestPostProcessors.user("admin")
+                                                .authorities(new SimpleGrantedAuthority("ADMIN")))
+                                .param("status", "DESHABILITADO"))
+                                .andExpect(status().isNotFound());
+        }
+}

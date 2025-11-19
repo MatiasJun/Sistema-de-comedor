@@ -32,17 +32,9 @@ export type OrderDTO = {
     total: number;
 };
 
-
-
-type Offer = {
-    offerId: number,
-    quantity: number
-}
-
 export type CreateOrder = {
     products: Product[],
-    combos: Combo[],
-    offers: Offer[]
+    combos: Combo[]
 }
 
 export type CreateOrderResponse = {

@@ -59,6 +59,14 @@ public class OfferRestController {
     }
 
     @PreAuthorize("hasAuthority('ADMIN')")
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Delete offer")
+    public ResponseEntity<Void> deleteOffer (@PathVariable Long id ) {
+        offersService.deleteOffer(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @PreAuthorize("hasAuthority('ADMIN')")
     @PatchMapping("/{id}/enabled")
     @Operation(summary = "Turns enable-disable offer")
     public ResponseEntity<OfferDTO> toggleOffer(@PathVariable Long id, @RequestParam boolean enabled) {

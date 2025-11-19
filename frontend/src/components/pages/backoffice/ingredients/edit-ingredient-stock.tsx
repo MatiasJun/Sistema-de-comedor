@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { type EditIngredientStock as EditIngredientStockType, Ingredient } from "@/models/ingredient";
 import { ingredientService } from "@/services/ingredient";
+import {useUiStore} from "@/store/uiStore.ts";
 
 interface Props {
   children?: React.ReactNode;
@@ -18,18 +19,25 @@ interface Props {
 }
 
 export default function EditIngredientStock({ children, isOpen, closeSheet, onEdited, ingredient }: Props) {
-  const { control, handleSubmit, watch, reset } = useForm<EditIngredientStockType>();
+  const { control, handleSubmit, watch, reset } = useForm<EditIngredientStockType>()
+  const { startLoading, stopLoading } = useUiStore();
 
-  useEffect(() => {
+
+    useEffect(() => {
     reset({ stock: ingredient?.stock });
   }, [ingredient, reset]);
 
   const { stock } = watch();
   const onSubmit = async () => {
+    startLoading();
     const res = await ingredientService.editIngredientStock(ingredient!.id, stock);
-    if (!res) return;
+    if (!res) {
+        stopLoading();
+        return;
+    }
     toast.success("Actualizado stock de ingredientes!");
     onEdited?.();
+    stopLoading();
     closeSheet();
   };
   return (
