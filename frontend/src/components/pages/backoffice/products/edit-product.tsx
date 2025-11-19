@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { EditProduct as EditProductType, Product } from "@/models/product";
 import { menuService } from "@/services/product";
+import {useUiStore} from "@/store/uiStore.ts";
 
 interface Props {
   children?: React.ReactNode;
@@ -26,16 +27,24 @@ export default function EditProduct({ children, isOpen, closeSheet, onEditProduc
     register,
   } = useForm<EditProductType>();
 
-  useEffect(() => {
+  const { startLoading, stopLoading } = useUiStore();
+
+
+    useEffect(() => {
     reset(product);
   }, [product, reset]);
 
   const formValues = watch();
   const onSubmit = async () => {
+    startLoading();
     const res = await menuService.editProduct(product!.id, formValues);
-    if (!res) return;
-    toast.success("Actualizado stock de productos!");
-    onEditProduct()
+    if (!res) {
+        stopLoading();
+        return;
+    }
+    toast.success("Actualizado precio de productos!");
+    onEditProduct();
+    stopLoading();
     closeSheet();
   };
   return (

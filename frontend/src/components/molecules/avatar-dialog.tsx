@@ -11,6 +11,7 @@ import { userService } from "@/services/user";
 import { useSessionStore } from "@/store/session";
 import toast from "react-hot-toast";
 import defaultAvatar from "@/assets/images/avatar.png";
+import {useUiStore} from "@/store/uiStore.ts";
 
 interface AvatarDialogProps {
     open: boolean;
@@ -23,7 +24,10 @@ export function AvatarDialog({ open, onOpenChange, onAvatarUpdated }: AvatarDial
     const [isLoading, setIsLoading] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
 
+    const { startLoading, stopLoading } = useUiStore();
+
     const handleUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+        startLoading();
         const file = event.target.files?.[0];
         if (!file || !session) return;
 
@@ -43,8 +47,8 @@ export function AvatarDialog({ open, onOpenChange, onAvatarUpdated }: AvatarDial
 
         try {
             setIsLoading(true);
-            await userService.updateAvatar(session.id, formData);
-            toast.success("Avatar actualizado correctamente ✅");
+            const updated = await userService.updateAvatar(session.id, formData);
+            if (updated) toast.success("Avatar actualizado correctamente ✅");
 
             // Agregar cache-buster para refrescar avatar
             onAvatarUpdated(`${userService.getAvatar(session.id)}?t=${Date.now()}`);
@@ -54,6 +58,7 @@ export function AvatarDialog({ open, onOpenChange, onAvatarUpdated }: AvatarDial
             console.error(error);
         } finally {
             setIsLoading(false);
+            stopLoading();
         }
     };
 
@@ -61,9 +66,10 @@ export function AvatarDialog({ open, onOpenChange, onAvatarUpdated }: AvatarDial
         if (!session) return;
 
         try {
+            startLoading();
             setIsDeleting(true);
-            await userService.deleteAvatar(session.id);
-            toast.success("Avatar eliminado correctamente 🗑️");
+            const deleted = await userService.deleteAvatar(session.id);
+            if (deleted) toast.success("Avatar eliminado correctamente 🗑️");
             onAvatarUpdated(defaultAvatar);
             onOpenChange(false);
         } catch (error) {
@@ -71,6 +77,7 @@ export function AvatarDialog({ open, onOpenChange, onAvatarUpdated }: AvatarDial
             console.error(error);
         } finally {
             setIsDeleting(false);
+            stopLoading();
         }
     };
 
