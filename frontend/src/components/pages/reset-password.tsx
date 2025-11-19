@@ -10,12 +10,15 @@ import { Input } from "../ui/input";
 import { Label } from "@radix-ui/react-label";
 import { userService } from "@/services/user";
 import {ResetPasswordSchema, ResetPasswordType} from "@/models/reset-password.ts";
+import {useUiStore} from "@/store/uiStore.ts";
 
 
 export default function ResetPassword() {
     const [searchParams] = useSearchParams();
     const token = searchParams.get("token");
     const navigate = useNavigate();
+    const { startLoading, stopLoading } = useUiStore();
+
 
     const {
         register,
@@ -26,18 +29,24 @@ export default function ResetPassword() {
     });
 
     const onSubmit = async (data: ResetPasswordType) => {
+        startLoading();
+
         if (!token) {
             toast.error("El enlace de restablecimiento no es válido.");
+            stopLoading();
             return;
         }
 
         try {
             await userService.resetPassword(token, data.password);
+            startLoading();
             toast.success("Contraseña cambiada correctamente");
+            stopLoading();
             navigate("/login");
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (err) {
             toast.error("El enlace de restablecimiento no es válido.");
+            stopLoading();
             return;
         }
     };

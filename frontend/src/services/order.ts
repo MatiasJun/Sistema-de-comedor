@@ -1,7 +1,13 @@
 import { apiRequest } from "@/lib/utils";
 import { api } from "./api";
 import { BackofficeOrder } from "@/models/backoffice-order";
-import { CreateOrder, CreateOrderResponse, GetOrderByIdResponse } from "@/models/order";
+import { OrderDTO } from "@/models/order";
+import {
+    CreateOrder,
+    CreateOrderResponse,
+    GetOrderByIdResponse,
+    StudentOrderHistory
+} from "@/models/order";
 
 export const orderService = {
     createOrder: (order: CreateOrder) =>
@@ -20,5 +26,11 @@ export const orderService = {
 
     cancelOrder: async (orderId: number) =>
         apiRequest<void>(api.delete(`/orders/${orderId}/cancel`)),
+
+    getStudentOrderHistory: () =>
+        apiRequest<StudentOrderHistory[]>(api.get("/orders/history")),
+
+    getActiveUserOrders: (userId: number) =>
+        apiRequest<OrderDTO[]>(api.get(`/users/${userId}/orders/active`)),
 
 };

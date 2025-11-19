@@ -1,5 +1,7 @@
 import productImg from "@/assets/images/generic_food.webp";
 import { Button } from "@/components/ui/button";
+import { menuService } from "@/services/product";
+import {comboService} from "@/services/combo.ts";
 
 interface ProductUI {
     id: number;
@@ -12,9 +14,14 @@ interface ProductUI {
 interface Props {
     product: ProductUI;
     onClick: () => void;
+    type?: "product" | "combo";
 }
 
-export default function ProductCard({ product, onClick }: Props) {
+export default function ProductCard({ product, onClick, type = "product" }: Props) {
+    const imageUrl =
+        type === "combo"
+            ? comboService.getImage(product.id)
+            : menuService.getImage(product.id);
     const isAvailable = product.stock > 0;
 
     return (
@@ -23,7 +30,7 @@ export default function ProductCard({ product, onClick }: Props) {
                 <img
                     alt={product.description}
                     className={`h-full w-full object-cover ${!isAvailable ? "opacity-50" : ""}`}
-                    src={productImg}
+                    src={imageUrl || productImg}
                 />
 
                 {!isAvailable && (

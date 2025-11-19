@@ -14,4 +14,18 @@ export const comboService = {
 
     toggleCombo: (id: number, enabled: boolean) =>
         apiRequest<null>(api.patch(`/combos/${id}/enabled?enabled=${enabled}`)),
+
+    getImage: (id: number) => {
+        return `${api.defaults.baseURL}/combos/${id}/image`;
+    },
+
+    updateImage: (id: number, formData: FormData) =>
+        apiRequest<void>(
+            api.put(`/combos/${id}/image`, formData, {
+                headers: { "Content-Type": "multipart/form-data" },
+            })
+        ),
+
+    deleteImage: (id: number) =>
+        apiRequest<void>(api.delete(`/combos/${id}/image`)),
 };

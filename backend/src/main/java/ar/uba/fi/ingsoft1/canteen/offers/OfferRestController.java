@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
 @RequestMapping("/offers")
 @Validated
 @RequiredArgsConstructor
@@ -20,13 +19,16 @@ import java.util.List;
 @RestController
 public class OfferRestController {
 
-
     private final OfferService offersService;
 
     @GetMapping
-    @Operation(summary = "Obtain all available offers")
-    public ResponseEntity<List<OfferDTO>> getOffers() {
-        return ResponseEntity.ok(offersService.getOffers());
+    @Operation(summary = "Obtain offers")
+    public ResponseEntity<List<OfferDTO>> getOffers(
+            @RequestParam(name = "only_available", required = false) Boolean onlyAvailable) {
+        if (Boolean.TRUE.equals(onlyAvailable)) {
+            return ResponseEntity.ok(offersService.getAvailableOffers().stream().map(OfferDTO::new).toList());
+        }
+        return ResponseEntity.ok(offersService.getOffers().stream().map(OfferDTO::new).toList());
     }
 
     @GetMapping("/{id}")
@@ -50,8 +52,7 @@ public class OfferRestController {
     @Operation(summary = "Update offer")
     public ResponseEntity<OfferDTO> updateOffer(
             @PathVariable Long id,
-            @Valid @RequestBody OfferUpdateDTO data
-    ) {
+            @Valid @RequestBody OfferUpdateDTO data) {
         return offersService.updateOffer(id, data)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());

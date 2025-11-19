@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import SvgLogo from "@/components/ui/svg-logo";
-import { ShoppingBasket, Menu, X } from "lucide-react";
+import {ShoppingBasket, Menu, X, ListOrdered} from "lucide-react";
 import { useCartStore } from "@/store/cart";
 import { userService } from "@/services/user";
 import { useSessionStore } from "@/store/session";
@@ -34,7 +34,8 @@ export default function Navbar() {
     return (
         <header className="sticky top-0 z-10 border-b border-primary/20 bg-background-light/80 backdrop-blur-sm dark:bg-background-dark/80">
             <nav className="flex items-center justify-between px-4 py-3 md:px-10">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 cursor-pointer"
+                     onClick={() => navigate("/")}>
                     <SvgLogo />
                     <h1 className="text-xl font-bold text-background-dark dark:text-background-light">
                         Comedor Fiuba
@@ -42,6 +43,15 @@ export default function Navbar() {
                 </div>
 
                 <div className="hidden sm:flex items-center gap-3">
+
+                    <button
+                        className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white"
+                        onClick={() => navigate("/my-orders")}
+                    >
+                        <ListOrdered />
+                    </button>
+
+
                     <div className="relative">
                         <button
                             onClick={() => setMenuOpen((prev) => !prev)}
@@ -65,6 +75,13 @@ export default function Navbar() {
                                     className="w-full text-left px-4 py-2 text-sm hover:bg-primary/10 dark:hover:bg-primary/20 rounded-t-xl transition-colors cursor-pointer"
                                 >
                                     Editar avatar
+                                </button>
+
+                                <button
+                                    className="w-full text-left px-4 py-2 text-sm hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors cursor-pointer"
+                                    onClick={() => navigate("/orders/history")}
+                                >
+                                    Mi Historial
                                 </button>
 
                                 <button

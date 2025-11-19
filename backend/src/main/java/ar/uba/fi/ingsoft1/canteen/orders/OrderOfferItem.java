@@ -21,11 +21,8 @@ public class OrderOfferItem {
     @ManyToOne(optional = false)
     private Offer offer;
 
-    private int quantity;
-
-    public OrderOfferItem(Order order, Offer offer, int quantity) {
+    public OrderOfferItem(Order order, Offer offer) {
         this.order = order;
         this.offer = offer;
-        this.quantity = quantity;
     }
 }

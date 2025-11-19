@@ -30,90 +30,64 @@ public class OrderService {
     private final ComboRepository comboRepository;
     private final OfferRepository offerRepository;
 
+    public OrderDTO previewOrder(OrderCreateDTO data) {
+        Long userId = getAuthenticatedUserId();
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new InsufficientStockException("Usuario no encontrado: " + userId));
+
+        Order order = buildOrderFromDTO(data, userId, user);
+
+        // Set temporary ID for DTO serialization (0 indicates preview/not saved)
+        order.setId(0L);
+
+        // Return DTO without persisting
+        return new OrderDTO(order);
+    }
+
     public OrderDTO createOrder(OrderCreateDTO data) {
         Long userId = getAuthenticatedUserId();
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new InsufficientStockException("Usuario no encontrado: " + userId));
 
-        Order order = data.asOrder(
-                userId,
-                productId ->
-                        productRepository.findById(productId)
-                                .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId)),
-                comboId ->
-                        comboRepository.findById(comboId)
-                                .orElseThrow(() -> new IllegalArgumentException("Combo no encontrado: " + comboId)),
-                offerId ->
-                        offerRepository.findById(offerId)
-                                .orElseThrow(() -> new IllegalArgumentException("Oferta no encontrada: " + offerId)),
-                LocalDateTime.now()
-        );
-        order.setUser(user);
+        Order order = buildOrderFromDTO(data, userId, user);
 
-// 📉 Descontar stock de productos individuales
+        // Descontar stock de productos individuales
         order.getItems().forEach(item -> {
             Product product = item.getProduct();
             int quantity = item.getQuantity();
 
             if (product.getAvailableStock() < quantity) {
                 throw new IllegalStateException(
-                        "Stock insuficiente para el producto: " + product.getName()
-                );
+                        "Stock insuficiente para el producto: " + product.getName());
             }
             product.useIngredients(quantity); // descuenta ingredientes asociados
             productRepository.save(product);
         });
 
-
-// 📉 Descontar stock del productos que forman parte de combos
+        // Descontar stock del productos que forman parte de combos
         order.getComboItems().forEach(orderComboItem -> {
             Combo combo = orderComboItem.getCombo();
             combo.useProducts();
             comboRepository.save(combo);
         });
 
-
-
-// 📉 Descontar stock de productos que forman parte de ofertas
-        order.getOfferItems().forEach(orderOfferItem -> {
-            Offer offer = orderOfferItem.getOffer();
-
-            offer.getOfferProducts().forEach(offerProduct -> {
-                Product product = offerProduct.getProduct();
-                int quantity = offerProduct.getQuantity() * orderOfferItem.getQuantity();
-
-                if (product.getAvailableStock() < quantity) {
-                    throw new InsufficientStockException(
-                            "Stock insuficiente para el producto en oferta: " + product.getName()
-                    );
-                }
-
-                product.useIngredients(quantity);
-                productRepository.save(product);
-            });
-
-            offer.getOfferCombos().forEach(offerCombo -> {
-                Combo combo = offerCombo.getCombo();
-                combo.getComboProducts().forEach(comboProduct -> {
-                    Product product = comboProduct.getProduct();
-                    int quantity = comboProduct.getQuantity() * orderOfferItem.getQuantity();
-
-                    if (product.getAvailableStock() < quantity) {
-                        throw new InsufficientStockException(
-                                "Stock insuficiente para el producto en combo dentro de oferta: " + product.getName()
-                        );
-                    }
-
-                    product.useIngredients(quantity);
-                    productRepository.save(product);
-                });
-            });
-        });
-
         Order saved = orderRepository.save(order);
         return new OrderDTO(saved);
     }
 
+    private Order buildOrderFromDTO(OrderCreateDTO data, Long userId, User user) {
+        List<Offer> availableOffers = offerRepository.findByAvailableTrue();
+        Order order = data.asOrder(
+                userId,
+                productId -> productRepository.findById(productId)
+                        .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId)),
+                comboId -> comboRepository.findById(comboId)
+                        .orElseThrow(() -> new IllegalArgumentException("Combo no encontrado: " + comboId)),
+                availableOffers,
+                LocalDateTime.now());
+        order.setUser(user);
+        return order;
+    }
 
     public List<OrderDTO> getActiveOrders(Optional<OrderStatus> status) {
         return status
@@ -133,7 +107,7 @@ public class OrderService {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         JwtUserDetails userDetails = (JwtUserDetails) auth.getPrincipal();
-        String mail =  userDetails.username();
+        String mail = userDetails.username();
 
         return userRepository.findByMail(mail)
                 .map(User::getId)
@@ -153,18 +127,16 @@ public class OrderService {
         return orderRepository.findById(id)
                 .map(order -> {
 
-
-                    if(order.getStatus() != OrderStatus.PENDING){
-                        throw new CancelInvalidStatusException("lo sentimos, solo puedes cancelar un pedido antes de la preparacion");
+                    if (order.getStatus() != OrderStatus.PENDING) {
+                        throw new CancelInvalidStatusException(
+                                "lo sentimos, solo puedes cancelar un pedido antes de la preparacion");
                     }
-
 
                     order.getItems().forEach(item -> {
                         Product product = item.getProduct();
                         product.restoreIngredients(item.getQuantity());
                         productRepository.save(product);
                     });
-
 
                     order.getComboItems().forEach(orderComboItem -> {
                         Combo combo = orderComboItem.getCombo();
@@ -175,36 +147,39 @@ public class OrderService {
                         });
                     });
 
-
-
-                    // esto habria que sacarlo cuando se hagan las ofertas
-                    order.getOfferItems().forEach(orderOfferItem -> {
-                        Offer offer = orderOfferItem.getOffer();
-
-                        offer.getOfferProducts().forEach(offerProduct -> {
-                            Product product = offerProduct.getProduct();
-                            int quantity = offerProduct.getQuantity() * orderOfferItem.getQuantity();
-                            product.restoreIngredients(quantity);
-                            productRepository.save(product);
-                        });
-
-                        offer.getOfferCombos().forEach(offerCombo -> {
-                            Combo combo = offerCombo.getCombo();
-                            combo.restoreProducts();
-                            combo.getComboProducts().forEach(comboProduct -> {
-                                Product product = comboProduct.getProduct();
-                                productRepository.save(product);
-                            });
-                        });
-                    });
-
                     orderRepository.delete(order);
                     return true;
                 })
                 .orElse(false);
     }
 
+    public List<OrderResponseDTO> getUserOrders(Long userId) {
+        return orderRepository.findByUserId(userId)
+                .stream()
+                .map(OrderResponseDTO::fromEntity)
+                .toList();
+    }
 
+    public List<OrderResponseDTO> getActiveUserOrders(Long userId) {
+        return orderRepository.findByUserIdAndStatusNot(userId, OrderStatus.COMPLETED)
+                .stream()
+                .map(OrderResponseDTO::fromEntity)
+                .toList();
+    }
 
+    public Optional<OrderResponseDTO> getOrderDetailsForUser(Long userId, Long orderId) {
+        return orderRepository.findByIdAndUserId(orderId, userId)
+                .map(OrderResponseDTO::fromEntity);
+    }
+
+    public List<OrderDTO> getOrdersByUser(String userEmail) {
+        User user = userRepository.findByMail(userEmail)
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado: " + userEmail));
+
+        return orderRepository.findByUserOrderByDatetimeDesc(user)
+                .stream()
+                .map(OrderDTO::new)
+                .toList();
+    }
 
 }

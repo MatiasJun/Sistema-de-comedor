@@ -1,13 +1,17 @@
 package ar.uba.fi.ingsoft1.canteen.orders;
 
 public record OrderItemDTO(
+        Long id,
         String productName,
-        int quantity
+        int quantity,
+        float price
 ) {
-    public OrderItemDTO(OrderItem item) {
-        this(
+    public static OrderItemDTO fromEntity(OrderItem item) {
+        return new OrderItemDTO(
+                item.getId(),
                 item.getProduct().getName(),
-                item.getQuantity()
+                item.getQuantity(),
+                item.getProduct().getPrice()
         );
     }
 }

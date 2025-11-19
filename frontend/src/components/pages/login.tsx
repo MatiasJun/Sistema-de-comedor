@@ -13,9 +13,11 @@ import { InputLabelGroup } from "../molecules/input-label-group";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import {RecoverPasswordDialog} from "@/components/molecules/recover-password-dialog.tsx";
+import { useUiStore } from "@/store/uiStore";
 
 export default function Login() {
     const [recoverOpen, setRecoverOpen] = useState(false);
+    const { startLoading, stopLoading } = useUiStore();
 
   const {
     register,
@@ -27,13 +29,16 @@ export default function Login() {
   const navigate = useNavigate();
   const setSession = useSessionStore((store) => store.setSession);
   const onSubmit = async (data: UserLoginType) => {
+      startLoading();
     const response = await userService.userLogin(data);
     if (!response) {
+        stopLoading();
       return;
     }
     setSession(response);
     navigate("/");
     toast.success("Iniciaste sesión correctamente");
+      stopLoading();
   };
   return (
     <section className="w-full min-h-dvh flex justify-center items-center p-8">

@@ -21,38 +21,7 @@ public class UserAvatarController {
     public UserAvatarController(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
-/*
-    @PostMapping("/{id}/avatar")
-    public ResponseEntity<String> uploadAvatar(
-            @PathVariable Long id,
-            @RequestParam("file") MultipartFile file
-    ) {
-        try {
-            User user = userRepository.findById(id)
-                    .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
-            // Crear carpeta si no existe
-            Files.createDirectories(Paths.get(UPLOAD_DIR));
-
-            // Nombre limpio del archivo
-            String fileName = StringUtils.cleanPath(file.getOriginalFilename());
-            Path filePath = Paths.get(UPLOAD_DIR + id + "_" + fileName);
-
-            // Guardar archivo
-            Files.write(filePath, file.getBytes());
-
-            // Actualizar avatar del usuario
-            user.setAvatarUrl(filePath.toString());
-            userRepository.save(user);
-
-            return ResponseEntity.ok("Avatar subido correctamente.");
-
-        } catch (IOException e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error al subir el archivo: " + e.getMessage());
-        }
-    }
-*/
     @PutMapping("/{id}/avatar")
     public ResponseEntity<String> uploadAvatar(
             @PathVariable Long id,

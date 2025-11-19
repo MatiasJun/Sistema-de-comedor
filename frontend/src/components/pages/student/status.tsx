@@ -1,6 +1,6 @@
 import { AlertCircle, ChefHat, CircleCheckBig, Clock } from "lucide-react";
 import { useCallback, useEffect, useState, ElementType } from "react";
-import { useNavigate } from "react-router";
+import {useNavigate, useParams} from "react-router";
 
 import { Button } from "@/components/ui/button";
 import { OrderStatus } from "@/models/order";
@@ -48,15 +48,21 @@ const statusConfig: Record<VisibleOrderStatus, StatusItem> = {
 export default function Status() {
   const navigate = useNavigate();
   const { order, updateStatus } = useOrderStore();
+  const { id } = useParams<{ id?: string }>();
+  const orderId = id ? Number(id) : order?.orderId;
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<Date>(new Date());
   const [currentStatus, setCurrentStatus] = useState<StatusItem>(statusConfig["PENDING"]);
   const fetchOrderStatus = useCallback(async () => {
-    if (!order?.orderId) return;
+    if (!orderId) return;
     setLoading(true);
     setError(null);
-    const response = await orderService.getOrderById(order.orderId);
+
+    const response = await orderService.getOrderById(orderId!);
+
+
     if (!response) {
       setError("Error al obtener el estado del pedido");
       return;
@@ -66,17 +72,17 @@ export default function Status() {
       return;
     }
     updateStatus(response.status);
-    
-    // Only set current status if it's a visible status (not COMPLETED)
-    if (order.status in statusConfig) {
-      setCurrentStatus(statusConfig[order.status as VisibleOrderStatus]);
+
+
+    if (response.status in statusConfig) {
+          setCurrentStatus(statusConfig[response.status as VisibleOrderStatus]);
     }
+
     setLastUpdated(new Date());
     setLoading(false);
   }, [order?.orderId, updateStatus, navigate, order?.status]);
 
   useEffect(() => {
-    if (!order?.orderId) return;
     fetchOrderStatus();
     const interval = setInterval(fetchOrderStatus, 120000);
 
@@ -103,7 +109,7 @@ export default function Status() {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Estado del Pedido</h1>
-          <p className="text-gray-600 mt-2">Pedido #{order.orderId}</p>
+          <p className="text-gray-600 mt-2">Pedido #{orderId ?? "—"}</p>
         </div>
 
         <div className={`bg-white rounded-lg shadow-sm border-2 ${currentStatus?.borderColor} p-8 mb-6`}>
@@ -190,7 +196,7 @@ export default function Status() {
                         onClick={async () => {
                             try {
                                 setLoading(true);
-                                await orderService.cancelOrder(order.orderId);
+                                await orderService.cancelOrder(orderId!);
                                 toast.success("Se canceló el pedido exitosamente");
                                 navigate("/"); // volver al inicio o donde prefieras
                             } catch (err: unknown) {

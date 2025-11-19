@@ -13,10 +13,11 @@ interface Props {
   children?: React.ReactNode;
   isOpen: boolean;
   closeSheet: () => void;
+  onEdited?: () => void;
   ingredient: Ingredient | undefined;
 }
 
-export default function EditIngredientStock({ children, isOpen, closeSheet, ingredient }: Props) {
+export default function EditIngredientStock({ children, isOpen, closeSheet, onEdited, ingredient }: Props) {
   const { control, handleSubmit, watch, reset } = useForm<EditIngredientStockType>();
 
   useEffect(() => {
@@ -28,6 +29,7 @@ export default function EditIngredientStock({ children, isOpen, closeSheet, ingr
     const res = await ingredientService.editIngredientStock(ingredient!.id, stock);
     if (!res) return;
     toast.success("Actualizado stock de ingredientes!");
+    onEdited?.();
     closeSheet();
   };
   return (

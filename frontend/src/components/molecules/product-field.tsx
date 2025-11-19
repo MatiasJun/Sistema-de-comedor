@@ -36,7 +36,7 @@ export default function ProductField({ control, name, label = "Productos" }: Pro
                   value={f.value}
                   onChange={(e) => f.onChange(Number(e.target.value))}
                   // use same colors, borders and focus styles as Input for consistency
-                  className="px-3 py-2 border-2 rounded-lg bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:ring-primary focus:border-primary focus-visible:border-primary outline-0"
+                  className="w-50 px-3 py-2 border-2 rounded-lg bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:ring-primary focus:border-primary focus-visible:border-primary outline-0"
                 >
                   {products.map((p) => {
                     // disable option if it's already selected in another row

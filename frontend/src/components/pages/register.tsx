@@ -11,6 +11,7 @@ import { StudentRegister, StudentRegisterType } from "@/models/register";
 import { FieldError } from "../ui/field-error";
 import { userService } from "@/services/user";
 import toast from "react-hot-toast";
+import { useUiStore } from "@/store/uiStore";
 
 const GENDER_SELECT = [
   {
@@ -39,12 +40,15 @@ export default function Register() {
       role: "STUDENT"
     }
   });
+  const { startLoading, stopLoading } = useUiStore();
   const navigate = useNavigate();
   const onSubmit = async (data: StudentRegisterType) => {
-    const response = await userService.studentRegister(data);
+      startLoading();
+      const response = await userService.studentRegister(data);
     if (response) {
       navigate("/login");
       toast.success("Te registraste exitosamente!");
+      stopLoading();
     }
   };
 
