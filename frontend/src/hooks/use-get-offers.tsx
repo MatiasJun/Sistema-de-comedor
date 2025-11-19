@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { offerService } from "@/services/offer";
-import {Offer} from "@/models/offer.ts";
+import {OfferMenu} from "@/models/offer.ts";
 
 export function useGetOffers() {
-    const [offers, setOffers] = useState<Offer[]>([]);
+    const [offers, setOffers] = useState<OfferMenu[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
