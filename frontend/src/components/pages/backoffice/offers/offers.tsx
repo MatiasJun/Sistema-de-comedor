@@ -1,4 +1,5 @@
 import { Edit, Ellipsis,  } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
     Table, TableBody, TableCaption, TableCell,
@@ -31,6 +32,13 @@ export default function Offers() {
                 offer.id === id ? { ...offer, available: !offer.available } : offer
             )
         );
+        setIsLoading(false);
+    };
+
+    const handleDelete = async (id: number) => {
+        setIsLoading(true);
+        await offerService.deleteOffer(id);
+        setOffers((prev) => prev.filter((o) => o.id !== id));
         setIsLoading(false);
     };
 
@@ -98,6 +106,16 @@ export default function Offers() {
                                                 >
                                                     <Edit className="h-4 w-4" />
                                                     Editar
+                                                </button>
+                                                <button
+                                                    onClick={() => {
+                                                        handleDelete(offer.id);
+                                                        setOpenDropdown(null);
+                                                    }}
+                                                    className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-600 hover:bg-red-50 cursor-pointer"
+                                                >
+                                                    <Trash2 className="h-4 w-4" />
+                                                    Eliminar
                                                 </button>
                                             </div>
                                         </div>
