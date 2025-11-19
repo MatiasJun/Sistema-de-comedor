@@ -4,6 +4,7 @@ import Separator from "@/components/ui/separator";
 import { useCartStore } from "@/store/cart";
 import { Minus, Plus, Trash2, ShoppingCart  } from "lucide-react";
 import { useNavigate } from "react-router";
+import { useOrderPreview } from "@/hooks/use-order-preview";
 
 interface CartProps {
   children?: React.ReactNode;
@@ -13,33 +14,24 @@ export default function Cart({ children }: CartProps) {
   const navigate = useNavigate();
   const { 
     products, 
-    combos, 
-    offers, 
+    combos,
     isCartOpen,
     closeCart,
     increaseProductQuantity, 
     decreaseProductQuantity,
     increaseComboQuantity,
     decreaseComboQuantity,
-    increaseOfferQuantity,
-    decreaseOfferQuantity,
     removeProduct, 
-    removeCombo, 
-    removeOffer, 
+    removeCombo,
     clearCart, 
     getTotalItems,
   } = useCartStore();
+  const { preview } = useOrderPreview();
 
   const allItems = [
     ...products.map(item => ({ ...item, type: 'product' as const })),
-    ...combos.map(item => ({ ...item, type: 'combo' as const })),
-    ...offers.map(item => ({ ...item, type: 'offer' as const }))
+    ...combos.map(item => ({ ...item, type: 'combo' as const }))
   ];
-
-  const totalPrice = allItems.reduce((sum, item) => {
-    const price = parseFloat(item.price.replace('$', ''));
-    return sum + (price * item.quantity);
-  }, 0);
 
   const handleIncrease = (item: typeof allItems[0]) => {
     switch (item.type) {
@@ -48,9 +40,6 @@ export default function Cart({ children }: CartProps) {
         break;
       case 'combo':
         increaseComboQuantity(item.id);
-        break;
-      case 'offer':
-        increaseOfferQuantity(item.id);
         break;
     }
   };
@@ -63,9 +52,6 @@ export default function Cart({ children }: CartProps) {
       case 'combo':
         decreaseComboQuantity(item.id);
         break;
-      case 'offer':
-        decreaseOfferQuantity(item.id);
-        break;
     }
   };
 
@@ -76,9 +62,6 @@ export default function Cart({ children }: CartProps) {
         break;
       case 'combo':
         removeCombo(item.id);
-        break;
-      case 'offer':
-        removeOffer(item.id);
         break;
     }
   };
@@ -171,30 +154,56 @@ export default function Cart({ children }: CartProps) {
           )}
         </div>
 
-        {allItems.length > 0 && (
-          <div className="border-t pt-4 space-y-4">
-            <div className="flex justify-between items-center">
-              <span className="text-lg font-semibold">Total:</span>
-              <span className="text-lg font-bold text-green-600">${totalPrice.toFixed(2)}</span>
-            </div>
-            
-            <Separator />
-            
-            <div className="space-y-2">
-              <Button className="w-full" size="lg" onClick={createOrder}>
-                Crear orden
-              </Button>
-              
-              <Button 
-                variant="outline" 
-                className="w-full" 
-                onClick={clearCart}
-              >
-                Limpiar Carrito
-              </Button>
-            </div>
-          </div>
-        )}
+          {allItems.length > 0 && preview && (
+              <div className="border-t pt-4 space-y-4">
+
+                  {/* SUBTOTAL */}
+                  <div className="flex justify-between text-sm">
+                      <span>Subtotal:</span>
+                      <span>${preview.subtotal.toFixed(2)}</span>
+                  </div>
+
+                  {/* OFERTAS APLICADAS */}
+                  {preview.offers.length > 0 && (
+                      <div className="space-y-1 text-sm text-green-700">
+                          {preview.offers.map(o => (
+                              <div key={o.offerId} className="flex justify-between">
+                                  <span>{o.name}</span>
+                                  <span>- ${o.discount.toFixed(2)}</span>
+                              </div>
+                          ))}
+                      </div>
+                  )}
+
+                  <Separator />
+
+                  {/* TOTAL */}
+                  <div className="flex justify-between items-center">
+                      <span className="text-lg font-semibold">Total:</span>
+                      <span className="text-lg font-bold text-green-600">
+        ${preview.total.toFixed(2)}
+      </span>
+                  </div>
+
+                  <Separator />
+
+                  {/* BOTONES */}
+                  <div className="space-y-2">
+                      <Button className="w-full" size="lg" onClick={createOrder}>
+                          Crear orden
+                      </Button>
+
+                      <Button
+                          variant="outline"
+                          className="w-full"
+                          onClick={clearCart}
+                      >
+                          Limpiar Carrito
+                      </Button>
+                  </div>
+              </div>
+          )}
+
       </SheetContent>
     </Sheet>
   );
