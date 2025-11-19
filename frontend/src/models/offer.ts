@@ -136,3 +136,14 @@ export const CreateOffer = z.object({
 });
 
 export type CreateOfferType = z.infer<typeof CreateOffer>;
+
+export interface OfferMenu {
+    id: number;
+    name: string;
+    description: string;
+    available: boolean;
+    conditions: string;
+    benefits: string;
+}
+
+export type GetOffersResponse = OfferMenu[];

@@ -48,8 +48,8 @@ export default function Register() {
     if (response) {
       navigate("/login");
       toast.success("Te registraste exitosamente!");
-      stopLoading();
     }
+    stopLoading();
   };
 
   return (

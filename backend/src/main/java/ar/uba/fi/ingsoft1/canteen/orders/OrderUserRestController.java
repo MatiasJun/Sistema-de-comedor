@@ -1,17 +1,18 @@
 package ar.uba.fi.ingsoft1.canteen.orders;
 
-import ar.uba.fi.ingsoft1.canteen.orders.OrderResponseDTO;
-import ar.uba.fi.ingsoft1.canteen.orders.OrderService;
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/users/{userId}/orders")
@@ -54,8 +55,7 @@ public class OrderUserRestController {
     @ApiResponse(responseCode = "404", description = "Order not found or does not belong to user", content = @Content)
     public ResponseEntity<OrderResponseDTO> getOrderDetails(
             @PathVariable Long userId,
-            @PathVariable Long orderId
-    ) {
+            @PathVariable Long orderId) {
         return orderService.getOrderDetailsForUser(userId, orderId)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());

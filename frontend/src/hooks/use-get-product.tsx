@@ -7,7 +7,6 @@ export function useGetProducts() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // 👇 useCallback evita recrear la función innecesariamente
   const fetchProducts = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -26,6 +25,6 @@ export function useGetProducts() {
     fetchProducts();
   }, [fetchProducts]);
 
-  // 👇 ahora devolvemos refetch para poder usarlo afuera
+
   return { products, setProducts, loading, error, refetch: fetchProducts };
 }
