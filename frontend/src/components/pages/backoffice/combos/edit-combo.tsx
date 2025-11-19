@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { comboService } from "@/services/combo";
 import { Combo, EditCombo as EditComboType } from "@/models/combo";
+import {useUiStore} from "@/store/uiStore.ts";
 
 interface Props {
   children?: React.ReactNode;
@@ -26,16 +27,24 @@ export default function EditCombo({ children, isOpen, closeSheet,onEdited, combo
     register,
   } = useForm<EditComboType>();
 
-  useEffect(() => {
+  const { startLoading, stopLoading } = useUiStore();
+
+
+    useEffect(() => {
     reset(combo);
   }, [combo, reset]);
   const formValues = watch();
   const onSubmit = async () => {
+    startLoading();
     const res = await comboService.editCombo(combo!.id, formValues);
-    if (!res) return;
-    toast.success("Actualizado stock de combos!");
+    if (!res) {
+        stopLoading();
+        return;
+    }
+    toast.success("Actualizado precio de combos!");
     closeSheet();
-    onEdited()
+    onEdited();
+    stopLoading();
   };
   
   return (
@@ -46,7 +55,7 @@ export default function EditCombo({ children, isOpen, closeSheet,onEdited, combo
           <div className="flex items-center justify-between">
             <SheetTitle className="flex items-center gap-2"></SheetTitle>
           </div>
-          <SheetDescription>Modifica el stock</SheetDescription>
+          <SheetDescription>Modifica el precio</SheetDescription>
         </SheetHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col justify-between h-full items-center">
           <div className="flex flex-col gap-4 w-full items-center">
