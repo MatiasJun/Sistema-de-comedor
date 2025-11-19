@@ -20,6 +20,6 @@ export const offerService = {
     editOffer: (id: number, payload: UpdateOfferType) =>
         apiRequest<unknown>(api.patch(`/offers/${id}`, payload)),
 
-    deleteOffer: (id: number) =>
-        apiRequest<void>(api.delete(`/offers/${id}`)),
-};
+    deleteOffer: async (id: number) =>
+        api.delete(`/offers/${id}`),
+}

@@ -13,6 +13,7 @@ import { useGetOffers } from "@/hooks/use-get.offers";
 import { Offer } from "@/models/offer";
 import { useState } from "react";
 import { offerService } from "@/services/offer";
+import toast from "react-hot-toast";
 
 export default function Offers() {
     const { offers, refetch, setOffers } = useGetOffers();
@@ -37,10 +38,19 @@ export default function Offers() {
 
     const handleDelete = async (id: number) => {
         setIsLoading(true);
-        await offerService.deleteOffer(id);
-        setOffers((prev) => prev.filter((o) => o.id !== id));
-        setIsLoading(false);
+        try {
+            await offerService.deleteOffer(id);
+
+            setOffers((prev) => prev.filter((o) => o.id !== id));
+            toast.success("Oferta eliminada con éxito");
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        } catch (_error: any) {
+            toast.error("No se puede borrar la oferta por su relación con una orden");
+        } finally {
+            setIsLoading(false);
+        }
     };
+
 
     return (
         <>

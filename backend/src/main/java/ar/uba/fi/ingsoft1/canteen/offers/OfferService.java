@@ -3,6 +3,7 @@ package ar.uba.fi.ingsoft1.canteen.offers;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,6 +56,14 @@ public class OfferService {
                 .map(update::applyTo)
                 .map(offerRepository::save)
                 .map(OfferDTO::new);
+    }
+
+    public void deleteOffer(Long id){
+        try {
+            offerRepository.deleteById(id);
+        } catch (DataIntegrityViolationException e) {
+            throw new IllegalStateException("No se puede borrar la oferta porque está siendo usada en órdenes");
+        }
     }
 
     public Optional<OfferDTO> setEnabled(Long id, boolean enabled) {
