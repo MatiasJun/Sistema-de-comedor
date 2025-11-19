@@ -114,12 +114,12 @@ export default function Offers() {
                 closeSheet={closeCreateSheet}
                 onCreated={refetch}
                 />
-            {/* <EditOffer
+            <EditOffer
                 isOpen={isSheetOpen}
                 closeSheet={closeSheet}
                 onEdited={refetch}
                 offer ={selectedOffer}
-            /> */}
+            />
         </>
     );
 }

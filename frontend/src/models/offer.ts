@@ -147,3 +147,9 @@ export interface OfferMenu {
 }
 
 export type GetOffersResponse = OfferMenu[];
+
+export const UpdateOffer = z.object({
+    description:  requiredString("La descripción es obligatoria")
+})
+
+export type UpdateOfferType = z.infer<typeof UpdateOffer>

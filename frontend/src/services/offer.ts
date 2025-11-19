@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/utils";
 import { api } from "./api";
-import { CreateOfferType } from "@/models/offer";
+import { CreateOfferType, UpdateOfferType } from "@/models/offer";
 import { GetOffers } from "@/models/offer";
 import {GetOffersResponse} from "@/models/offer.ts";
 
@@ -17,4 +17,6 @@ export const offerService = {
     getActiveOffers: () =>
         apiRequest<GetOffersResponse>(api.get("/offers")),
 
+    editOffer: (id: number, payload: UpdateOfferType) =>
+        apiRequest<unknown>(api.patch(`/offers/${id}`, payload)),
 };
