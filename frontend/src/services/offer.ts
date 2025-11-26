@@ -15,7 +15,9 @@ export const offerService = {
         apiRequest<null>(api.patch(`/offers/${id}/enabled?enabled=${enabled}`)),
 
     getActiveOffers: () =>
-        apiRequest<GetOffersResponse>(api.get("/offers")),
+        apiRequest<GetOffersResponse>(api.get("/offers", {
+            params: { only_available: true }
+        })),
 
     editOffer: (id: number, payload: UpdateOfferType) =>
         apiRequest<unknown>(api.patch(`/offers/${id}`, payload)),

@@ -45,6 +45,12 @@ export default function OfferConditionsField({ control, name = "conditions", lab
       case "MINIMUM_TOTAL_AMOUNT":
         append({ type: "MINIMUM_TOTAL_AMOUNT", minAmount: 0 } as any);
         break;
+      case "IS_AFTER_TIME":
+        append({ type: "IS_AFTER_TIME", time: "00:00" } as any);
+        break;
+      case "USER_HAS_EMAIL_DOMAIN":
+        append({ type: "USER_HAS_EMAIL_DOMAIN", emailDomain: "" } as any);
+        break;
       default:
         break;
     }
@@ -190,6 +196,40 @@ export default function OfferConditionsField({ control, name = "conditions", lab
                   )}
                 />
               )}
+                {/* IS_AFTER_TIME */}
+                {type === "IS_AFTER_TIME" && (
+                <Controller
+                    control={control}
+                    name={`${name}.${idx}.time` as any}
+                    defaultValue="00:00"
+                    render={({ field: f }) => (
+                        <Input
+                            type="time"
+                            className="w-40"
+                            value={f.value}
+                            onChange={f.onChange}
+                            error={undefined}
+                        />
+                    )}
+                />
+                )}
+                {/* USER_HAS_EMAIL_DOMAIN */}
+                {type === "USER_HAS_EMAIL_DOMAIN" && (
+                    <Controller
+                        control={control}
+                        name={`${name}.${idx}.emailDomain` as any}
+                        defaultValue=""
+                        render={({ field: f }) => (
+                            <Input
+                                placeholder="ej: gmail.com"
+                                value={f.value}
+                                onChange={f.onChange}
+                                error={undefined}
+                            />
+                        )}
+                    />
+                )}
+
             </div>
           );
         })}
@@ -198,15 +238,17 @@ export default function OfferConditionsField({ control, name = "conditions", lab
           <select
             value={newType}
             onChange={(e) => setNewType(e.target.value)}
-            className="px-3 py-2 border-2 rounded-lg bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:ring-primary focus:border-primary focus-visible:border-primary outline-0"
+            className="w-45 px-3 py-2 border-2 rounded-lg bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:ring-primary focus:border-primary focus-visible:border-primary outline-0"
           >
             <option value="WEEKDAY">Día de la semana</option>
             <option value="HAS_PRODUCT_CATEGORY_ITEM">Tiene item de categoría</option>
             <option value="HAS_PRODUCT_ITEM">Tiene item de producto</option>
             <option value="HAS_COMBO_ITEM">Tiene item de combo</option>
             <option value="MINIMUM_TOTAL_AMOUNT">Monto mínimo total</option>
+            <option value="IS_AFTER_TIME">Es después de una hora</option>
+            <option value="USER_HAS_EMAIL_DOMAIN">Usuario con dominio de email</option>
           </select>
-          <Button className="px-4 py-3 rounded-lg" type="button" onClick={addByType}>
+          <Button className="w-45 px-4 py-3 rounded-lg" type="button" onClick={addByType}>
             <Plus className="mr-2 h-4 w-4" /> Agregar condición
           </Button>
         </div>

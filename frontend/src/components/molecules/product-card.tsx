@@ -31,6 +31,9 @@ export default function ProductCard({ product, onClick, type = "product" }: Prop
                     alt={product.description}
                     className={`h-full w-full object-cover ${!isAvailable ? "opacity-50" : ""}`}
                     src={imageUrl || productImg}
+                    onError={(e) => {
+                        (e.target as HTMLImageElement).src = productImg;
+                    }}
                 />
 
                 {!isAvailable && (

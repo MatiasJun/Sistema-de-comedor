@@ -52,7 +52,6 @@ export default function CreateOffer({
         startLoading();
         const created = await createOffer(data);
         if (!created) {
-            toast.error("Error al crear la oferta");
             stopLoading();
             return;
         }

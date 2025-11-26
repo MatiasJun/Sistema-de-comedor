@@ -17,11 +17,13 @@ public record OrderCreateDTO(
 
         public Order asOrder(
                         Long userId,
+                        ar.uba.fi.ingsoft1.canteen.user.User user,
                         Function<Long, Product> productFinder,
                         Function<Long, Combo> comboFinder,
                         List<Offer> availableOffers,
                         LocalDateTime dateTime) {
                 Order order = new Order(userId, dateTime);
+                order.setUser(user);
 
                 // 🧾 Productos
                 List<OrderItem> items = products.stream()
