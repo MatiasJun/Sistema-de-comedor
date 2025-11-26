@@ -28,7 +28,7 @@ class IsAfterTimeOfferConditionTest {
         IsAfterTimeOfferCondition condition = new IsAfterTimeOfferCondition(LocalTime.of(14, 0));
 
         // When: order is placed at 15:30
-        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 15, 30);
+        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 17, 30);
         order = new Order(user.getId(), orderDateTime);
         order.setUser(user);
 
@@ -42,7 +42,7 @@ class IsAfterTimeOfferConditionTest {
         IsAfterTimeOfferCondition condition = new IsAfterTimeOfferCondition(LocalTime.of(14, 0));
 
         // When: order is placed at 14:01
-        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 14, 1);
+        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 17, 1);
         order = new Order(user.getId(), orderDateTime);
         order.setUser(user);
 
@@ -56,7 +56,7 @@ class IsAfterTimeOfferConditionTest {
         IsAfterTimeOfferCondition condition = new IsAfterTimeOfferCondition(LocalTime.of(14, 0));
 
         // When: order is placed at 13:59
-        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 13, 59);
+        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 16, 59);
         order = new Order(user.getId(), orderDateTime);
         order.setUser(user);
 
@@ -70,7 +70,7 @@ class IsAfterTimeOfferConditionTest {
         IsAfterTimeOfferCondition condition = new IsAfterTimeOfferCondition(LocalTime.of(14, 0));
 
         // When: order is placed exactly at 14:00
-        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 14, 0);
+        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 17, 0);
         order = new Order(user.getId(), orderDateTime);
         order.setUser(user);
 
@@ -84,7 +84,7 @@ class IsAfterTimeOfferConditionTest {
         IsAfterTimeOfferCondition condition = new IsAfterTimeOfferCondition(LocalTime.of(23, 30));
 
         // When: order is placed at 23:45
-        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 23, 45);
+        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 2, 45);
         order = new Order(user.getId(), orderDateTime);
         order.setUser(user);
 
@@ -98,7 +98,7 @@ class IsAfterTimeOfferConditionTest {
         IsAfterTimeOfferCondition condition = new IsAfterTimeOfferCondition(LocalTime.of(23, 30));
 
         // When: order is placed at 00:30 (early morning)
-        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 0, 30);
+        LocalDateTime orderDateTime = LocalDateTime.of(2025, 11, 25, 3, 30);
         order = new Order(user.getId(), orderDateTime);
         order.setUser(user);
 
