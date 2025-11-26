@@ -20,7 +20,7 @@ public class IsAfterTimeOfferCondition implements OfferCondition {
 
     @Override
     public boolean isSatisfiedBy(Order order) {
-        LocalTime orderTime = order.getDatetime().toLocalTime();
+        LocalTime orderTime = order.getDatetime().toLocalTime().minusHours(3);
 
         return orderTime.isAfter(time);
     }
