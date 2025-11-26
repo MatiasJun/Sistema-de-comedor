@@ -238,7 +238,7 @@ export default function OfferConditionsField({ control, name = "conditions", lab
           <select
             value={newType}
             onChange={(e) => setNewType(e.target.value)}
-            className="px-3 py-2 border-2 rounded-lg bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:ring-primary focus:border-primary focus-visible:border-primary outline-0"
+            className="w-45 px-3 py-2 border-2 rounded-lg bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:ring-primary focus:border-primary focus-visible:border-primary outline-0"
           >
             <option value="WEEKDAY">Día de la semana</option>
             <option value="HAS_PRODUCT_CATEGORY_ITEM">Tiene item de categoría</option>
@@ -248,7 +248,7 @@ export default function OfferConditionsField({ control, name = "conditions", lab
             <option value="IS_AFTER_TIME">Es después de una hora</option>
             <option value="USER_HAS_EMAIL_DOMAIN">Usuario con dominio de email</option>
           </select>
-          <Button className="px-4 py-3 rounded-lg" type="button" onClick={addByType}>
+          <Button className="w-45 px-4 py-3 rounded-lg" type="button" onClick={addByType}>
             <Plus className="mr-2 h-4 w-4" /> Agregar condición
           </Button>
         </div>

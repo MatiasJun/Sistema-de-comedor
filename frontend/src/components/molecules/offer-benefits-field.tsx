@@ -170,7 +170,7 @@ export default function OfferBenefitsField({ control, name = "benefits", label =
           <select
             value={newType}
             onChange={(e) => setNewType(e.target.value)}
-            className="px-3 py-2 border-2 rounded-lg bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:ring-primary focus:border-primary focus-visible:border-primary outline-0"
+            className="w-45 px-3 py-2 border-2 rounded-lg bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:ring-primary focus:border-primary focus-visible:border-primary outline-0"
           >
             <option value="FIXED_AMOUNT">Monto fijo</option>
             <option value="PRODUCT_CATEGORY_PERCENTAGE_DISCOUNT">Descuento % por categoría</option>
@@ -178,7 +178,7 @@ export default function OfferBenefitsField({ control, name = "benefits", label =
             <option value="FULL_ORDER_PERCENTAGE_DISCOUNT">Descuento % al pedido completo</option>
             <option value="PRODUCT_CATEGORY_RATIO">Promo X tomar Y pagar</option>
           </select>
-          <Button className="px-4 py-3 rounded-lg" type="button" onClick={addByType}>
+          <Button className="w-45 px-4 py-3 rounded-lg" type="button" onClick={addByType}>
             <Plus className="mr-2 h-4 w-4" /> Agregar beneficio
           </Button>
         </div>
