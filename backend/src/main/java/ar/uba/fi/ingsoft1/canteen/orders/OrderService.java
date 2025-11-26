@@ -79,13 +79,13 @@ public class OrderService {
         List<Offer> availableOffers = offerRepository.findByAvailableTrue();
         Order order = data.asOrder(
                 userId,
+                user,
                 productId -> productRepository.findById(productId)
                         .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId)),
                 comboId -> comboRepository.findById(comboId)
                         .orElseThrow(() -> new IllegalArgumentException("Combo no encontrado: " + comboId)),
                 availableOffers,
                 LocalDateTime.now());
-        order.setUser(user);
         return order;
     }
 

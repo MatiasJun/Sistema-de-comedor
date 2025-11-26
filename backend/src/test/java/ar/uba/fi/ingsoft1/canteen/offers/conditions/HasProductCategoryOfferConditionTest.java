@@ -22,16 +22,14 @@ class HasProductCategoryOfferConditionTest {
 
     @Test
     void shouldSatisfyWhenOrderHasMinimumQuantityOfCategory() {
-        // Given: condition requires 2 items from "Comida" category
+        // Given: condition requires 2 items from "Comida" category (same product)
         HasProductCategoryOfferCondition condition = new HasProductCategoryOfferCondition("Comida", 2);
 
-        // When: order has 2 "Comida" items
+        // When: order has 2 of the same "Comida" product
         Product product1 = createProduct(1L, "Comida", 100.0f);
-        Product product2 = createProduct(2L, "Comida", 150.0f);
 
         order.setItems(List.of(
-                new OrderItem(order, product1, 1),
-                new OrderItem(order, product2, 1)));
+                new OrderItem(order, product1, 2)));
 
         // Then: condition should be satisfied
         assertTrue(condition.isSatisfiedBy(order));
@@ -54,20 +52,16 @@ class HasProductCategoryOfferConditionTest {
 
     @Test
     void shouldSumQuantitiesFromMultipleProductsInSameCategory() {
-        // Given: condition requires 5 items from "Comida" category
+        // Given: condition requires 5 items from "Comida" category (same product)
         HasProductCategoryOfferCondition condition = new HasProductCategoryOfferCondition("Comida", 5);
 
-        // When: order has multiple products from "Comida" totaling 6 items
+        // When: order has 6 of the same "Comida" product
         Product product1 = createProduct(1L, "Comida", 100.0f);
-        Product product2 = createProduct(2L, "Comida", 150.0f);
-        Product product3 = createProduct(3L, "Comida", 200.0f);
 
         order.setItems(List.of(
-                new OrderItem(order, product1, 2),
-                new OrderItem(order, product2, 2),
-                new OrderItem(order, product3, 2)));
+                new OrderItem(order, product1, 6)));
 
-        // Then: condition should be satisfied (2+2+2=6 >= 5)
+        // Then: condition should be satisfied (6 >= 5)
         assertTrue(condition.isSatisfiedBy(order));
     }
 
@@ -126,6 +120,44 @@ class HasProductCategoryOfferConditionTest {
         // Then
         assertEquals("Comida", condition.getProductCategory());
         assertEquals(3, condition.getMinQuantity());
+    }
+
+    @Test
+    void shouldNotSatisfyWhenDifferentProductsInCategoryDontMeetMinimum() {
+        // Given: condition requires 3 items from "Comida" category (same product)
+        HasProductCategoryOfferCondition condition = new HasProductCategoryOfferCondition("Comida", 3);
+
+        // When: order has 3 different "Comida" products, 1 of each (no single product
+        // meets minimum)
+        Product product1 = createProduct(1L, "Comida", 100.0f);
+        Product product2 = createProduct(2L, "Comida", 150.0f);
+        Product product3 = createProduct(3L, "Comida", 200.0f);
+
+        order.setItems(List.of(
+                new OrderItem(order, product1, 1),
+                new OrderItem(order, product2, 1),
+                new OrderItem(order, product3, 1)));
+
+        // Then: condition should NOT be satisfied (no single product has 3+ items)
+        assertFalse(condition.isSatisfiedBy(order));
+    }
+
+    @Test
+    void shouldSatisfyWhenOneProductMeetsMinimumEvenIfOthersDont() {
+        // Given: condition requires 3 items from "pizza" category (same product)
+        HasProductCategoryOfferCondition condition = new HasProductCategoryOfferCondition("pizza", 3);
+
+        // When: order has 4 cheese pizzas and 1 onion pizza
+        Product cheesePizza = createProduct(1L, "pizza", 5000.0f);
+        Product onionPizza = createProduct(2L, "pizza", 6000.0f);
+
+        order.setItems(List.of(
+                new OrderItem(order, cheesePizza, 4), // Meets minimum
+                new OrderItem(order, onionPizza, 1) // Doesn't meet minimum
+        ));
+
+        // Then: condition should be satisfied (cheese pizza has 4 >= 3)
+        assertTrue(condition.isSatisfiedBy(order));
     }
 
     private Product createProduct(Long id, String category, Float price) {

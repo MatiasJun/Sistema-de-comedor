@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import ar.uba.fi.ingsoft1.canteen.offers.benefits.OfferBenefit;
 import ar.uba.fi.ingsoft1.canteen.offers.benefits.OfferBenefitDTO;
@@ -18,7 +19,8 @@ public record OfferDTO(
                 List<OfferConditionDTO> conditions,
                 List<OfferBenefitDTO> benefits) {
 
-        private static final ObjectMapper objectMapper = new ObjectMapper();
+        private static final ObjectMapper objectMapper = new ObjectMapper()
+                        .registerModule(new JavaTimeModule());
 
         public OfferDTO(Offer offer) {
                 this(

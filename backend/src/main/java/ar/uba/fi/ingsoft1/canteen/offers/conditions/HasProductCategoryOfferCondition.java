@@ -6,6 +6,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ar.uba.fi.ingsoft1.canteen.orders.Order;
 import lombok.Getter;
 
+import static java.util.stream.Collectors.groupingBy;
+import static java.util.stream.Collectors.summingInt;
+
 @Getter
 public class HasProductCategoryOfferCondition extends HasItemOfferCondition {
     private final String productCategory;
@@ -20,9 +23,17 @@ public class HasProductCategoryOfferCondition extends HasItemOfferCondition {
 
     @Override
     protected Long countItems(Order order) {
+        // Check if there exists at least one product ID with >= minQuantity items
+        // Returns the quantity if found, 0 otherwise
         return order.findProductItem(productCategory).stream()
-                .mapToLong(ii -> ii.getQuantity())
-                .sum();
+                .collect(groupingBy(
+                        item -> item.getProduct().getId(),
+                        summingInt(item -> item.getQuantity())))
+                .values().stream()
+                .filter(quantity -> quantity >= getMinQuantity())
+                .findFirst()
+                .map(Integer::longValue)
+                .orElse(0L);
     }
 
 }
