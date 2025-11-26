@@ -47,9 +47,32 @@ export type HasComboItemCondition = {
     minQuantity: number;
 }
 
-export type Conditions = HasComboItemCondition | HasProductItemCondition | MinimunTotalAmountCondition | HasProductCategoryItemCondition | WeekdayCondition;
+export type HasEmailDomainCondition = {
+    type: "USER_HAS_EMAIL_DOMAIN";
+    emailDomain: string;
+}
 
-export type Benefits = ProductCategoryPercentageDiscBenefit | FixedAmountBenefit | FreeProductBenefit;
+export type FullOrderPercentageDiscBenefit = {
+    type: "FULL_ORDER_PERCENTAGE_DISCOUNT";
+    percentage: number;
+}
+
+export type AfterTimeCondition = {
+    type: "IS_AFTER_TIME";
+    time: string;
+}
+
+export type ProductCategoryRatioBenefit = {
+    productCategory: string;
+    take: number;
+    pay: number;
+}
+
+export type Conditions = HasComboItemCondition | HasProductItemCondition | MinimunTotalAmountCondition | HasProductCategoryItemCondition
+        | WeekdayCondition | HasEmailDomainCondition | AfterTimeCondition;
+
+export type Benefits = ProductCategoryPercentageDiscBenefit | FixedAmountBenefit | FreeProductBenefit
+        | FullOrderPercentageDiscBenefit | ProductCategoryRatioBenefit;
 
 export type OfferPayload = {
     name: string,
@@ -97,12 +120,25 @@ const zMinimumTotalAmountCondition = z.object({
   minAmount: z.number().min(0, "El monto mínimo no puede ser negativo"),
 });
 
+const zAfterTimeCondition = z.object({
+    type: z.literal("IS_AFTER_TIME"),
+    time: z.string().regex(/^\d{2}:\d{2}$/, "Formato esperado HH:mm"),
+});
+
+const zHasEmailDomainCondition = z.object({
+    type: z.literal("USER_HAS_EMAIL_DOMAIN"),
+    emailDomain: requiredString("El dominio es obligatorio"),
+});
+
+
 const zCondition = z.discriminatedUnion("type", [
   zWeekdayCondition,
   zHasProductCategoryItemCondition,
   zHasProductItemCondition,
   zHasComboItemCondition,
   zMinimumTotalAmountCondition,
+  zAfterTimeCondition,
+  zHasEmailDomainCondition,
 ]);
 
 const zFixedAmountBenefit = z.object({
@@ -122,10 +158,25 @@ const zFreeProductBenefit = z.object({
   quantity: z.number().int().min(1, "La cantidad debe ser al menos 1"),
 });
 
+const zFullOrderPercentageDiscountBenefit = z.object({
+    type: z.literal("FULL_ORDER_PERCENTAGE_DISCOUNT"),
+    percentage: z.number().min(0).max(100),
+});
+
+const zProductCategoryRatioBenefit = z.object({
+    type: z.literal("PRODUCT_CATEGORY_RATIO"),
+    productCategory: requiredString("La categoría es obligatoria"),
+    take: z.number().int().min(1),
+    pay: z.number().int().min(1),
+});
+
+
 const zBenefit = z.discriminatedUnion("type", [
   zFixedAmountBenefit,
   zProductCategoryPercentageDiscountBenefit,
   zFreeProductBenefit,
+  zFullOrderPercentageDiscountBenefit,
+  zProductCategoryRatioBenefit,
 ]);
 
 export const CreateOffer = z.object({
